@@ -50,9 +50,8 @@ export function initWindows() {
     // If the dialog was reopened from the dock, the browser has nowhere to send
     // focus when it closes, so send it back to the card's button.
     dialog.addEventListener("close", () => {
-      requestAnimationFrame(() => {
-        if (!document.activeElement || document.activeElement === document.body) button.focus();
-      });
+      const active = document.activeElement;
+      if (!active || active === document.body || dialog.contains(active)) button.focus();
     });
   });
 }
