@@ -4316,17 +4316,37 @@ h2 em {
   text-transform: uppercase;
 }
 
+/* Case study pages reuse the resume layout; the at-a-glance list is a <dl>. */
+.case-study-page .resume-entry dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.case-back {
+  margin-bottom: 1.5rem;
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.case-back a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .resume-print-contact {
   display: none;
 }
 
 /* The resume page keeps its closing call-to-action as a split row. */
-.resume-page .contact-inner {
+.resume-page .contact-inner,
+.case-study-page .contact-inner {
   justify-items: start;
   text-align: left;
 }
 
-.resume-page .contact-inner h2 {
+.resume-page .contact-inner h2,
+.case-study-page .contact-inner h2 {
   font-size: clamp(2.5rem, 6vw, 4.75rem);
   line-height: 1;
 }

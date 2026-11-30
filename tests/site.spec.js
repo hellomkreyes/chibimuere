@@ -14,6 +14,7 @@ import AxeBuilder from "@axe-core/playwright";
 const PAGES = [
   { name: "home", path: "/" },
   { name: "resume", path: "/resume.html" },
+  { name: "case-clc", path: "/canada-learning-code.html" },
   { name: "404", path: "/404.html" },
 ];
 const THEMES = ["day", "night"];

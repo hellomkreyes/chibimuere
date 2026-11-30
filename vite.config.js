@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, "index.html"),
         resume: resolve(import.meta.dirname, "resume.html"),
+        caseClc: resolve(import.meta.dirname, "canada-learning-code.html"),
         notFound: resolve(import.meta.dirname, "404.html"),
       },
     },

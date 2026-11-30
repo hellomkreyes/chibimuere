@@ -301,14 +301,19 @@
           ]
         },
         {
-          "role": "Solo build",
-          "title": "OPFA: the future of Ontario's forests",
-          "body": "Solo build, with a senior developer reviewing bugs and PRs. Owned the animation and a responsive, editorial design that brings a respected field into a visual, browsable form.",
-          "pager": "Show OPFA",
+          "role": "[MK: your role, e.g. Developer]",
+          "title": "Canada Learning Code",
+          "body": "[MK: one or two lines in your voice about the project. This is the card teaser; the full story lives on the case study page.]",
+          "pager": "Show Canada Learning Code",
           "links": [
             {
               "label": "Read the case study",
-              "url": "https://significantother.ca/work/the-future-of-ontarios-forests"
+              "url": "canada-learning-code.html",
+              "internal": true
+            },
+            {
+              "label": "Visit Canada Learning Code",
+              "url": "https://www.canadalearningcode.ca/"
             }
           ]
         }
@@ -1022,5 +1027,83 @@
     "title": "We lost the sauce.",
     "lede": "The address may be out of date, or the page may never have existed. Or it now lives in the back rooms. 👀",
     "button": "Back to chibi.muere"
+  },
+  "clc": {
+    "meta": {
+      "title": "Canada Learning Code case study | chibi.muere",
+      "description": "[MK: one-sentence summary for search and social cards]",
+      "url": "https://chibimuere.com/canada-learning-code.html"
+    },
+    "heading": {
+      "eyebrow": "Case study",
+      "title": "Canada Learning Code",
+      "lede": "[MK: the hook: what Canada Learning Code is, what you built for them, and why it mattered to you]",
+      "back": "Back to case studies"
+    },
+    "glance": {
+      "eyebrow": "At a glance",
+      "title": "[MK: a cheeky subtitle, like the resume page has]",
+      "entries": [
+        {
+          "label": "Role",
+          "value": "[MK: your role]"
+        },
+        {
+          "label": "When",
+          "value": "[MK: year(s)]"
+        },
+        {
+          "label": "Team",
+          "value": "[MK: who you worked with, e.g. agency, in-house team, solo]"
+        },
+        {
+          "label": "Stack",
+          "value": "[MK: tools and tech]"
+        }
+      ]
+    },
+    "brief": {
+      "eyebrow": "The brief",
+      "title": "[MK: subtitle]",
+      "paragraphs": [
+        "[MK: what they needed and the problem to solve]"
+      ]
+    },
+    "build": {
+      "eyebrow": "What I built",
+      "title": "[MK: subtitle]",
+      "paragraphs": [
+        "[MK: the work itself: features, interactions, the hard bits]",
+        "[MK: add or delete paragraphs as you like]"
+      ]
+    },
+    "proud": {
+      "eyebrow": "What I'm proud of",
+      "title": "[MK: subtitle]",
+      "paragraphs": [
+        "[MK: results, reactions, awards, accessibility wins]"
+      ]
+    },
+    "learned": {
+      "eyebrow": "What I learned",
+      "title": "[MK: subtitle]",
+      "paragraphs": [
+        "[MK: the takeaway, in your voice]"
+      ]
+    },
+    "links": {
+      "title": "Go look",
+      "items": [
+        {
+          "label": "Visit Canada Learning Code",
+          "url": "https://www.canadalearningcode.ca/"
+        }
+      ]
+    },
+    "contact": {
+      "eyebrow": "How to contact me:",
+      "title": "don&apos;t.",
+      "aside": "(or haunt me on socials)"
+    }
   }
 }
