@@ -134,7 +134,18 @@
       "viewSourceOn": "View source on: the page's sections and headings are outlined with their HTML tags. Press Escape to close.",
       "viewSourceOff": "View source off.",
       "viewSourceHint": "view source · press ` or Esc to close",
-      "viewSourceHintTouch": "view source · tap </> to close"
+      "viewSourceHintTouch": "view source · tap </> to close",
+      "winControls": "Window controls",
+      "winClose": "Close",
+      "winMinimize": "Minimize",
+      "winMaximize": "Maximize",
+      "winDock": "Minimized windows",
+      "winRestore": "Restore",
+      "winReopen": "Reopen",
+      "winMinimized": "Minimized: {name} is in the dock.",
+      "winClosed": "You closed {name}.",
+      "winJokeTitle": "Maximize",
+      "winJoke": "you like it big, eh? 🤫"
     }
   },
   "home": {
@@ -269,50 +280,92 @@
       "pagerLabel": "Choose a case study",
       "cards": [
         {
-          "role": "Lead developer",
+          "id": "studio-munge",
+          "role": "Lead Developer",
           "title": "Studio Munge",
           "body": "My third project out of bootcamp; a solo build with lots of trust and oversight from my senior lead. Clean lines, smooth animations, and a responsive design that works on any device.",
           "pager": "Show Studio Munge",
+          "made": "Significant Other",
+          "madeLine": "at Significant Other",
+          "site": "studiomunge.com",
+          "live": "https://studiomunge.com/",
+          "blurb": "[MK: your long case study notes]",
+          "legend": "Awards, press, agency",
           "links": [
             {
-              "label": "Read the case study",
-              "url": "https://significantother.ca/work/studio-munge"
-            },
-            {
-              "label": "Our w3awards",
+              "kind": "award",
+              "label": "W3 Awards",
               "url": "https://www.w3award.com/winners/gallery/?event=1015&award=1&search=bureau&id=39868"
             },
             {
+              "kind": "award",
               "label": "Webby nomination",
               "url": "https://winners.webbyawards.com/2018/websites/general-websites/architecture-design/45086/studio-munge"
+            },
+            {
+              "kind": "press",
+              "label": "Case study by Significant Other",
+              "url": "https://significantother.ca/work/studio-munge"
+            },
+            {
+              "kind": "agency",
+              "label": "Significant Other",
+              "url": "https://significantother.ca/"
             }
           ]
         },
         {
-          "role": "Technical lead",
+          "id": "endy",
+          "role": "Sr. Dev & Project Owner & Technical Stakeholder",
           "title": "Endy.com Headless Rebuild",
           "body": "Cleaning up shop for this household Canadian name. My plan was from 2 stores to 1, from monolithic to headless, and from waterfall to agile. Our dev team teamed up with Rangle to make the vision happen! This is the type of work I find most fulfilling.",
           "pager": "Show Endy.com Headless Rebuild",
+          "made": "In-house",
+          "madeLine": "In-house",
+          "site": "endy.com",
+          "live": "https://endy.com/",
+          "blurb": "[MK: your long case study notes]",
+          "legend": "Press",
           "links": [
             {
-              "label": "Read the case study",
+              "kind": "press",
+              "label": "Case study by Rangle",
               "url": "https://rangle.io/cases/endy-headless-ecommerce"
             }
           ]
         },
         {
-          "role": "Solo build",
-          "title": "OPFA: the future of Ontario's forests",
-          "body": "Solo build, with a senior developer reviewing bugs and PRs. Owned the animation and a responsive, editorial design that brings a respected field into a visual, browsable form.",
-          "pager": "Show OPFA",
+          "id": "canada-learning-code",
+          "role": "Web Dev",
+          "title": "Canada Learning Code",
+          "body": "[MK: one or two line teaser]",
+          "pager": "Show Canada Learning Code",
+          "made": "Deloitte Digital (formerly TWG)",
+          "madeLine": "at Deloitte Digital (formerly TWG)",
+          "site": "canadalearningcode.ca",
+          "live": "https://www.canadalearningcode.ca/",
+          "blurb": "[MK: your long case study notes]",
+          "legend": "Agency",
           "links": [
             {
-              "label": "Read the case study",
-              "url": "https://significantother.ca/work/the-future-of-ontarios-forests"
+              "kind": "agency",
+              "label": "Deloitte Digital (formerly TWG)",
+              "url": "https://www.deloitte.com/ca/en/Industries/technology/perspectives/deloitte-digital.html"
             }
           ]
         }
-      ]
+      ],
+      "cta": "Read the case study",
+      "window": {
+        "titleSuffix": ".site Properties",
+        "role": "Role:",
+        "made": "Made at:",
+        "location": "Location:",
+        "disclaimer": "Heads up: the live site may have changed since I worked on it. If so, I don't claim her.",
+        "openLive": "Open live site",
+        "shotOf": "Screenshot of",
+        "shotPending": "screenshot coming soon"
+      }
     },
     "portfolio": {
       "title": "A small deck<br><em>of projects.</em>",

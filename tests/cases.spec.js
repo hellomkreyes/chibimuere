@@ -25,14 +25,38 @@ test("every card has a star, the first star is current, and every star is named"
   }
 });
 
-test("card links open in a new tab with a safe rel", async ({ page }) => {
-  const links = page.locator(".case-links a");
-  expect(await links.count()).toBeGreaterThan(0);
-  for (const link of await links.all()) {
-    await expect(link).toHaveAttribute("target", "_blank");
-    await expect(link).toHaveAttribute("rel", /noopener/);
-    expect(await link.getAttribute("href")).toMatch(/^https:\/\//);
+test("each card's button opens its own Properties window, and the window's links are safe", async ({ page }) => {
+  const buttons = page.locator(".cases-section [data-case-open]");
+  const count = await buttons.count();
+  expect(count).toBeGreaterThan(0);
+  await expect(page.locator("[data-case-fallback]")).toHaveCount(0);
+  for (let i = 0; i < count; i++) {
+    const button = buttons.nth(i);
+    await button.scrollIntoViewIfNeeded();
+    await button.click();
+    const dialog = page.locator(`#${await button.getAttribute("data-case-open")}`);
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator("h3")).toBeVisible();
+    for (const link of await dialog.locator("a").all()) {
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", /noopener/);
+      expect(await link.getAttribute("href")).toMatch(/^https:\/\//);
+    }
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(button).toBeFocused();
   }
+});
+
+test("without JS, each card links to the live site instead", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/");
+  const links = page.locator(".cases-section [data-case-fallback]");
+  expect(await links.count()).toBeGreaterThan(0);
+  await expect(page.locator(".cases-section [data-case-open]").first()).toBeHidden();
+  await expect(page.locator("[data-win-controls]").first()).toBeHidden();
+  await context.close();
 });
 
 test("phone: a star scrolls to its card and becomes current", async ({ page }) => {
