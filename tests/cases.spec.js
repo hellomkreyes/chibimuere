@@ -25,27 +25,38 @@ test("every card has a star, the first star is current, and every star is named"
   }
 });
 
-test("outside card links open in a new tab with a safe rel; case study pages stay in this tab", async ({ page }) => {
-  const links = page.locator(".case-links a");
-  expect(await links.count()).toBeGreaterThan(0);
-  for (const link of await links.all()) {
-    const href = await link.getAttribute("href");
-    if (/^https:\/\//.test(href)) {
+test("each card's button opens its own Properties window, and the window's links are safe", async ({ page }) => {
+  const buttons = page.locator(".cases-section [data-case-open]");
+  const count = await buttons.count();
+  expect(count).toBeGreaterThan(0);
+  await expect(page.locator("[data-case-fallback]")).toHaveCount(0);
+  for (let i = 0; i < count; i++) {
+    const button = buttons.nth(i);
+    await button.scrollIntoViewIfNeeded();
+    await button.click();
+    const dialog = page.locator(`#${await button.getAttribute("data-case-open")}`);
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator("h3")).toBeVisible();
+    for (const link of await dialog.locator("a").all()) {
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", /noopener/);
-    } else {
-      expect(href).toMatch(/^[\w-]+\.html$/);
-      expect(await link.getAttribute("target")).toBeNull();
+      expect(await link.getAttribute("href")).toMatch(/^https:\/\//);
     }
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(button).toBeFocused();
   }
 });
 
-test("the Canada Learning Code card leads to its case study page, and back", async ({ page }) => {
-  await page.locator('.case-links a[href="canada-learning-code.html"]').click();
-  await expect(page).toHaveURL(/canada-learning-code\.html$/);
-  await expect(page.locator("h1")).toHaveText("Canada Learning Code");
-  await page.locator('.case-back a').click();
-  await expect(page).toHaveURL(/index\.html#cases$/);
+test("without JS, each card links to the live site instead", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/");
+  const links = page.locator(".cases-section [data-case-fallback]");
+  expect(await links.count()).toBeGreaterThan(0);
+  await expect(page.locator(".cases-section [data-case-open]").first()).toBeHidden();
+  await expect(page.locator("[data-win-controls]").first()).toBeHidden();
+  await context.close();
 });
 
 test("phone: a star scrolls to its card and becomes current", async ({ page }) => {

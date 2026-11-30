@@ -134,7 +134,18 @@
       "viewSourceOn": "View source on: the page's sections and headings are outlined with their HTML tags. Press Escape to close.",
       "viewSourceOff": "View source off.",
       "viewSourceHint": "view source · press ` or Esc to close",
-      "viewSourceHintTouch": "view source · tap </> to close"
+      "viewSourceHintTouch": "view source · tap </> to close",
+      "winControls": "Window controls",
+      "winClose": "Close",
+      "winMinimize": "Minimize",
+      "winMaximize": "Maximize",
+      "winDock": "Minimized windows",
+      "winRestore": "Restore",
+      "winReopen": "Reopen",
+      "winMinimized": "Minimized: {name} is in the dock.",
+      "winClosed": "You closed {name}.",
+      "winJokeTitle": "Maximize",
+      "winJoke": "you like it big, eh? 🤫"
     }
   },
   "home": {
@@ -269,55 +280,92 @@
       "pagerLabel": "Choose a case study",
       "cards": [
         {
-          "role": "Lead developer",
+          "id": "studio-munge",
+          "role": "Lead Developer",
           "title": "Studio Munge",
           "body": "My third project out of bootcamp; a solo build with lots of trust and oversight from my senior lead. Clean lines, smooth animations, and a responsive design that works on any device.",
           "pager": "Show Studio Munge",
+          "made": "Significant Other",
+          "madeLine": "at Significant Other",
+          "site": "studiomunge.com",
+          "live": "https://studiomunge.com/",
+          "blurb": "[MK: your long case study notes]",
+          "legend": "Awards, press, agency",
           "links": [
             {
-              "label": "Read the case study",
-              "url": "https://significantother.ca/work/studio-munge"
-            },
-            {
-              "label": "Our w3awards",
+              "kind": "award",
+              "label": "W3 Awards",
               "url": "https://www.w3award.com/winners/gallery/?event=1015&award=1&search=bureau&id=39868"
             },
             {
+              "kind": "award",
               "label": "Webby nomination",
               "url": "https://winners.webbyawards.com/2018/websites/general-websites/architecture-design/45086/studio-munge"
+            },
+            {
+              "kind": "press",
+              "label": "Case study by Significant Other",
+              "url": "https://significantother.ca/work/studio-munge"
+            },
+            {
+              "kind": "agency",
+              "label": "Significant Other",
+              "url": "https://significantother.ca/"
             }
           ]
         },
         {
-          "role": "Technical lead",
+          "id": "endy",
+          "role": "Sr. Dev & Project Owner & Technical Stakeholder",
           "title": "Endy.com Headless Rebuild",
           "body": "Cleaning up shop for this household Canadian name. My plan was from 2 stores to 1, from monolithic to headless, and from waterfall to agile. Our dev team teamed up with Rangle to make the vision happen! This is the type of work I find most fulfilling.",
           "pager": "Show Endy.com Headless Rebuild",
+          "made": "In-house",
+          "madeLine": "In-house",
+          "site": "endy.com",
+          "live": "https://endy.com/",
+          "blurb": "[MK: your long case study notes]",
+          "legend": "Press",
           "links": [
             {
-              "label": "Read the case study",
+              "kind": "press",
+              "label": "Case study by Rangle",
               "url": "https://rangle.io/cases/endy-headless-ecommerce"
             }
           ]
         },
         {
-          "role": "[MK: your role, e.g. Developer]",
+          "id": "canada-learning-code",
+          "role": "Web Dev",
           "title": "Canada Learning Code",
-          "body": "[MK: one or two lines in your voice about the project. This is the card teaser; the full story lives on the case study page.]",
+          "body": "[MK: one or two line teaser]",
           "pager": "Show Canada Learning Code",
+          "made": "Deloitte Digital (formerly TWG)",
+          "madeLine": "at Deloitte Digital (formerly TWG)",
+          "site": "canadalearningcode.ca",
+          "live": "https://www.canadalearningcode.ca/",
+          "blurb": "[MK: your long case study notes]",
+          "legend": "Agency",
           "links": [
             {
-              "label": "Read the case study",
-              "url": "canada-learning-code.html",
-              "internal": true
-            },
-            {
-              "label": "Visit Canada Learning Code",
-              "url": "https://www.canadalearningcode.ca/"
+              "kind": "agency",
+              "label": "Deloitte Digital (formerly TWG)",
+              "url": "https://www.deloitte.com/ca/en/Industries/technology/perspectives/deloitte-digital.html"
             }
           ]
         }
-      ]
+      ],
+      "cta": "Read the case study",
+      "window": {
+        "titleSuffix": ".site Properties",
+        "role": "Role:",
+        "made": "Made at:",
+        "location": "Location:",
+        "disclaimer": "Heads up: the live site may have changed since I worked on it. If so, I don't claim her.",
+        "openLive": "Open live site",
+        "shotOf": "Screenshot of",
+        "shotPending": "screenshot coming soon"
+      }
     },
     "portfolio": {
       "title": "A small deck<br><em>of projects.</em>",
@@ -1027,83 +1075,5 @@
     "title": "We lost the sauce.",
     "lede": "The address may be out of date, or the page may never have existed. Or it now lives in the back rooms. 👀",
     "button": "Back to chibi.muere"
-  },
-  "clc": {
-    "meta": {
-      "title": "Canada Learning Code case study | chibi.muere",
-      "description": "[MK: one-sentence summary for search and social cards]",
-      "url": "https://chibimuere.com/canada-learning-code.html"
-    },
-    "heading": {
-      "eyebrow": "Case study",
-      "title": "Canada Learning Code",
-      "lede": "[MK: the hook: what Canada Learning Code is, what you built for them, and why it mattered to you]",
-      "back": "Back to case studies"
-    },
-    "glance": {
-      "eyebrow": "At a glance",
-      "title": "[MK: a cheeky subtitle, like the resume page has]",
-      "entries": [
-        {
-          "label": "Role",
-          "value": "[MK: your role]"
-        },
-        {
-          "label": "When",
-          "value": "[MK: year(s)]"
-        },
-        {
-          "label": "Team",
-          "value": "[MK: who you worked with, e.g. agency, in-house team, solo]"
-        },
-        {
-          "label": "Stack",
-          "value": "[MK: tools and tech]"
-        }
-      ]
-    },
-    "brief": {
-      "eyebrow": "The brief",
-      "title": "[MK: subtitle]",
-      "paragraphs": [
-        "[MK: what they needed and the problem to solve]"
-      ]
-    },
-    "build": {
-      "eyebrow": "What I built",
-      "title": "[MK: subtitle]",
-      "paragraphs": [
-        "[MK: the work itself: features, interactions, the hard bits]",
-        "[MK: add or delete paragraphs as you like]"
-      ]
-    },
-    "proud": {
-      "eyebrow": "What I'm proud of",
-      "title": "[MK: subtitle]",
-      "paragraphs": [
-        "[MK: results, reactions, awards, accessibility wins]"
-      ]
-    },
-    "learned": {
-      "eyebrow": "What I learned",
-      "title": "[MK: subtitle]",
-      "paragraphs": [
-        "[MK: the takeaway, in your voice]"
-      ]
-    },
-    "links": {
-      "title": "Go look",
-      "items": [
-        {
-          "label": "Visit Canada Learning Code",
-          "url": "https://www.canadalearningcode.ca/"
-        }
-      ]
-    },
-    "contact": {
-      "eyebrow": "How to contact me:",
-      "title": "don&apos;t.",
-      "aside": "(or haunt me on socials)"
-    }
   }
 }

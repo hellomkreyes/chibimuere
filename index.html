@@ -228,8 +228,9 @@
       <!-- About: a messenger conversation window (option C, messenger-style) -->
       <section class="intro-band" id="bio" aria-labelledby="intro-title">
         <div class="shell">
-          <div class="msn" data-msn data-section="msn">
+          <div class="msn" data-msn data-section="msn" data-window data-win-name="Conversation">
             <div class="msn-titlebar">
+              <span class="win-dots" role="group" data-win-controls hidden><button type="button" data-win="close"><span aria-hidden="true">×</span></button><button type="button" data-win="minimize"><span aria-hidden="true">–</span></button><button type="button" data-win="maximize"><span aria-hidden="true">+</span></button></span>
               <span class="msn-app" aria-hidden="true">
                 <svg viewBox="0 0 64 64" focusable="false"><g fill="currentColor"><ellipse cx="19.5" cy="23" rx="13" ry="10" transform="rotate(-28 19.5 23)"/><ellipse cx="44.5" cy="23" rx="13" ry="10" transform="rotate(28 44.5 23)"/><ellipse cx="22.5" cy="40.5" rx="8.5" ry="7" transform="rotate(30 22.5 40.5)"/><ellipse cx="41.5" cy="40.5" rx="8.5" ry="7" transform="rotate(-30 41.5 40.5)"/></g></svg>
               </span>
@@ -329,21 +330,20 @@
           </div>
           <div class="cases" data-cases>
             <ol class="cases-track" tabindex="0" data-cases-track data-copy-attr="aria-label={{cases.trackLabel}}" aria-label="Case study cards">
-              <!-- One slide per content.json cases.cards item. Up to three links per card; a link with "internal": true stays in this tab. -->
+              <!-- One slide per content.json cases.cards item. "Read the case study" opens the
+                   case's Properties window below; without JS it's a plain link to the live site. -->
               <template data-copy-list="cases.cards">
                 <li class="case-slide" data-case-slide>
                   <article class="card case-card">
-                    <div class="thumb" aria-hidden="true"></div>
+                    <div class="thumb" aria-hidden="true">{{#shot}}<img src="{{shot}}" alt="" loading="lazy" decoding="async" />{{/shot}}</div>
                     <div class="card-meta">
                       <div>
                         <h3>{{title}}</h3>
                         <p class="card-type">{{role}}</p>
+                        <p class="case-made">{{madeLine}}</p>
                         <p>{{body}}</p>
-                        <ul class="case-links">
-                          {{#links.0}}<li><a href="{{links.0.url}}"{{^links.0.internal}} target="_blank" rel="noopener"{{/links.0.internal}}>{{links.0.label}}{{^links.0.internal}}<span class="visually-hidden"> {{site.social.newTab}}</span>{{/links.0.internal}}</a></li>{{/links.0}}
-                          {{#links.1}}<li><a href="{{links.1.url}}"{{^links.1.internal}} target="_blank" rel="noopener"{{/links.1.internal}}>{{links.1.label}}{{^links.1.internal}}<span class="visually-hidden"> {{site.social.newTab}}</span>{{/links.1.internal}}</a></li>{{/links.1}}
-                          {{#links.2}}<li><a href="{{links.2.url}}"{{^links.2.internal}} target="_blank" rel="noopener"{{/links.2.internal}}>{{links.2.label}}{{^links.2.internal}}<span class="visually-hidden"> {{site.social.newTab}}</span>{{/links.2.internal}}</a></li>{{/links.2}}
-                        </ul>
+                        <button class="case-cta" type="button" data-case-open="case-{{id}}" hidden>{{cases.cta}}<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.5" y="2.5" width="13" height="11" /><path d="M1.5 5.5h13" /></svg></button>
+                        <a class="case-cta" href="{{live}}" target="_blank" rel="noopener" data-case-fallback>{{site}} <span aria-hidden="true">↗</span><span class="visually-hidden"> {{site.social.newTab}}</span></a>
                       </div>
                     </div>
                   </article>
@@ -355,6 +355,39 @@
                 <button class="case-star" type="button" data-case-star aria-label="{{pager}}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5 L14.38 9.62 L19 12 L14.38 14.38 L12 19 L9.62 14.38 L5 12 L9.62 9.62Z" /></svg></button>
               </template>
             </nav>
+            <!-- One Properties window per case (src/js/windows.js opens them). Up to six icon links each. -->
+            <template data-copy-list="cases.cards">
+              <dialog class="cw case-window" id="case-{{id}}" aria-labelledby="case-{{id}}-title" data-window data-win-name="{{id}}.site">
+                <div class="cw-bar">
+                  <span class="win-dots" role="group" data-win-controls hidden><button type="button" data-win="close"><span aria-hidden="true">×</span></button><button type="button" data-win="minimize"><span aria-hidden="true">–</span></button><button type="button" data-win="maximize"><span aria-hidden="true">+</span></button></span>
+                  <p class="cw-title">{{id}}{{cases.window.titleSuffix}}</p>
+                </div>
+                <div class="cw-body">
+                  <div class="cw-file">
+                    {{#shot}}<img class="cw-shot" src="{{shot}}" alt="{{cases.window.shotOf}} {{site}}" loading="lazy" decoding="async" />{{/shot}}{{^shot}}<div class="cw-shot is-pending" aria-hidden="true"><span>{{site}} · {{cases.window.shotPending}}</span></div>{{/shot}}
+                    <div>
+                      <h3 class="cw-name" id="case-{{id}}-title">{{title}}</h3>
+                      <p class="cw-blurb">{{blurb}}</p>
+                    </div>
+                  </div>
+                  <dl class="cw-rows">
+                    <div><dt>{{cases.window.role}}</dt><dd>{{role}}</dd></div>
+                    <div><dt>{{cases.window.made}}</dt><dd>{{made}}</dd></div>
+                    <div><dt>{{cases.window.location}}</dt><dd class="cw-mono">{{site}}</dd></div>
+                  </dl>
+                  <p class="cw-disclaimer">{{cases.window.disclaimer}}</p>
+                </div>
+                <div class="cw-foot">
+                  {{#links}}<div class="cw-links">
+                    <p class="cw-legend" id="case-{{id}}-legend">{{legend}}</p>
+                    <ul aria-labelledby="case-{{id}}-legend">
+                      {{#links.0}}<li><a class="cw-icon" data-kind="{{links.0.kind}}" href="{{links.0.url}}" target="_blank" rel="noopener"><span class="cw-glyph" aria-hidden="true"></span><span class="cw-tip">{{links.0.label}}</span><span class="visually-hidden"> {{site.social.newTab}}</span></a></li>{{/links.0}}{{#links.1}}<li><a class="cw-icon" data-kind="{{links.1.kind}}" href="{{links.1.url}}" target="_blank" rel="noopener"><span class="cw-glyph" aria-hidden="true"></span><span class="cw-tip">{{links.1.label}}</span><span class="visually-hidden"> {{site.social.newTab}}</span></a></li>{{/links.1}}{{#links.2}}<li><a class="cw-icon" data-kind="{{links.2.kind}}" href="{{links.2.url}}" target="_blank" rel="noopener"><span class="cw-glyph" aria-hidden="true"></span><span class="cw-tip">{{links.2.label}}</span><span class="visually-hidden"> {{site.social.newTab}}</span></a></li>{{/links.2}}{{#links.3}}<li><a class="cw-icon" data-kind="{{links.3.kind}}" href="{{links.3.url}}" target="_blank" rel="noopener"><span class="cw-glyph" aria-hidden="true"></span><span class="cw-tip">{{links.3.label}}</span><span class="visually-hidden"> {{site.social.newTab}}</span></a></li>{{/links.3}}{{#links.4}}<li><a class="cw-icon" data-kind="{{links.4.kind}}" href="{{links.4.url}}" target="_blank" rel="noopener"><span class="cw-glyph" aria-hidden="true"></span><span class="cw-tip">{{links.4.label}}</span><span class="visually-hidden"> {{site.social.newTab}}</span></a></li>{{/links.4}}{{#links.5}}<li><a class="cw-icon" data-kind="{{links.5.kind}}" href="{{links.5.url}}" target="_blank" rel="noopener"><span class="cw-glyph" aria-hidden="true"></span><span class="cw-tip">{{links.5.label}}</span><span class="visually-hidden"> {{site.social.newTab}}</span></a></li>{{/links.5}}
+                    </ul>
+                  </div>{{/links}}
+                  <a class="cw-btn" href="{{live}}" target="_blank" rel="noopener">{{cases.window.openLive}} <span aria-hidden="true">↗</span><span class="visually-hidden"> {{site.social.newTab}}</span></a>
+                </div>
+              </dialog>
+            </template>
           </div>
         </div>
       </section>
@@ -405,9 +438,9 @@
 
           <!-- My Pictures: a folder window. Each thumbnail links to the full picture, so it
                works without JS; src/js/sections/pictures.js adds select, open and the viewer. -->
-          <article class="pics" data-copy-if="artsy.pictures" data-section="pictures" aria-labelledby="pics-title">
+          <article class="pics" data-copy-if="artsy.pictures" data-section="pictures" aria-labelledby="pics-title" data-window data-win-name="My Pictures">
             <div class="pics-titlebar">
-              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="win-dots" role="group" data-win-controls hidden><button type="button" data-win="close"><span aria-hidden="true">×</span></button><button type="button" data-win="minimize"><span aria-hidden="true">–</span></button><button type="button" data-win="maximize"><span aria-hidden="true">+</span></button></span>
               <span class="pics-app" aria-hidden="true">
                 <svg viewBox="0 0 26 20" focusable="false"><path d="M13 10C9 1 1 1 2 6s7 6 11 4zM13 10c4-9 12-9 11-4s-7 6-11 4zM13 10c-3 6-9 9-10 5s5-6 10-5zM13 10c3 6 9 9 10 5s-5-6-10-5z" fill="currentColor" /></svg>
               </span>
@@ -441,9 +474,9 @@
 
           <!-- Webring: one featured entry at a time, ring nav, filter chips and an 88x31 button wall.
                Without JS every entry shows as a plain list; src/js/sections/webring.js adds the rest. -->
-          <article class="ring" data-copy-if="artsy.webring" data-section="webring" aria-labelledby="ring-title">
+          <article class="ring" data-copy-if="artsy.webring" data-section="webring" aria-labelledby="ring-title" data-window data-win-name="Webring">
             <div class="pics-titlebar">
-              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="win-dots" role="group" data-win-controls hidden><button type="button" data-win="close"><span aria-hidden="true">×</span></button><button type="button" data-win="minimize"><span aria-hidden="true">–</span></button><button type="button" data-win="maximize"><span aria-hidden="true">+</span></button></span>
               <span class="pics-app" aria-hidden="true">
                 <svg viewBox="0 0 26 20" focusable="false"><path d="M13 10C9 1 1 1 2 6s7 6 11 4zM13 10c4-9 12-9 11-4s-7 6-11 4zM13 10c-3 6-9 9-10 5s5-6 10-5zM13 10c3 6 9 9 10 5s-5-6-10-5z" fill="currentColor" /></svg>
               </span>

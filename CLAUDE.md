@@ -32,6 +32,13 @@ Working notes for chibimuere.com. Read this before changing the site.
 - In the two-column layout, the display picture (`.msn-pic-them`) stretches to the height of the conversation log beside it.
 - Below the single-column breakpoint the picture becomes a 48px chip above its box. Keep the square chip there.
 
+## Windows
+
+- Every retro window (`[data-window]`: Conversation, My Pictures, Webring, the case study Properties dialogs) has working dots top left: close, minimize, maximize. No decorative dots: if a window shows them, they work (`src/js/windows.js`, actions lazy-load from `windows-actions.js`).
+- Close on a page window leaves a "You closed it" note with Reopen; minimize leaves a note and a tab in the dock (`.win-dock`, z 20, beside the `</>` and cookie buttons). Maximize only opens the "you like it big, eh?" joke.
+- Case study cards have one "Read the case study" button that opens the case's `<dialog>`. Outbound links in the dialog are icons by `kind` (award, press, agency) and only appear when there's a URL. Without JS the card shows a plain link to the live site.
+- Case data (role, made at, live URL, blurb, links, `shot`) lives in `content.json` under `home.cases.cards`. Add `"shot": "/path.webp"` to show a screenshot.
+
 ## Custom cursors
 
 - Pointer and disabled states use the custom cursor variables (`--cur-hover`, `--cur-disabled`). Don't fall back to OS cursors on interactive elements.
