@@ -30,7 +30,7 @@ These come from the "AI giveaways" audit (PR #40, "AI SLOP Audit"). Check each o
 **Copy and content**
 - S8. No placeholder brands or fake testimonials. The marquee lists real clients only.
 - S9. Keep the "AI overlords" footer joke ("Made in collaboration with the AI overlords"). Flag any diff that removes or rewords it.
-- S10. Placeholder copy is flagged, not shipped. Known example: the footer.design webring note is a draft for the owner to rewrite.
+- S10. Placeholder copy is flagged, not shipped. Known example: the Side-Quest Archive's file copy and intro are filler for the owner to rewrite.
 - S11. Tone check: flag stock phrasing ("unlock", "elevate", "seamless", "delve", "in today's fast-paced world", "whether you're… or…"), empty superlatives, and em-dash-heavy copy. Follow the owner's voice: casual, dry and personal.
 
 ## Project rules (not slop, but always checked)

@@ -155,7 +155,7 @@
           aria-label="Primary navigation">
           <a href="#bio"><span aria-hidden="true" data-copy="site.nav.bio.emoji">💀</span> <span data-copy="site.nav.bio.label">Bio</span></a>
           <a href="#portfolio"><span aria-hidden="true" data-copy="site.nav.portfolio.emoji">🔮</span> <span data-copy="site.nav.portfolio.label">Portfolio</span></a>
-          <a href="#artsy" data-copy-if="artsy.pictures artsy.webring"><span aria-hidden="true" data-copy="site.nav.artsy.emoji">🎨</span> <span data-copy="site.nav.artsy.label">Artsy</span></a>
+          <a href="#artsy" data-copy-if="artsy.pictures artsy.quests.files"><span aria-hidden="true" data-copy="site.nav.artsy.emoji">🎨</span> <span data-copy="site.nav.artsy.label">Artsy</span></a>
           <a href="#fartsy" data-copy-if="fartsy.collabs fartsy.rotation"><span aria-hidden="true" data-copy="site.nav.fartsy.emoji">💩</span> <span data-copy="site.nav.fartsy.label">Fartsy</span></a>
           <a href="resume.html"><span aria-hidden="true" data-copy="site.nav.resume.emoji">📜</span> <span data-copy="site.nav.resume.label">Resume</span></a>
           <a href="#contact"><span aria-hidden="true" data-copy="site.nav.contact.emoji">💌</span> <span data-copy="site.nav.contact.label">Contact</span></a>
@@ -431,8 +431,8 @@
         </div>
       </section>
 
-      <!-- Artsy: My Pictures + Webring. Dropped at build time (with its nav link) until one has content. -->
-      <section id="artsy" class="artsy-section" data-copy-if="artsy.pictures artsy.webring" aria-labelledby="artsy-title">
+      <!-- Artsy: My Pictures + the Side-Quest Archive. Dropped at build time (with its nav link) until one has content. -->
+      <section id="artsy" class="artsy-section" data-copy-if="artsy.pictures artsy.quests.files" aria-labelledby="artsy-title">
         <div class="shell">
           <h2 id="artsy-title" data-copy="artsy.title">Artsy</h2>
 
@@ -472,40 +472,59 @@
             </div>
           </article>
 
-          <!-- Webring: one featured entry at a time, ring nav, filter chips and an 88x31 button wall.
-               Without JS every entry shows as a plain list; src/js/sections/webring.js adds the rest. -->
-          <article class="ring" data-copy-if="artsy.webring" data-section="webring" aria-labelledby="ring-title" data-window data-win-name="Webring">
+          <!-- Side-Quest Archive: unfinished ideas as files in a folder window. Each file is a
+               native <details> (one open at a time via name=""), so it reads and works without JS;
+               src/js/sections/quests.js adds the folder filter and the "Save changes?" dialog. -->
+          <article class="quests" data-copy-if="artsy.quests.files" data-section="quests" aria-labelledby="quests-title" data-window data-win-name="Side quests">
             <div class="pics-titlebar">
               <span class="win-dots" role="group" data-win-controls hidden><button type="button" data-win="close"><span aria-hidden="true">×</span></button><button type="button" data-win="minimize"><span aria-hidden="true">–</span></button><button type="button" data-win="maximize"><span aria-hidden="true">+</span></button></span>
               <span class="pics-app" aria-hidden="true">
                 <svg viewBox="0 0 26 20" focusable="false"><path d="M13 10C9 1 1 1 2 6s7 6 11 4zM13 10c4-9 12-9 11-4s-7 6-11 4zM13 10c-3 6-9 9-10 5s5-6 10-5zM13 10c3 6 9 9 10 5s-5-6-10-5z" fill="currentColor" /></svg>
               </span>
-              <h3 class="pics-title" id="ring-title" data-copy="artsy.ring.windowTitle">chibi.muere · Webring</h3>
+              <p class="pics-title" data-copy="artsy.quests.windowTitle">C:\brain\side-quests</p>
             </div>
-            <div class="ring-chips" role="group" data-copy-attr="aria-label={{artsy.ring.filtersLabel}}" aria-label="Filter entries" hidden data-ring-chips></div>
-            <div class="ring-main">
-              <p class="ring-intro" data-copy="artsy.ring.intro">Tiny corners of the internet worth a visit.</p>
-              <ul class="ring-entries">
-                <template data-copy-list="artsy.webring"><li class="ring-entry" data-ring-entry data-kind="{{kind}}" data-cta="{{cta}}" data-name="{{name}}" data-url="{{url}}" data-added="{{added}}"><span class="ring-thumb" aria-hidden="true">{{button}}</span><div class="ring-info"><p class="ring-meta"><span class="ring-badge">{{kind}}</span><span class="ring-new" data-ring-new hidden><span aria-hidden="true">✦</span> {{artsy.ring.new}}</span><span>{{artsy.ring.added}} <time datetime="{{added}}">{{added}}</time></span></p><h4 class="ring-name">{{name}}</h4><p class="ring-note"><strong>{{artsy.ring.why}}</strong> {{note}}</p><p class="ring-actions"><a class="ring-btn" href="{{url}}" target="_blank" rel="noopener"><span data-ring-cta>{{#cta}}{{cta}}{{/cta}}{{^cta}}{{artsy.ring.visit}}{{/cta}}</span> <span aria-hidden="true">↗</span><span class="visually-hidden"> {{site.social.newTab}}</span></a><button class="ring-btn" type="button" hidden data-ring-boost>{{artsy.ring.boost}}</button></p></div></li></template>
-              </ul>
-              <div class="ring-nav" hidden data-ring-nav>
-                <button class="ring-navbtn" type="button" data-ring-prev data-copy="artsy.ring.prev">‹ prev</button>
-                <span aria-hidden="true">|</span>
-                <button class="ring-navbtn" type="button" data-ring-random data-copy="artsy.ring.random">random</button>
-                <span aria-hidden="true">|</span>
-                <button class="ring-navbtn" type="button" data-ring-next data-copy="artsy.ring.next">next ›</button>
-                <span class="ring-pos" data-ring-pos data-copy-attr="data-of={{artsy.ring.of}}"></span>
-              </div>
-              <div class="ring-wall" hidden data-ring-wall>
-                <h4 class="ring-walltitle" data-copy="artsy.ring.wallTitle">The button wall</h4>
-                <ul class="ring-buttons">
-                  <template data-copy-list="artsy.webring"><li><button class="ring-b88" type="button" aria-label="{{name}}, {{kind}}" data-ring-pick>{{button}}</button></li></template>
-                </ul>
-              </div>
-              <p class="visually-hidden" role="status" data-ring-status></p>
+            <div class="quests-head">
+              <h3 class="quests-title" id="quests-title" data-copy="artsy.quests.title">The Unfinished Side-Quest Archive</h3>
+              <p class="quests-intro" data-copy="artsy.quests.intro">I have a lot of ideas. Wanna help me finish one?</p>
             </div>
-            <script type="application/json" data-ring-strings data-copy-json="artsy.ring"></script>
+            <p class="pics-status quests-status">
+              <span><span class="pics-hint-mouse" data-copy="artsy.quests.hint">Click a file for details</span><span class="pics-hint-touch" data-copy="artsy.quests.hintTouch">Tap a file for details</span></span>
+              <span aria-live="polite" hidden data-quests-count data-copy-attr="data-template={{artsy.quests.count}}"></span>
+            </p>
+            <div class="pics-body">
+              <nav class="pics-folders" data-copy-attr="aria-label={{artsy.quests.foldersLabel}}" aria-label="Folders" hidden data-quests-folders>
+                <template data-copy-list="artsy.quests.folders"><button class="pics-folder" type="button" aria-pressed="false" data-quests-pick="{{id}}">{{label}}</button></template>
+              </nav>
+              <div class="quests-main">
+                <p class="quests-cols" aria-hidden="true"><span data-copy="artsy.quests.columns.name">Name</span><span data-copy="artsy.quests.columns.stage">Stage</span><span data-copy="artsy.quests.columns.help">Help wanted</span></p>
+                <div class="quests-list" data-copy-attr="data-ask={{artsy.quests.ask}}">
+                  <template data-copy-list="artsy.quests.files"><details class="quest" name="side-quests" data-folder="{{folder}}"><summary class="quest-row"><span class="quest-chev" aria-hidden="true"></span><span class="quest-id"><span class="quest-file">{{file}}</span><span class="quest-name">{{name}}</span></span><span class="quest-stage" data-stage="{{stage}}">{{stage}}</span><span class="quest-short">{{helpShort}}</span></summary><div class="quest-pane"><dl class="quest-rows"><div><dt>{{artsy.quests.labels.what}}</dt><dd>{{what}}</dd></div><div><dt>{{artsy.quests.labels.made}}</dt><dd>{{made}}</dd></div><div><dt>{{artsy.quests.labels.missing}}</dt><dd>{{missing}}</dd></div><div><dt>{{artsy.quests.labels.help}}</dt><dd>{{help}}</dd></div></dl><p class="quest-actions"><a class="cw-btn" href="#contact" data-quest-ask>{{artsy.quests.fallback}}</a></p></div></details></template>
+                </div>
+                <div class="quests-empty" hidden data-quests-empty>
+                  <p class="quests-empty-title" data-copy="artsy.quests.saved.title">Nothing saved yet.</p>
+                  <p data-copy="artsy.quests.saved.body">When a quest gets finished it moves in here.</p>
+                  <button class="cw-btn" type="button" data-quests-all data-copy="artsy.quests.saved.back">Back to all quests</button>
+                </div>
+              </div>
+            </div>
+            <script type="application/json" data-quests-strings data-copy-json="artsy.quests.dialog"></script>
           </article>
+          <!-- One "Save changes?" window, filled in by quests.js for the file that opened it. -->
+          <dialog class="cw quests-dialog" data-copy-if="artsy.quests.files" aria-labelledby="quests-dialog-title" aria-describedby="quests-dialog-body" data-window data-copy-attr="data-win-name={{artsy.quests.dialog.winName}}" data-win-name="Save changes" data-quests-dialog>
+            <div class="cw-bar">
+              <span class="win-dots" role="group" data-win-controls hidden><button type="button" data-win="close"><span aria-hidden="true">×</span></button><button type="button" data-win="minimize"><span aria-hidden="true">–</span></button><button type="button" data-win="maximize"><span aria-hidden="true">+</span></button></span>
+              <p class="cw-title" data-copy="site.name">chibi.muere</p>
+            </div>
+            <div class="cw-body">
+              <h3 class="cw-name" id="quests-dialog-title" data-quests-dialog-title></h3>
+              <p class="cw-blurb" id="quests-dialog-body" data-quests-dialog-body></p>
+              <p class="quest-actions">
+                <a class="cw-btn quests-join" href="#contact" data-quests-join data-copy="artsy.quests.dialog.join">Join my party</a>
+                <button class="cw-btn" type="button" data-quests-later data-copy="artsy.quests.dialog.later">Not right now</button>
+              </p>
+              <p class="cw-disclaimer" data-copy="artsy.quests.dialog.note">Takes you to my contact links.</p>
+            </div>
+          </dialog>
         </div>
       </section>
 

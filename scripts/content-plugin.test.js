@@ -51,9 +51,9 @@ test("other hooks still render inside a kept element", () => {
 });
 
 test("data-copy-if keeps the element when any of its keys has content", () => {
-  const body = '<section data-copy-if="artsy.pictures artsy.webring">x</section>';
-  assert.equal(run(body, { artsy: { pictures: [], webring: [{ name: "w" }] } }).html, "<section>x</section>");
-  assert.equal(run(body, { artsy: { pictures: [], webring: [] } }).html, "");
+  const body = '<section data-copy-if="artsy.pictures artsy.quests">x</section>';
+  assert.equal(run(body, { artsy: { pictures: [], quests: [{ name: "w" }] } }).html, "<section>x</section>");
+  assert.equal(run(body, { artsy: { pictures: [], quests: [] } }).html, "");
 });
 
 test("page:key reads another page's section, for nav links on other pages", () => {

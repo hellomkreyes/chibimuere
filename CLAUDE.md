@@ -34,10 +34,18 @@ Working notes for chibimuere.com. Read this before changing the site.
 
 ## Windows
 
-- Every retro window (`[data-window]`: Conversation, My Pictures, Webring, the case study Properties dialogs) has working dots top left: close, minimize, maximize. No decorative dots: if a window shows them, they work (`src/js/windows.js`, actions lazy-load from `windows-actions.js`).
+- Every retro window (`[data-window]`: Conversation, My Pictures, Side quests, the case study and "Save changes?" dialogs) has working dots top left: close, minimize, maximize. No decorative dots: if a window shows them, they work (`src/js/windows.js`, actions lazy-load from `windows-actions.js`).
 - Close on a page window leaves a "You closed it" note with Reopen; minimize leaves a note and a tab in the dock (`.win-dock`, z 20, beside the `</>` and cookie buttons). Maximize only opens the "you like it big, eh?" joke.
 - Case study cards have one "Read the case study" button that opens the case's `<dialog>`. Outbound links in the dialog are icons by `kind` (award, press, agency) and only appear when there's a URL. Without JS the card shows a plain link to the live site.
 - Case data (role, made at, live URL, blurb, links, `shot`) lives in `content.json` under `home.cases.cards`. Add `"shot": "/path.webp"` to show a screenshot.
+
+## Side-Quest Archive
+
+- Replaced the webring (Dec 2026). Files live in `home.artsy.quests.files`; each is a native `<details name="side-quests">`, so one stays open at a time without JS.
+- No progress percentages, counts or dates in quest copy: stage is a word. No genAI work in the archive.
+- "Join my party" goes to `#contact`, which is social links only (no form). Don't assume a contact form exists.
+- The Return-from-Leave file stays `"show": false` until M.K. has the okay from work.
+- Filler copy is live on purpose for now; M.K. will replace it.
 
 ## Custom cursors
 

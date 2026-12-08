@@ -1,5 +1,5 @@
 /*
- * Retro windows: every [data-window] (Conversation, My Pictures, Webring and
+ * Retro windows: every [data-window] (Conversation, My Pictures, Side quests and
  * the case study Properties dialogs) gets working controls top left.
  *
  *   close     page window → swaps for a "You closed it" note with Reopen
