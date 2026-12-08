@@ -81,7 +81,7 @@ Hooks in the HTML:
 <p data-copy="hero.lede">…</p>                          <!-- inner HTML -->
 <meta data-copy-attr="content={{meta.description}}">    <!-- attributes -->
 <template data-copy-list="portfolio.projects">…</template> <!-- one copy per item -->
-<section data-copy-if="artsy.pictures artsy.webring">…</section> <!-- only if one has content -->
+<section data-copy-if="artsy.pictures artsy.quests.files">…</section> <!-- only if one has content -->
 ```
 
 Keys starting with `site.` read the shared section, `page:key` reads another
@@ -125,28 +125,32 @@ and Thumbs.db work this way). If a thumbnail crop cuts off the subject, add
 far down the subject sits, like `0.2` for a head near the top) and run
 `npm run images` again after deleting that picture's files in `public/art/`.
 
-## Webring
+## Side-Quest Archive
 
-Entries live in `home.artsy.webring` in `content.json`:
+The Artsy section's second window lists unfinished ideas as files, filed in
+folders. Copy lives in `home.artsy.quests` in `content.json`; each file is:
 
 ```json
 {
-  "kind": "Fanfic",
-  "name": "Title of the thing",
-  "url": "https://…",
-  "button": "♡ FANFIC",
-  "added": "2026-10-02",
-  "note": "Why I'm boosting it, in a line or two.",
-  "cta": "Optional: a one-off call to action"
+  "id": "despacito",
+  "folder": "web",
+  "file": "despacito.html",
+  "name": "Despacito, but you play it",
+  "stage": "workshopping",
+  "what": "What it is, in a line.",
+  "made": "What exists so far.",
+  "missing": "What's left.",
+  "help": "Who or what would help.",
+  "helpShort": "The Help wanted column on desktop"
 }
 ```
 
-`kind` is free text: any new kind gets its own badge, filter chip and one of
-six colour tones automatically. `artsy.ring.kinds` holds optional presets per
-kind (a plural for its chip and a call to action, like "Get cooking" for
-recipes); kinds without one use the catch-all "Go look". `button` is the
-88x31 button's label. The ✦ new sparkle shows for 30 days after `added`.
-Add `"show": false` to hide an entry.
+`folder` matches an `id` in `artsy.quests.folders` (`all` and `saved` are
+built in; Saved shows its empty state until a file moves there). `stage` is
+free text; `"in progress"` gets the accent outline and `"paused"` a dashed
+one. Add `"show": false` to hide a file. Each file's "Help finish this…"
+button opens the "Save changes?" window; its "Join my party" link goes to
+`#contact`. Without JS the button is a plain link to `#contact`.
 
 ## Resume stickers
 

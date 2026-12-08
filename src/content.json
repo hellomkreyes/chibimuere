@@ -662,132 +662,6 @@
           "show": true
         }
       ],
-      "ring": {
-        "windowTitle": "chibi.muere · Webring",
-        "intro": "The bounties of my internet foraging. Please peruse 🙂‍↕️",
-        "filtersLabel": "Filter entries",
-        "all": "All",
-        "why": "Why I’m boosting this:",
-        "added": "added",
-        "new": "new",
-        "boost": "Boost it",
-        "copied": "Link copied!",
-        "prev": "‹ prev",
-        "random": "random",
-        "next": "next ›",
-        "of": "of",
-        "wallTitle": "The button wall",
-        "visit": "Go look",
-        "kinds": {
-          "Fanfic": {
-            "plural": "Fanfic",
-            "cta": "Read the fic"
-          },
-          "Substack": {
-            "plural": "Substack",
-            "cta": "Read on Substack"
-          },
-          "Recipe": {
-            "plural": "Recipes",
-            "cta": "Get cooking"
-          },
-          "Podcast": {
-            "plural": "Podcasts",
-            "cta": "Listen"
-          },
-          "Article": {
-            "plural": "Articles",
-            "cta": "Read the article"
-          },
-          "Website": {
-            "plural": "Websites",
-            "cta": "Visit site"
-          },
-          "Challenge": {
-            "plural": "Challenges",
-            "cta": "Join in"
-          }
-        }
-      },
-      "webring": [
-        {
-          "kind": "Fanfic",
-          "name": "",
-          "url": "",
-          "button": "♡ FANFIC",
-          "added": "",
-          "note": "",
-          "show": false
-        },
-        {
-          "kind": "Substack",
-          "name": "The Chibi Coven",
-          "url": "https://thechibicoven.substack.com/",
-          "button": "✉ COVEN",
-          "added": "2026-10-02",
-          "note": "Placeholder boost: my own Substack, keeping this seat warm until I add a newsletter I love."
-        },
-        {
-          "kind": "Recipe",
-          "name": "",
-          "url": "",
-          "button": "♨ RECIPE",
-          "added": "",
-          "note": "",
-          "show": false
-        },
-        {
-          "kind": "Podcast",
-          "name": "",
-          "url": "",
-          "button": "◉ PODCAST",
-          "added": "",
-          "note": "",
-          "show": false
-        },
-        {
-          "kind": "Article",
-          "name": "",
-          "url": "",
-          "button": "¶ ARTICLE",
-          "added": "",
-          "note": "",
-          "show": false
-        },
-        {
-          "kind": "Website",
-          "name": "eloyb.design",
-          "url": "https://eloyb.design/",
-          "button": "ELOY B",
-          "added": "2026-10-11",
-          "note": "Maximalist, kitsch, a little monster, and a portfolio that reads like a code comment. Proof that a personal site can be loud and still feel personal."
-        },
-        {
-          "kind": "Website",
-          "name": "footer.design",
-          "url": "https://www.footer.design/",
-          "button": "FOOTER",
-          "added": "2026-10-12",
-          "note": "Placeholder boost: M.K. to write why this one's here."
-        },
-        {
-          "kind": "Website",
-          "name": "Mercury Rx",
-          "url": "https://rx.chibimuere.com/",
-          "button": "MERCURY RX",
-          "added": "2026-10-02",
-          "note": "Placeholder boost: my own Mercury retrograde tracker, standing in for a website I really like."
-        },
-        {
-          "kind": "Challenge",
-          "name": "",
-          "url": "",
-          "button": "✦ CHALLENGE",
-          "added": "",
-          "note": "",
-          "show": false
-        }
-      ],
       "folders": [
         {
           "id": "all",
@@ -798,7 +672,263 @@
           "label": "Recycle Bin",
           "bin": true
         }
-      ]
+      ],
+      "quests": {
+        "windowTitle": "C:\\brain\\side-quests",
+        "title": "The Unfinished Side-Quest Archive",
+        "intro": "I have a lot of ideas. Some are half-built, some are sitting in Notion, and some need skills I haven’t unlocked yet. Wanna help me finish one?",
+        "foldersLabel": "Folders",
+        "count": "{shown} of {total} files",
+        "hint": "Click a file for details",
+        "hintTouch": "Tap a file for details",
+        "columns": {
+          "name": "Name",
+          "stage": "Stage",
+          "help": "Help wanted"
+        },
+        "labels": {
+          "what": "What it is",
+          "made": "Made so far",
+          "missing": "Still missing",
+          "help": "Help wanted"
+        },
+        "ask": "Help finish this…",
+        "fallback": "Help me finish it",
+        "saved": {
+          "title": "Nothing saved yet.",
+          "body": "When a quest gets finished it moves in here, with everyone who helped in its credits. Yours could be the first.",
+          "back": "Back to all quests"
+        },
+        "dialog": {
+          "winName": "Save changes",
+          "title": "Save changes to {file}?",
+          "body": "I can’t finish {name} alone. Join my party and help me get it over the line.",
+          "join": "Join my party",
+          "later": "Not right now",
+          "note": "Takes you to my contact links."
+        },
+        "folders": [
+          {
+            "id": "all",
+            "label": "All quests"
+          },
+          {
+            "id": "web",
+            "label": "\\web"
+          },
+          {
+            "id": "reels",
+            "label": "\\reels"
+          },
+          {
+            "id": "grimoire",
+            "label": "\\grimoire"
+          },
+          {
+            "id": "irl",
+            "label": "\\irl"
+          },
+          {
+            "id": "saved",
+            "label": "Saved"
+          }
+        ],
+        "files": [
+          {
+            "id": "wheel",
+            "folder": "web",
+            "file": "wheel-of-life.html",
+            "name": "Wheel of Life",
+            "stage": "planning",
+            "what": "A Grimoire chapter: Voynich zodiac roundels mapped to old calendars and each sign’s herb, with a shared candle bench.",
+            "made": "A mockup and a draft tech plan.",
+            "missing": "Source checking, the candle bench backend, chapter copy.",
+            "help": "A calendar or history nerd to fact-check sources with me.",
+            "helpShort": "Fact-checking help"
+          },
+          {
+            "id": "despacito",
+            "folder": "web",
+            "file": "despacito.html",
+            "name": "Despacito, but you play it",
+            "stage": "workshopping",
+            "what": "One giant word. Each letter is a button that swells and sings its syllable.",
+            "made": "The concept, the a11y plan, and a call: a synth voice, not a real one.",
+            "missing": "The build and the singing synth.",
+            "help": "A Web Audio or sound design nerd.",
+            "helpShort": "Web Audio / sound"
+          },
+          {
+            "id": "bias",
+            "folder": "web",
+            "file": "whos-your-bias.html",
+            "name": "Who’s Your Bias?",
+            "stage": "workshopping",
+            "what": "A K-pop search engine spoof. Search a group, get a results page that teaches you who’s who.",
+            "made": "The concept and a shortlist of open data sources.",
+            "missing": "The hand-picked “famous single” data and the build.",
+            "help": "A K-pop stan who loves a spreadsheet.",
+            "helpShort": "K-pop data curation"
+          },
+          {
+            "id": "blender",
+            "folder": "web",
+            "file": "blender-agent.blend",
+            "name": "Learning Blender with agentic coding",
+            "stage": "idea",
+            "what": "Learning Blender rendering by pair-coding scenes with an AI agent.",
+            "made": "Just the idea.",
+            "missing": "Literally everything. A first render.",
+            "help": "Someone who scripts Blender.",
+            "helpShort": "Blender scripting"
+          },
+          {
+            "id": "tcw",
+            "folder": "reels",
+            "file": "tech-craft-witchery.mp4",
+            "name": "Tech Craft & Witchery",
+            "stage": "in progress",
+            "what": "My Instagram reel series on tech, witchcraft and anime.",
+            "made": "Series concepts, a visual identity and a calendar.",
+            "missing": "Calendar’s set. Creative direction is still cooking.",
+            "help": "Visual storytelling and production help.",
+            "helpShort": "Production help"
+          },
+          {
+            "id": "imwithyou",
+            "folder": "reels",
+            "file": "im-with-you-trend.mp4",
+            "name": "The “I’m With You” trend",
+            "stage": "idea",
+            "what": "My take on the “I’m With You” trend.",
+            "made": "The idea.",
+            "missing": "Filming it.",
+            "help": "Someone to film or edit with me.",
+            "helpShort": "Filming / editing"
+          },
+          {
+            "id": "comeback",
+            "folder": "reels",
+            "file": "comeback.exe",
+            "name": "Comeback.exe",
+            "stage": "in progress",
+            "what": "A reel series about my comeback.",
+            "made": "A plan.",
+            "missing": "Filming and editing.",
+            "help": "Production and editing help.",
+            "helpShort": "Production help"
+          },
+          {
+            "id": "animesunday",
+            "folder": "reels",
+            "file": "anime-sunday-service.mp4",
+            "name": "Anime Sunday Service",
+            "stage": "idea",
+            "what": "A reel series. Anime, every Sunday, with church energy.",
+            "made": "The idea.",
+            "missing": "The first episode.",
+            "help": "Fellow weebs with takes.",
+            "helpShort": "Anime takes"
+          },
+          {
+            "id": "emochurch",
+            "folder": "reels",
+            "file": "emo-church.txt",
+            "name": "Emo Church",
+            "stage": "idea",
+            "what": "Reel ideas for Emo Church.",
+            "made": "A list of ideas.",
+            "missing": "Picking one and filming it.",
+            "help": "Feedback. Tell me which one you’d watch.",
+            "helpShort": "Feedback"
+          },
+          {
+            "id": "deity",
+            "folder": "grimoire",
+            "file": "deity-rosary-mysteries.md",
+            "name": "Deity Rosary Mysteries + Deity Zine",
+            "stage": "in progress",
+            "what": "My deity research and rosary mysteries pages.",
+            "made": "Research and pages in Notion.",
+            "missing": "A public version, and the reel that leads to it.",
+            "help": "Help producing the reel and editing the copy.",
+            "helpShort": "Reel production, editing"
+          },
+          {
+            "id": "precol",
+            "folder": "grimoire",
+            "file": "pre-colonial-guide.md",
+            "name": "Pre-Colonial Research Guide",
+            "stage": "in progress",
+            "what": "A research guide to pre-colonial Philippine history.",
+            "made": "A stack of filed entries. None are verified yet.",
+            "missing": "Checking every entry against the early sources.",
+            "help": "Someone who can check my entries against sources like Plasencia (1589) and Bergaño (1732).",
+            "helpShort": "Source checking"
+          },
+          {
+            "id": "divination",
+            "folder": "grimoire",
+            "file": "divination.md",
+            "name": "Learning tarot, ceromancy and more",
+            "stage": "in progress",
+            "what": "Learning tarot, ceromancy and other divination practices.",
+            "made": "Just getting started.",
+            "missing": "Practice. Lots of it.",
+            "help": "A reader who wants to practice together or share how they learned.",
+            "helpShort": "Practice buddy"
+          },
+          {
+            "id": "garden",
+            "folder": "irl",
+            "file": "flower-bed.todo",
+            "name": "Native flower bed",
+            "stage": "idea",
+            "what": "Ontario native pollinators and witchy herbs.",
+            "made": "A seed plan.",
+            "missing": "Planting it.",
+            "help": "A native-plant gardener.",
+            "helpShort": "Gardening know-how"
+          },
+          {
+            "id": "office",
+            "folder": "irl",
+            "file": "rooftop-office.todo",
+            "name": "Rooftop office décor",
+            "stage": "workshopping",
+            "what": "A goth-punk maximalist office.",
+            "made": "The vibe.",
+            "missing": "The actual décor.",
+            "help": "Thrift and décor recs.",
+            "helpShort": "Décor recs"
+          },
+          {
+            "id": "escrima",
+            "folder": "irl",
+            "file": "escrima.todo",
+            "name": "Escrima / kali / arnis",
+            "stage": "in progress",
+            "what": "Learning Filipino martial arts.",
+            "made": "Sticks: bought.",
+            "missing": "A school, online or in person.",
+            "help": "School recommendations.",
+            "helpShort": "School recs"
+          },
+          {
+            "id": "rfl",
+            "folder": "irl",
+            "file": "return-from-leave.docx",
+            "name": "Return-from-Leave Playbook",
+            "stage": "in progress",
+            "what": "A playbook for coming back to work after parental leave.",
+            "made": "A working draft.",
+            "missing": "Finishing it.",
+            "help": "People who’ve come back from leave.",
+            "helpShort": "Lived experience",
+            "show": false
+          }
+        ]
+      }
     },
     "fartsy": {
       "title": "Fartsy",

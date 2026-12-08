@@ -1961,7 +1961,7 @@ h2 em {
    without JS). src/js/sections/pictures.js adds select / open and a viewer
    with Back, Previous, Next, Rotate and Slideshow. */
 .pics,
-.ring {
+.quests {
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
   overflow: hidden;
   border: 1px solid var(--line);
@@ -2281,7 +2281,7 @@ h2 em {
 
 /* Day skin: pastel glass like the messenger */
 :root:not([data-theme="night"]) .pics,
-:root:not([data-theme="night"]) .ring {
+:root:not([data-theme="night"]) .quests {
   border-color: var(--card-edge);
   border-radius: 14px;
   background: var(--card);
@@ -2352,338 +2352,246 @@ h2 em {
   }
 }
 
-/* 7c2. Artsy: Webring ===================================================== */
-/* Shares the My Pictures window chrome. Without JS every entry is listed;
-   src/js/sections/webring.js shows one at a time with ring nav, filter chips
-   and the 88x31 button wall. */
-.ring-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--line);
-}
-
-.ring-chips[hidden],
-.ring-nav[hidden],
-.ring-wall[hidden],
-.ring-entry[hidden],
-.ring-new[hidden],
-.ring-btn[hidden] {
-  display: none;
-}
-
-.ring-chip {
-  min-height: 34px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  font-size: 12px;
-  cursor: var(--cur-hover);
-}
-
-.ring-chip[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--bg);
-}
-
-.ring-main {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 18px 20px 20px;
-}
-
-.ring-intro {
-  color: var(--ink-soft);
-  font-size: var(--text-xs);
-}
-
-.ring-entries {
+/* 7c2. Artsy: Side-Quest Archive ======================================== */
+/* Shares the My Pictures window chrome (titlebar, status, folder chips). Each
+   file is a <details> sharing one name, so one stays open at a time without JS.
+   From 861px up the summary lays out as a details-view row: Name, Stage, Help. */
+.quests-head {
   display: grid;
-  gap: 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ring-entry {
-  display: flex;
-  gap: 22px;
-}
-
-.ring.is-ready .ring-entry {
-  animation: ring-in 0.35s ease-out both;
-}
-
-@keyframes ring-in {
-  from {
-    opacity: 0;
-    transform: translateX(14px);
-  }
-}
-
-/* Stand-in thumbnail: the entry's 88x31 label on a type-coloured tile */
-.ring-thumb {
-  display: grid;
-  flex-shrink: 0;
-  width: 220px;
-  height: 150px;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  font: 700 13px var(--font-mono);
-  letter-spacing: 0.08em;
-}
-
-.ring-info {
-  display: flex;
-  flex-direction: column;
   gap: 10px;
-  min-width: 0;
+  padding: 20px 16px 16px;
 }
 
-.ring-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-  color: var(--ink-soft);
-  font-size: 11px;
-}
-
-.ring-badge {
-  padding: 3px 10px;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  color: var(--accent);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.ring-new {
-  color: var(--accent);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.ring-new span {
-  display: inline-block;
-  animation: ring-twinkle 1.6s ease-in-out infinite;
-}
-
-@keyframes ring-twinkle {
-  50% {
-    opacity: 0.5;
-    transform: scale(0.8);
-  }
-}
-
-.ring-name {
+.quests-title {
   margin: 0;
-  color: var(--title-ink, var(--ink));
-  font: 400 clamp(1.6rem, 3vw, 2.1rem) / 1.05 var(--font-coquette);
+  color: var(--title-ink);
+  font: 400 clamp(1.75rem, 5vw, 2.75rem) / 1.1 var(--font-coquette);
 }
 
-.ring-note {
-  font-size: 14px;
+.quests-intro {
+  max-width: 60ch;
+  margin: 0;
   line-height: 1.6;
 }
 
-.ring-note strong {
-  color: var(--accent);
+.quests-main {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 8px;
 }
 
-.ring-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+.quests-cols {
+  display: none;
 }
 
-.ring-btn {
-  display: inline-flex;
+.quest {
+  border-bottom: 1px solid var(--line-soft, var(--line));
+}
+
+.quest[hidden],
+.quests-empty[hidden] {
+  display: none;
+}
+
+.quest-row {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  gap: 10px 12px;
   align-items: center;
-  gap: 4px;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 2px solid rgba(120, 100, 90, 0.3);
+  min-height: 56px;
+  padding: 10px 16px;
+  list-style: none;
+  cursor: var(--cur-hover);
+}
+
+.quest-row::-webkit-details-marker {
+  display: none;
+}
+
+.quest-row:hover {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+.quest-row:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.quest-chev::before {
+  content: "▸";
+  color: var(--accent);
+  font: 12px/1 var(--font-mono);
+}
+
+.quest[open] .quest-chev::before {
+  content: "▾";
+}
+
+.quest-id {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.quest-file {
+  font: 700 14px/1.35 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.quest-name,
+.quest-short {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.quest-stage {
+  justify-self: end;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: #fff;
-  color: var(--ink);
-  font: 700 var(--text-xs) var(--font-mono);
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  cursor: var(--cur-hover);
+  color: var(--ink-soft);
+  font: 12px/1.3 var(--font-mono);
+  white-space: nowrap;
 }
 
-.ring-btn:hover {
+.quest-stage[data-stage="in progress"] {
   border-color: var(--accent);
+  color: var(--ink);
 }
 
-.ring-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 2px 0;
-  border-block: 1px dashed var(--line);
+.quest-stage[data-stage="paused"] {
+  border-style: dashed;
+}
+
+.quest-short {
+  display: none;
+}
+
+.quest-pane {
+  display: grid;
+  gap: 16px;
+  padding: 4px 16px 20px 40px;
+}
+
+.quest-rows {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.quest-rows div {
+  display: grid;
+  gap: 2px;
+}
+
+.quest-rows dt {
   color: var(--ink-soft);
-}
-
-.ring-navbtn {
-  min-height: 40px;
-  padding: 0 12px;
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font: 700 var(--text-xs) var(--font-mono);
-  cursor: var(--cur-hover);
-}
-
-.ring-navbtn:hover {
-  text-decoration: underline;
-}
-
-.ring-pos {
-  margin-left: 12px;
-  font-size: 12px;
-}
-
-.ring-walltitle {
-  margin: 0 0 8px;
-  color: var(--ink-soft);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font: 700 12px/1.6 var(--font-mono);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.ring-buttons {
+.quest-rows dd {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.quest-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
-/* Classic 88x31 buttons, drawn in CSS until real button images arrive */
-.ring-b88 {
-  width: 88px;
-  height: 31px;
-  padding: 0 4px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  font: 700 9px / 1 var(--font-mono);
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  cursor: var(--cur-hover);
+.quests-tally {
+  font-weight: 400;
 }
 
-.ring-b88[aria-current="true"] {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent);
+.quests-empty {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 32px 16px;
 }
 
-/* Cinematic: the button wall is a strip of film, with sprocket holes top and bottom. */
-.ring-wall {
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  background:
-    radial-gradient(circle, var(--bg) 2.5px, transparent 3px) top 4px left 8px / 14px 10px repeat-x,
-    radial-gradient(circle, var(--bg) 2.5px, transparent 3px) bottom 4px left 8px / 14px 10px repeat-x,
-    var(--panel);
+.quests-empty p {
+  max-width: 46ch;
+  margin: 0;
 }
 
-.ring-wall .ring-buttons {
-  padding: 8px 0;
+.quests-empty .quests-empty-title {
+  font: 700 15px/1.4 var(--font-mono);
 }
 
-/* Letterbox: each featured entry sits between thin bars, like a frame. */
-.ring-entry {
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
+dialog.quests-dialog {
+  width: min(calc(100% - 24px), 440px);
 }
 
-.ring-entry:first-child {
-  border-top: 0;
-  padding-top: 0;
+.quests-dialog .cw-name {
+  margin: 0;
 }
 
-@media (max-width: 700px) {
-  .ring-entry {
-    flex-direction: column;
+@media (min-width: 861px) {
+  .quests-head {
+    padding: 28px 24px 20px;
   }
 
-  .ring-thumb {
-    width: 100%;
+  .quests-cols,
+  .quest-row {
+    grid-template-columns: 14px minmax(0, 2.2fr) 120px minmax(0, 1.6fr);
+    gap: 16px;
+  }
+
+  .quests-cols {
+    display: grid;
+    margin: 0;
+    padding: 12px 16px 8px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-soft);
+    font: 700 12px/1.4 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .quests-cols::before {
+    content: "";
+  }
+
+  .quest-stage {
+    justify-self: start;
+  }
+
+  .quest-short {
+    display: block;
+  }
+
+  .quest-pane {
+    padding: 4px 16px 24px 46px;
+  }
+
+  .quest-rows div {
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 16px;
   }
 }
 
-/* Six tones, assigned per kind by webring.js (a hash of the kind's name), so
-   any new kind gets a stable colour. The tile and its 88x31 button share it. */
-.ring-thumb,
-.ring-b88 { background: #fff; color: #2a2320; }
-:is(.ring-thumb, .ring-b88)[data-tone="1"] { background: #ffe0ec; color: #8a2f5c; }
-:is(.ring-thumb, .ring-b88)[data-tone="2"] { background: #ffeedd; color: #7a4a1c; }
-:is(.ring-thumb, .ring-b88)[data-tone="3"] { background: #fbf1b8; color: #6a5410; }
-:is(.ring-thumb, .ring-b88)[data-tone="4"] { background: #ece2ff; color: #4f3a99; }
-:is(.ring-thumb, .ring-b88)[data-tone="5"] { background: #d9f2e8; color: #1f5a44; }
-:is(.ring-thumb, .ring-b88)[data-tone="6"] { background: #dde8ff; color: #3b3a8f; }
-
-/* Night */
-:root[data-theme="night"] .ring-chip,
-:root[data-theme="night"] .ring-thumb,
-:root[data-theme="night"] .ring-badge,
-:root[data-theme="night"] .ring-btn {
-  border-radius: 2px;
-}
-
-:root[data-theme="night"] .ring-name {
+:root[data-theme="night"] .quests-title {
   color: var(--ink);
-  font-family: var(--font-gothic);
+  font: 700 clamp(1.5rem, 4vw, 2.25rem) / 1.15 var(--font-mono);
+  text-transform: lowercase;
 }
 
-:root[data-theme="night"] .ring-badge {
-  border-color: var(--cyan);
-  color: var(--cyan);
+:root[data-theme="night"] .quest-stage {
+  border-radius: 0;
 }
 
-:root[data-theme="night"] .ring-btn {
+:root[data-theme="night"] .quest-stage[data-stage="in progress"] {
   border-color: var(--red);
-  background: var(--bg);
 }
 
-:root[data-theme="night"] .ring-chip[aria-pressed="true"] {
-  background: var(--red);
-  color: #000;
-}
-
-/* Night: black tiles; the tone picks the ink */
-:root[data-theme="night"] :is(.ring-thumb, .ring-b88) { background: #07060a; color: #e7e7ee; }
-:root[data-theme="night"] :is(.ring-thumb, .ring-b88):is([data-tone="1"], [data-tone="4"]) { color: var(--red); }
-:root[data-theme="night"] :is(.ring-thumb, .ring-b88):is([data-tone="2"], [data-tone="5"]) { color: var(--cyan); }
-:root[data-theme="night"] :is(.ring-thumb, .ring-b88)[data-tone="3"] { background: var(--cyan); color: #07060a; }
-:root[data-theme="night"] :is(.ring-thumb, .ring-b88)[data-tone="6"] { background: var(--red); color: #07060a; }
-
-@media (max-width: 640px) {
-  .ring-entry {
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .ring-thumb {
-    width: 100%;
-    height: 96px;
-  }
+:root[data-theme="night"] .quest-row:hover {
+  background: rgba(25, 227, 240, 0.06);
 }
 
 /* 7d. Fartsy: Dream Blunt Rotation ======================================= */
@@ -5217,7 +5125,7 @@ h2 em {
 .low-power .card,
 .low-power .msn,
 .low-power .pics,
-.low-power .ring,
+.low-power .quests,
 .low-power .panel,
 .low-power .site-header,
 .low-power .theme-toggle,
@@ -5232,7 +5140,7 @@ h2 em {
 :root.low-power:not([data-theme="night"]) .card,
 :root.low-power:not([data-theme="night"]) .msn,
 :root.low-power:not([data-theme="night"]) .pics,
-:root.low-power:not([data-theme="night"]) .ring,
+:root.low-power:not([data-theme="night"]) .quests,
 :root.low-power:not([data-theme="night"]) .panel {
   background: rgba(255, 255, 255, 0.68);
 }
@@ -5326,7 +5234,7 @@ h2 em {
   .panel,
   .msn,
   .pics,
-  .ring,
+  .quests,
   .card,
   .site-nav,
   .site-header.is-scrolled {
@@ -5616,7 +5524,7 @@ h2 em {
 }
 
 /* 7z. Windows ============================================================ */
-/* Every retro window (Conversation, My Pictures, Webring, the case study
+/* Every retro window (Conversation, My Pictures, Side quests, the case study
    Properties windows) has working controls top left: close, minimize (to the
    dock beside the </> and cookie buttons) and maximize (a joke). The buttons
    stay hidden until src/js/windows.js wires them, so they're never fake. */

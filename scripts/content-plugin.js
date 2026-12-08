@@ -38,8 +38,8 @@ import {
  *   <script type="application/json" data-copy-json="site.ui"></script>
  *     → that value as JSON, for strings the scripts put on the page.
  *
- *   <section id="artsy" data-copy-if="artsy.pictures artsy.webring">…</section>
- *   <a href="#artsy" data-copy-if="artsy.pictures artsy.webring">…</a>
+ *   <section id="artsy" data-copy-if="artsy.pictures artsy.quests">…</section>
+ *   <a href="#artsy" data-copy-if="artsy.pictures artsy.quests">…</a>
  *     → the whole element is dropped unless at least one of the
  *       space-separated keys has content (not unset, "", false, an empty
  *       object, or a list with no shown items), so a section and its nav link
