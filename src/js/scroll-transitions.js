@@ -17,8 +17,8 @@ import { animateSection } from "./motion-controller.js";
 
 const SECTIONS = ".brands-section, .portfolio-section, .artsy-section, .fartsy-section, .contact-band, .resume-section";
 const HEADING = ":scope > .shell h2";
-// The Artsy windows (My Pictures, Side quests) rise into place as they scroll in: one cinematic beat.
-const WINDOWS = ":scope > .shell > .pics, :scope > .shell > .quests";
+// The Artsy windows (My Pictures, LFG) rise into place as they scroll in: one cinematic beat.
+const WINDOWS = ":scope > .shell > .pics, :scope > .shell > .lfg";
 
 // The motion controller registers whatever these resolve to (module.default); keep the classes too.
 let ScrollTrigger = null;

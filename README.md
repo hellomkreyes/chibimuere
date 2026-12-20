@@ -81,7 +81,7 @@ Hooks in the HTML:
 <p data-copy="hero.lede">…</p>                          <!-- inner HTML -->
 <meta data-copy-attr="content={{meta.description}}">    <!-- attributes -->
 <template data-copy-list="portfolio.projects">…</template> <!-- one copy per item -->
-<section data-copy-if="artsy.pictures artsy.quests.files">…</section> <!-- only if one has content -->
+<section data-copy-if="artsy.pictures artsy.lfg.stages">…</section> <!-- only if one has content -->
 ```
 
 Keys starting with `site.` read the shared section, `page:key` reads another
@@ -125,32 +125,34 @@ and Thumbs.db work this way). If a thumbnail crop cuts off the subject, add
 far down the subject sits, like `0.2` for a head near the top) and run
 `npm run images` again after deleting that picture's files in `public/art/`.
 
-## Side-Quest Archive
+## LFG
 
-The Artsy section's second window lists unfinished ideas as files, filed in
-folders. Copy lives in `home.artsy.quests` in `content.json`; each file is:
+The Artsy section's second block is **LFG**: Looking For Group, or Let's
+F*cking Go if you tap the title 7 times. Copy lives in `home.artsy.lfg` in
+`content.json`. Each project is a stage:
 
 ```json
 {
-  "id": "despacito",
-  "folder": "web",
-  "file": "despacito.html",
-  "name": "Despacito, but you play it",
-  "stage": "workshopping",
-  "what": "What it is, in a line.",
-  "made": "What exists so far.",
-  "missing": "What's left.",
-  "help": "Who or what would help.",
-  "helpShort": "The Help wanted column on desktop"
+  "id": "kaidenpa",
+  "name": "Kaidenpa",
+  "level": "build",
+  "levelN": 4,
+  "status": "PR 5 in review",
+  "role1": "3D horror artist",
+  "role2": "Sound designer",
+  "loot": "[PAID / CREDIT / TBD]"
 }
 ```
 
-`folder` matches an `id` in `artsy.quests.folders` (`all` and `saved` are
-built in; Saved shows its empty state until a file moves there). `stage` is
-free text; `"in progress"` gets the accent outline and `"paused"` a dashed
-one. Add `"show": false` to hide a file. Each file's "Help finish this…"
-button opens the "Save changes?" window; its "Join my party" link goes to
-`#contact`. Without JS the button is a plain link to `#contact`.
+`level` is the word visitors read (idea, plan, design, build, live) and
+`levelN` (1 to 5) fills that many pips beside it. `role1` and `role2` are the
+open P2 and P3 slots; leave `role2` out for one slot. `loot` is what the
+collaborator gets. Add `"show": false` to hide a stage.
+
+Without JS, "Press start" is a plain link to `#contact`. With JS it opens
+player select (one button per open slot), then the co-op screen with a
+CONTINUE? countdown (it doesn't tick while motion is paused) and the join
+link, which moves focus to the contact heading. Esc or Back closes it.
 
 ## Resume stickers
 
