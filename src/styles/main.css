@@ -2357,7 +2357,6 @@ h2 em {
 .lfg {
   display: grid;
   gap: 20px;
-  max-width: 640px;
   margin-top: clamp(2.5rem, 6vw, 4.5rem);
 }
 
@@ -2672,6 +2671,63 @@ h2 em {
   margin: 0;
   color: var(--ink-soft);
   font: var(--text-xs) / 1.55 var(--font-mono);
+}
+
+/* Desktop: full width. The header becomes a marquee row (title left, pitch and
+   coin line right) and the stages sit two by two, each card stretched to its
+   row so the Press start buttons line up along the bottom. */
+@media (min-width: 861px) {
+  .lfg {
+    gap: 28px;
+  }
+
+  .lfg-head {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "kicker kicker"
+      "title intro"
+      "title coin";
+    column-gap: clamp(24px, 4vw, 56px);
+    align-items: end;
+  }
+
+  .lfg-kicker {
+    grid-area: kicker;
+  }
+
+  .lfg-title {
+    grid-area: title;
+    font-size: clamp(8rem, 13vw, 11rem);
+  }
+
+  .lfg-intro {
+    grid-area: intro;
+    font-size: 18px;
+  }
+
+  .lfg-coin {
+    grid-area: coin;
+    align-self: start;
+  }
+
+  .lfg-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .lfg-slots {
+    align-content: start;
+  }
+
+  .lfg-stage {
+    grid-template-rows: auto auto 1fr auto auto;
+    padding: 20px;
+  }
+
+  .lfg-stage-name {
+    font-size: 26px;
+    line-height: 32px;
+  }
 }
 
 /* Night: brutalist slabs, Pirata One with the red/cyan split. */
