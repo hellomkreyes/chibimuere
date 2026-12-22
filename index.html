@@ -155,7 +155,7 @@
           aria-label="Primary navigation">
           <a href="#bio"><span aria-hidden="true" data-copy="site.nav.bio.emoji">💀</span> <span data-copy="site.nav.bio.label">Bio</span></a>
           <a href="#portfolio"><span aria-hidden="true" data-copy="site.nav.portfolio.emoji">🔮</span> <span data-copy="site.nav.portfolio.label">Portfolio</span></a>
-          <a href="#artsy" data-copy-if="artsy.pictures artsy.webring"><span aria-hidden="true" data-copy="site.nav.artsy.emoji">🎨</span> <span data-copy="site.nav.artsy.label">Artsy</span></a>
+          <a href="#artsy" data-copy-if="artsy.pictures artsy.lfg.stages"><span aria-hidden="true" data-copy="site.nav.artsy.emoji">🎨</span> <span data-copy="site.nav.artsy.label">Artsy</span></a>
           <a href="#fartsy" data-copy-if="fartsy.collabs fartsy.rotation"><span aria-hidden="true" data-copy="site.nav.fartsy.emoji">💩</span> <span data-copy="site.nav.fartsy.label">Fartsy</span></a>
           <a href="resume.html"><span aria-hidden="true" data-copy="site.nav.resume.emoji">📜</span> <span data-copy="site.nav.resume.label">Resume</span></a>
           <a href="#contact"><span aria-hidden="true" data-copy="site.nav.contact.emoji">💌</span> <span data-copy="site.nav.contact.label">Contact</span></a>
@@ -431,8 +431,8 @@
         </div>
       </section>
 
-      <!-- Artsy: My Pictures + Webring. Dropped at build time (with its nav link) until one has content. -->
-      <section id="artsy" class="artsy-section" data-copy-if="artsy.pictures artsy.webring" aria-labelledby="artsy-title">
+      <!-- Artsy: My Pictures + LFG. Dropped at build time (with its nav link) until one has content. -->
+      <section id="artsy" class="artsy-section" data-copy-if="artsy.pictures artsy.lfg.stages" aria-labelledby="artsy-title">
         <div class="shell">
           <h2 id="artsy-title" data-copy="artsy.title">Artsy</h2>
 
@@ -472,39 +472,21 @@
             </div>
           </article>
 
-          <!-- Webring: one featured entry at a time, ring nav, filter chips and an 88x31 button wall.
-               Without JS every entry shows as a plain list; src/js/sections/webring.js adds the rest. -->
-          <article class="ring" data-copy-if="artsy.webring" data-section="webring" aria-labelledby="ring-title" data-window data-win-name="Webring">
-            <div class="pics-titlebar">
-              <span class="win-dots" role="group" data-win-controls hidden><button type="button" data-win="close"><span aria-hidden="true">×</span></button><button type="button" data-win="minimize"><span aria-hidden="true">–</span></button><button type="button" data-win="maximize"><span aria-hidden="true">+</span></button></span>
-              <span class="pics-app" aria-hidden="true">
-                <svg viewBox="0 0 26 20" focusable="false"><path d="M13 10C9 1 1 1 2 6s7 6 11 4zM13 10c4-9 12-9 11-4s-7 6-11 4zM13 10c-3 6-9 9-10 5s5-6 10-5zM13 10c3 6 9 9 10 5s-5-6-10-5z" fill="currentColor" /></svg>
-              </span>
-              <h3 class="pics-title" id="ring-title" data-copy="artsy.ring.windowTitle">chibi.muere · Webring</h3>
+          <!-- LFG: Looking For Group (or Let's F*cking Go). Each project is a stage with open player
+               slots. Without JS every stage's "Press start" is a plain link to #contact; src/js/sections/lfg.js
+               turns it into player select and the co-op screen, and adds the 7-tap title easter egg. -->
+          <article class="lfg" data-copy-if="artsy.lfg.stages" data-section="lfg" aria-labelledby="lfg-title">
+            <div class="lfg-head">
+              <p class="lfg-kicker" data-lfg-kicker data-copy="artsy.lfg.kicker">Looking for group</p>
+              <h3 class="lfg-title" id="lfg-title"><span data-lfg-title data-copy="artsy.lfg.title">LFG</span><span class="lfg-fire" aria-hidden="true" data-copy="artsy.lfg.titleEmoji">🔥</span></h3>
+              <p class="lfg-intro" data-lfg-intro data-copy="artsy.lfg.intro">Every project here is a stage I can’t clear solo.</p>
+              <p class="lfg-coin"><span data-copy="artsy.lfg.coin">Insert coin · co-op open</span> <span class="lfg-caret" aria-hidden="true">▮</span></p>
             </div>
-            <div class="ring-chips" role="group" data-copy-attr="aria-label={{artsy.ring.filtersLabel}}" aria-label="Filter entries" hidden data-ring-chips></div>
-            <div class="ring-main">
-              <p class="ring-intro" data-copy="artsy.ring.intro">Tiny corners of the internet worth a visit.</p>
-              <ul class="ring-entries">
-                <template data-copy-list="artsy.webring"><li class="ring-entry" data-ring-entry data-kind="{{kind}}" data-cta="{{cta}}" data-name="{{name}}" data-url="{{url}}" data-added="{{added}}"><span class="ring-thumb" aria-hidden="true">{{button}}</span><div class="ring-info"><p class="ring-meta"><span class="ring-badge">{{kind}}</span><span class="ring-new" data-ring-new hidden><span aria-hidden="true">✦</span> {{artsy.ring.new}}</span><span>{{artsy.ring.added}} <time datetime="{{added}}">{{added}}</time></span></p><h4 class="ring-name">{{name}}</h4><p class="ring-note"><strong>{{artsy.ring.why}}</strong> {{note}}</p><p class="ring-actions"><a class="ring-btn" href="{{url}}" target="_blank" rel="noopener"><span data-ring-cta>{{#cta}}{{cta}}{{/cta}}{{^cta}}{{artsy.ring.visit}}{{/cta}}</span> <span aria-hidden="true">↗</span><span class="visually-hidden"> {{site.social.newTab}}</span></a><button class="ring-btn" type="button" hidden data-ring-boost>{{artsy.ring.boost}}</button></p></div></li></template>
-              </ul>
-              <div class="ring-nav" hidden data-ring-nav>
-                <button class="ring-navbtn" type="button" data-ring-prev data-copy="artsy.ring.prev">‹ prev</button>
-                <span aria-hidden="true">|</span>
-                <button class="ring-navbtn" type="button" data-ring-random data-copy="artsy.ring.random">random</button>
-                <span aria-hidden="true">|</span>
-                <button class="ring-navbtn" type="button" data-ring-next data-copy="artsy.ring.next">next ›</button>
-                <span class="ring-pos" data-ring-pos data-copy-attr="data-of={{artsy.ring.of}}"></span>
-              </div>
-              <div class="ring-wall" hidden data-ring-wall>
-                <h4 class="ring-walltitle" data-copy="artsy.ring.wallTitle">The button wall</h4>
-                <ul class="ring-buttons">
-                  <template data-copy-list="artsy.webring"><li><button class="ring-b88" type="button" aria-label="{{name}}, {{kind}}" data-ring-pick>{{button}}</button></li></template>
-                </ul>
-              </div>
-              <p class="visually-hidden" role="status" data-ring-status></p>
-            </div>
-            <script type="application/json" data-ring-strings data-copy-json="artsy.ring"></script>
+            <ol class="lfg-stages">
+              <template data-copy-list="artsy.lfg.stages"><li class="lfg-stage" data-lfg-stage data-name="{{name}}"><div class="lfg-stage-top"><h4 class="lfg-stage-name">{{name}}</h4><p class="lfg-chip">{{artsy.lfg.labels.stage}} {{@num}}</p></div><p class="lfg-level"><span>{{artsy.lfg.labels.level}} {{level}}</span><span class="lfg-pips" data-level="{{levelN}}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></p><ul class="lfg-slots"><li class="lfg-slot lfg-p1"><span class="lfg-av">P1</span><span class="lfg-who"><b>{{artsy.lfg.labels.p1}}</b><span>{{artsy.lfg.labels.p1Role}}</span></span><span class="lfg-state">{{artsy.lfg.labels.ready}}</span></li>{{#role1}}<li class="lfg-slot" data-lfg-slot="P2" data-role="{{role1}}"><span class="lfg-av">P2</span><span class="lfg-who"><b>{{role1}}</b></span><span class="lfg-state lfg-open">{{artsy.lfg.labels.open}}</span></li>{{/role1}}{{#role2}}<li class="lfg-slot" data-lfg-slot="P3" data-role="{{role2}}"><span class="lfg-av">P3</span><span class="lfg-who"><b>{{role2}}</b></span><span class="lfg-state lfg-open">{{artsy.lfg.labels.open}}</span></li>{{/role2}}</ul><p class="lfg-meta">{{status}} · {{artsy.lfg.labels.loot}} {{loot}}</p><div class="lfg-play" data-lfg-play><a class="lfg-btn lfg-start" href="#contact" data-lfg-start>{{artsy.lfg.start}}</a></div></li></template>
+            </ol>
+            <p class="lfg-foot" data-copy="artsy.lfg.footer">Coming soon to this cabinet.</p>
+            <script type="application/json" data-lfg-strings data-copy-json="artsy.lfg.flow"></script>
           </article>
         </div>
       </section>

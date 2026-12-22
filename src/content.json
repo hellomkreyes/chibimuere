@@ -662,132 +662,6 @@
           "show": true
         }
       ],
-      "ring": {
-        "windowTitle": "chibi.muere · Webring",
-        "intro": "The bounties of my internet foraging. Please peruse 🙂‍↕️",
-        "filtersLabel": "Filter entries",
-        "all": "All",
-        "why": "Why I’m boosting this:",
-        "added": "added",
-        "new": "new",
-        "boost": "Boost it",
-        "copied": "Link copied!",
-        "prev": "‹ prev",
-        "random": "random",
-        "next": "next ›",
-        "of": "of",
-        "wallTitle": "The button wall",
-        "visit": "Go look",
-        "kinds": {
-          "Fanfic": {
-            "plural": "Fanfic",
-            "cta": "Read the fic"
-          },
-          "Substack": {
-            "plural": "Substack",
-            "cta": "Read on Substack"
-          },
-          "Recipe": {
-            "plural": "Recipes",
-            "cta": "Get cooking"
-          },
-          "Podcast": {
-            "plural": "Podcasts",
-            "cta": "Listen"
-          },
-          "Article": {
-            "plural": "Articles",
-            "cta": "Read the article"
-          },
-          "Website": {
-            "plural": "Websites",
-            "cta": "Visit site"
-          },
-          "Challenge": {
-            "plural": "Challenges",
-            "cta": "Join in"
-          }
-        }
-      },
-      "webring": [
-        {
-          "kind": "Fanfic",
-          "name": "",
-          "url": "",
-          "button": "♡ FANFIC",
-          "added": "",
-          "note": "",
-          "show": false
-        },
-        {
-          "kind": "Substack",
-          "name": "The Chibi Coven",
-          "url": "https://thechibicoven.substack.com/",
-          "button": "✉ COVEN",
-          "added": "2026-10-02",
-          "note": "Placeholder boost: my own Substack, keeping this seat warm until I add a newsletter I love."
-        },
-        {
-          "kind": "Recipe",
-          "name": "",
-          "url": "",
-          "button": "♨ RECIPE",
-          "added": "",
-          "note": "",
-          "show": false
-        },
-        {
-          "kind": "Podcast",
-          "name": "",
-          "url": "",
-          "button": "◉ PODCAST",
-          "added": "",
-          "note": "",
-          "show": false
-        },
-        {
-          "kind": "Article",
-          "name": "",
-          "url": "",
-          "button": "¶ ARTICLE",
-          "added": "",
-          "note": "",
-          "show": false
-        },
-        {
-          "kind": "Website",
-          "name": "eloyb.design",
-          "url": "https://eloyb.design/",
-          "button": "ELOY B",
-          "added": "2026-10-11",
-          "note": "Maximalist, kitsch, a little monster, and a portfolio that reads like a code comment. Proof that a personal site can be loud and still feel personal."
-        },
-        {
-          "kind": "Website",
-          "name": "footer.design",
-          "url": "https://www.footer.design/",
-          "button": "FOOTER",
-          "added": "2026-10-12",
-          "note": "Placeholder boost: M.K. to write why this one's here."
-        },
-        {
-          "kind": "Website",
-          "name": "Mercury Rx",
-          "url": "https://rx.chibimuere.com/",
-          "button": "MERCURY RX",
-          "added": "2026-10-02",
-          "note": "Placeholder boost: my own Mercury retrograde tracker, standing in for a website I really like."
-        },
-        {
-          "kind": "Challenge",
-          "name": "",
-          "url": "",
-          "button": "✦ CHALLENGE",
-          "added": "",
-          "note": "",
-          "show": false
-        }
-      ],
       "folders": [
         {
           "id": "all",
@@ -798,7 +672,80 @@
           "label": "Recycle Bin",
           "bin": true
         }
-      ]
+      ],
+      "lfg": {
+        "title": "LFG",
+        "titleEmoji": "🔥",
+        "kicker": "Looking for group",
+        "intro": "Every project here is a stage I can’t clear solo. Pick a slot, press start, and we play it co-op.",
+        "coin": "Insert coin · co-op open",
+        "labels": {
+          "stage": "Stage",
+          "level": "Level:",
+          "p1": "chibi.muere",
+          "p1Role": "code + direction",
+          "ready": "Ready",
+          "open": "Open",
+          "loot": "Loot:"
+        },
+        "start": "Press start",
+        "flow": {
+          "kickerEgg": "Let’s f*cking go",
+          "introEgg": "Cheat code accepted. Every slot now comes with hype.",
+          "tapLabel": "LFG",
+          "select": "Player select",
+          "slot": "{p} · {role}",
+          "back": "Back",
+          "vsPlayers": "P1 chibi.muere + {p} you",
+          "vsRole": "{role} · {name}",
+          "vs": "Let’s f*cking go",
+          "continue": "Continue?",
+          "always": "always",
+          "join": "Yes, join my party",
+          "note": "Takes you to my contact links."
+        },
+        "stages": [
+          {
+            "id": "kaidenpa",
+            "name": "Kaidenpa",
+            "level": "build",
+            "levelN": 4,
+            "status": "PR 5 in review",
+            "role1": "3D horror artist",
+            "role2": "Sound designer",
+            "loot": "[PAID / CREDIT / TBD]"
+          },
+          {
+            "id": "drama",
+            "name": "Drama",
+            "level": "plan",
+            "levelN": 2,
+            "status": "Plan v1 awaiting approval",
+            "role1": "Blender modeller",
+            "loot": "[PAID / CREDIT / TBD]"
+          },
+          {
+            "id": "blue",
+            "name": "The Blue Text",
+            "level": "design",
+            "levelN": 3,
+            "status": "Script v2 done",
+            "role1": "Illustrator for Blue",
+            "role2": "Ink / watercolour artist",
+            "loot": "[PAID / CREDIT / TBD]"
+          },
+          {
+            "id": "blunt",
+            "name": "Dream Blunt Rotation",
+            "level": "design",
+            "levelN": 3,
+            "status": "4 poster styles locked",
+            "role1": "Kawaii illustrator",
+            "loot": "[PAID / CREDIT / TBD]"
+          }
+        ],
+        "footer": "Coming soon to this cabinet: Luna Pie visualizer, Who’s Your Bias?, Channel Orange sibling"
+      }
     },
     "fartsy": {
       "title": "Fartsy",

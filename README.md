@@ -81,7 +81,7 @@ Hooks in the HTML:
 <p data-copy="hero.lede">…</p>                          <!-- inner HTML -->
 <meta data-copy-attr="content={{meta.description}}">    <!-- attributes -->
 <template data-copy-list="portfolio.projects">…</template> <!-- one copy per item -->
-<section data-copy-if="artsy.pictures artsy.webring">…</section> <!-- only if one has content -->
+<section data-copy-if="artsy.pictures artsy.lfg.stages">…</section> <!-- only if one has content -->
 ```
 
 Keys starting with `site.` read the shared section, `page:key` reads another
@@ -125,28 +125,34 @@ and Thumbs.db work this way). If a thumbnail crop cuts off the subject, add
 far down the subject sits, like `0.2` for a head near the top) and run
 `npm run images` again after deleting that picture's files in `public/art/`.
 
-## Webring
+## LFG
 
-Entries live in `home.artsy.webring` in `content.json`:
+The Artsy section's second block is **LFG**: Looking For Group, or Let's
+F*cking Go if you tap the title 7 times. Copy lives in `home.artsy.lfg` in
+`content.json`. Each project is a stage:
 
 ```json
 {
-  "kind": "Fanfic",
-  "name": "Title of the thing",
-  "url": "https://…",
-  "button": "♡ FANFIC",
-  "added": "2026-10-02",
-  "note": "Why I'm boosting it, in a line or two.",
-  "cta": "Optional: a one-off call to action"
+  "id": "kaidenpa",
+  "name": "Kaidenpa",
+  "level": "build",
+  "levelN": 4,
+  "status": "PR 5 in review",
+  "role1": "3D horror artist",
+  "role2": "Sound designer",
+  "loot": "[PAID / CREDIT / TBD]"
 }
 ```
 
-`kind` is free text: any new kind gets its own badge, filter chip and one of
-six colour tones automatically. `artsy.ring.kinds` holds optional presets per
-kind (a plural for its chip and a call to action, like "Get cooking" for
-recipes); kinds without one use the catch-all "Go look". `button` is the
-88x31 button's label. The ✦ new sparkle shows for 30 days after `added`.
-Add `"show": false` to hide an entry.
+`level` is the word visitors read (idea, plan, design, build, live) and
+`levelN` (1 to 5) fills that many pips beside it. `role1` and `role2` are the
+open P2 and P3 slots; leave `role2` out for one slot. `loot` is what the
+collaborator gets. Add `"show": false` to hide a stage.
+
+Without JS, "Press start" is a plain link to `#contact`. With JS it opens
+player select (one button per open slot), then the co-op screen with a
+CONTINUE? countdown (it doesn't tick while motion is paused) and the join
+link, which moves focus to the contact heading. Esc or Back closes it.
 
 ## Resume stickers
 
