@@ -1,7 +1,8 @@
-# Do not crawl or index this site, except the two standalone pieces.
+# Do not crawl or index this site, except the standalone pieces.
 User-agent: *
 Allow: /lasagna/
 Allow: /readme/
+Allow: /seven-moons/
 Disallow: /
 
 # AI crawlers

@@ -255,9 +255,13 @@ so it never picks up changes to the real site.
 
 ## Standalone pieces
 
-`public/lasagna/` ([/lasagna/](https://chibimuere.com/lasagna/)) and
-`public/readme/` ([/readme/](https://chibimuere.com/readme/)) are self-contained
+`public/lasagna/` ([/lasagna/](https://chibimuere.com/lasagna/)),
+`public/readme/` ([/readme/](https://chibimuere.com/readme/)) and
+`public/seven-moons/` ([/seven-moons/](https://chibimuere.com/seven-moons/)) are self-contained
 pages with their own styles, scripts, fonts and licences. Vite copies them as-is,
 so they don't use `content.json` and the budget check doesn't measure them.
 `tests/standalone.spec.js` covers them. `public/robots.txt` lets search
-engines and link preview bots read these two, and keeps the rest of the site closed. Both were vibe coded with Claude.
+engines and link preview bots read these three, and keeps the rest of the site closed. All were vibe coded with Claude.
+
+The two Seven Moons tracks are original: the score is written in its `index.html`, and
+`lullaby.mp3` and `budots.mp3` are recordings of that code.

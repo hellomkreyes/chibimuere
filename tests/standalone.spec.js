@@ -53,3 +53,30 @@ test("readme: reads without JavaScript", async ({ browser, baseURL }) => {
   await expect(page.locator("#about")).toBeVisible();
   await context.close();
 });
+
+test("seven moons: loads clean with no axe violations", async ({ page }) => {
+  const problems = await open(page, "/seven-moons/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Seven Moons");
+  await expect(page.locator("html")).toHaveClass(/ready/, { timeout: 25_000 });
+  await axe(page);
+  if (await page.locator("#scenebtn").isVisible()) { // hidden when there is no WebGL 2: the page explains that instead
+    await expect(page.locator("#pause")).toHaveAccessibleName("Play"); // reduced motion opens it paused
+    await page.locator("#scenebtn").click();
+    await axe(page);
+    await page.locator("#about").click();
+    await axe(page);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#aboutbox")).toBeHidden();
+  } else {
+    await expect(page.locator("#oops")).toBeVisible();
+  }
+  expect(problems).toEqual([]);
+});
+
+test("seven moons: says it needs JavaScript when it is off", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto("/seven-moons/");
+  await expect(page.locator("noscript p")).toBeVisible(); // getByText skips noscript
+  await context.close();
+});
