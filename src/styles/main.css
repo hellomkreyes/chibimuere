@@ -4246,6 +4246,15 @@ h2 em {
   text-transform: uppercase;
 }
 
+/* Bantay in Baybayin, on its own row. Drawn in the theme's ink, 1rem tall by M.K.'s call. */
+.footer-bantay {
+  width: 3.75rem; /* the art is 600x160 */
+  height: 1rem;
+  /* The side margins centre it and claim the row; the top one lifts "pause motion" clear of the corner button on phones. */
+  margin: 1.5rem calc(50% - 1.875rem) 0;
+  color: var(--ink);
+}
+
 .motion-toggle {
   min-height: 44px; /* comfortable tap target */
   padding: 0;

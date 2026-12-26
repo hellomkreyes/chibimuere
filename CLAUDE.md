@@ -47,6 +47,11 @@ Working notes for chibimuere.com. Read this before changing the site.
 - "Press start" and the join link go to `#contact`, which is social links only (no form). Don't assume a contact form exists.
 - No genAI work on the board.
 
+## Bantay
+
+- The mark is always all four Baybayin letters. Never split it or use one letter alone.
+- Footer: the one-line word, 1rem tall (M.K.'s call, Dec 2026). The wax seal is for the console, on every page.
+
 ## Custom cursors
 
 - Pointer and disabled states use the custom cursor variables (`--cur-hover`, `--cur-disabled`). Don't fall back to OS cursors on interactive elements.
