@@ -1,8 +1,8 @@
 # Do not crawl or index this site, except the two standalone pieces.
 User-agent: *
-Disallow: /
 Allow: /lasagna/
 Allow: /readme/
+Disallow: /
 
 # AI crawlers
 User-agent: GPTBot
