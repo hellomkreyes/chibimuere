@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, devices } from "@playwright/test";
 
 /* Case studies: a row of cards on wide screens, a swipeable carousel with
    star buttons on phones. Checks structure and behaviour, not the copy. */
@@ -111,4 +111,40 @@ test("projects: a swipeable row with stars on phones, the grid and no stars on d
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(stars.first()).toBeHidden();
   expect(await track.evaluate((el) => getComputedStyle(el).display)).toBe("grid");
+});
+
+/* Preview images: glazed until hovered or focused; touch screens never see the glaze. */
+
+const glaze = (card) =>
+  card.locator(".thumb").evaluate((el) => {
+    const foil = getComputedStyle(el, "::after");
+    return foil.content === "none" ? "clear" : foil.maskPosition.split(" ")[0] === "100%" ? "wiped" : "glazed";
+  });
+
+for (const theme of ["day", "night"]) {
+  test(`projects: hover and keyboard focus wipe the glaze off the picture (${theme})`, async ({ page }) => {
+    await page.addInitScript((value) => localStorage.setItem("chibi-theme", value), theme);
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    const card = page.locator(".projects .card").filter({ has: page.locator("[data-glaze]") }).nth(1);
+    await card.scrollIntoViewIfNeeded();
+    await page.mouse.move(0, 0);
+    await expect.poll(() => glaze(card)).toBe("glazed");
+    await card.hover();
+    await expect.poll(() => glaze(card)).toBe("wiped");
+    await page.mouse.move(0, 0);
+    await expect.poll(() => glaze(card)).toBe("glazed");
+    await card.locator(".card-link").focus();
+    await expect.poll(() => glaze(card)).toBe("wiped");
+  });
+}
+
+test.describe("on a touch screen", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: devices["Pixel 7"].viewport });
+  test("projects: the pictures are clear from the start", async ({ page }) => {
+    await page.goto("/");
+    const card = page.locator(".projects .card").first();
+    await card.scrollIntoViewIfNeeded();
+    expect(await glaze(card)).toBe("clear");
+  });
 });

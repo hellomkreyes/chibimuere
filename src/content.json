@@ -382,6 +382,7 @@
           "description": "Is Mercury in the microwave? This is a pixel-art tracker for its retrograde and shadow phases.",
           "link": "https://rx.chibimuere.com/",
           "newTab": true,
+          "shot": "/projects/mercury-rx.webp",
           "writeup": "",
           "show": true
         },
@@ -392,6 +393,7 @@
           "glyph": "◌",
           "description": "A GSAP experimentation in haunted websites and cursed video tapes.",
           "link": "https://tv.chibimuere.com/",
+          "shot": "/projects/kaidenpa.webp",
           "writeup": "",
           "show": true
         },
@@ -404,7 +406,7 @@
           "link": "https://github.com/hellomkreyes/luna-pie",
           "newTab": true,
           "writeup": "",
-          "show": true
+          "show": false
         },
         {
           "title": "The Soft Launch",
@@ -413,6 +415,75 @@
           "glyph": "✦",
           "description": "A study in first impressions. This is the starting iteration of chibimuere.com and my first stab at vibe coding.",
           "link": "scaffold.html",
+          "shot": "/projects/soft-launch.webp",
+          "writeup": "",
+          "show": true
+        },
+        {
+          "title": "Seven Moons",
+          "type": "3D Folklore",
+          "year": "2026",
+          "glyph": "✦",
+          "description": "Bakunawa ate the moons. Bang pots to the beat and get them back.",
+          "link": "/seven-moons/",
+          "shot": "/projects/seven-moons.webp",
+          "writeup": "",
+          "show": true
+        },
+        {
+          "title": "The Tide at Mactan",
+          "type": "Scroll Story",
+          "year": "2026",
+          "glyph": "✦",
+          "description": "April 1521. Three strange ships, one chief who said no, and the victory the island still celebrates.",
+          "link": "/mactan/",
+          "shot": "/projects/mactan.webp",
+          "writeup": "",
+          "show": true
+        },
+        {
+          "title": "The Tech Witch&apos;s README",
+          "type": "Beginner&apos;s Manual",
+          "year": "2026",
+          "glyph": "✦",
+          "description": "A beginner&apos;s manual to tech witchcraft, laid out like a software README.",
+          "link": "/readme/",
+          "shot": "/projects/readme.webp",
+          "writeup": "",
+          "show": true
+        },
+        {
+          "title": "Your phone is a lasagna",
+          "type": "Explainer",
+          "year": "2026",
+          "glyph": "✦",
+          "description": "Scroll to cut a phone open, layer by layer. Served three ways, from “I&apos;m 5” to nerdy.",
+          "link": "/lasagna/",
+          "shot": "/projects/lasagna.webp",
+          "writeup": "",
+          "show": true
+        },
+        {
+          "title": "Hexley.exe",
+          "type": "Resident Tech Witch",
+          "year": "2026",
+          "glyph": "✦",
+          "description": "A friendly spoop for people making websites. Strange interfaces, accessible by design.",
+          "link": "https://github.com/hellomkreyes/Hexley.exe",
+          "newTab": true,
+          "shot": "/projects/hexley.webp",
+          "writeup": "",
+          "show": true
+        },
+        {
+          "title": "Give with Intention",
+          "type": "Pledge Tool",
+          "year": "2026",
+          "glyph": "✦",
+          "description": "Use AI to make your life easier? Pledge a bit of what you pay, then find nature volunteer spots around the GTA.",
+          "link": "https://hellomkreyes.github.io/its-giving/",
+          "newTab": true,
+          "shot": "/projects/give.webp",
           "writeup": "",
           "show": true
         },

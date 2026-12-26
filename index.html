@@ -403,14 +403,14 @@
             </div>
             <p class="side-note" data-copy="portfolio.sideNote">Six cards<br />in the making</p>
           </div>
-          <div class="projects" data-cases>
+          <div class="projects" data-cases data-section="stickers">
           <div class="portfolio-grid" tabindex="0" data-cases-track data-copy-attr="aria-label={{portfolio.trackLabel}}" aria-label="Project cards">
             <!-- One card per content.json portfolio.projects item. The year is a project date,
                  not "this year", so it stays out of the current-year script. On phones the grid
                  becomes a swipeable row (cases.js), like the case studies. -->
             <template data-copy-list="portfolio.projects">
               <article class="card" data-case-slide>
-                <div class="thumb" aria-hidden="true"><span class="thumb-glyph">{{glyph}}</span></div>
+                <div class="thumb{{#shot}} has-shot{{/shot}}"{{#shot}} data-glaze{{/shot}} aria-hidden="true">{{#shot}}<img src="{{shot}}" alt="" width="736" height="736" loading="lazy" decoding="async" />{{/shot}}{{^shot}}<span class="thumb-glyph">{{glyph}}</span>{{/shot}}</div>
                 <div class="card-meta">
                   <div>
                     <p class="card-type">{{type}} / {{year}}</p>

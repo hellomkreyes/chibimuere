@@ -39,6 +39,11 @@ Working notes for chibimuere.com. Read this before changing the site.
 - Case study cards have one "Read the case study" button that opens the case's `<dialog>`. Outbound links in the dialog are icons by `kind` (award, press, agency) and only appear when there's a URL. Without JS the card shows a plain link to the live site.
 - Case data (role, made at, live URL, blurb, links, `shot`) lives in `content.json` under `home.cases.cards`. Add `"shot": "/path.webp"` to show a screenshot.
 
+## Project cards
+
+- Cards with a `shot` in `content.json` show a square preview image, subject centred, no pop-ups in frame.
+- On hover-capable screens the image sits under a holographic glaze (the resume stickers' foil); hovering the card or tabbing to its link wipes it clear. Touch screens always show it clear (M.K.'s call, Dec 2026).
+
 ## LFG
 
 - Replaced the Side-Quest Archive, which had replaced the webring (Dec 2026). Stages live in `home.artsy.lfg.stages`.

@@ -5209,6 +5209,14 @@ h2 em {
   }
 }
 
+/* Nine 44px stars do not fit one phone row, so they sit as five over four. */
+.projects .case-pager {
+  flex-wrap: wrap;
+  gap: 0;
+  max-width: 220px;
+  margin-inline: auto;
+}
+
 @media (min-width: 721px) {
   .projects .case-pager {
     display: none;
@@ -6242,6 +6250,11 @@ dialog.win-joke {
   display: none;
 }
 
+/* Night's NO_SIGNAL is only for cards without a preview image. */
+:root[data-theme="night"] .thumb.has-shot::after {
+  content: none;
+}
+
 .thumb img {
   position: absolute;
   inset: 0;
@@ -6249,4 +6262,94 @@ dialog.win-joke {
   height: 100%;
   object-fit: cover;
   object-position: top;
+}
+
+/* Preview images sit under a holographic glaze, the same foil as the resume stickers
+   (stickers.js moves --shine as the page scrolls). Hovering the card, or tabbing to its
+   link, wipes the glaze off and shows the clear picture. Touch has no hover, so there
+   the pictures are always clear. */
+@media (hover: hover) and (pointer: fine) {
+  .thumb[data-glaze] {
+    --shine: 50;
+    --wipe: linear-gradient(115deg, #000 44%, transparent 56%) 0% 0 / 300% 100% no-repeat;
+    isolation: isolate;
+  }
+
+  .thumb[data-glaze]::before,
+  :root .thumb[data-glaze]::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    content: "";
+    -webkit-mask: var(--wipe);
+    mask: var(--wipe);
+    transition:
+      -webkit-mask-position 0.8s cubic-bezier(0.45, 0, 0.2, 1),
+      mask-position 0.8s cubic-bezier(0.45, 0, 0.2, 1);
+    pointer-events: none;
+  }
+
+  /* The frost: softens the picture and washes it out. */
+  .thumb[data-glaze]::before {
+    background: rgba(255, 250, 252, 0.42);
+    -webkit-backdrop-filter: blur(2.5px) saturate(0.7);
+    backdrop-filter: blur(2.5px) saturate(0.7);
+  }
+
+  /* The foil. --shine runs -30 to 130; scaled to 0-100% so the gradient's seam never shows. */
+  :root .thumb[data-glaze]::after {
+    background: linear-gradient(115deg, #ffb3e6, #b3f0ff, #fff3a8, #c9ffd9, #d9b3ff, #ffb3e6, #b3f0ff)
+      calc((var(--shine) + 30) * 0.625%) 50% / 260% 260%;
+    mix-blend-mode: hard-light;
+    opacity: 0.55;
+  }
+
+  :root[data-theme="night"] .thumb[data-glaze]::before {
+    background:
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 3px),
+      rgba(8, 6, 14, 0.38);
+    -webkit-backdrop-filter: blur(1.5px) grayscale(0.85);
+    backdrop-filter: blur(1.5px) grayscale(0.85);
+  }
+
+  :root[data-theme="night"] .thumb[data-glaze]::after {
+    content: "";
+    background-image: linear-gradient(115deg, #ff2a4f, #7a2cff, #19e3f0, #ff2a4f, #7a2cff, #19e3f0, #ff2a4f);
+    mix-blend-mode: screen;
+    opacity: 0.4;
+  }
+
+  /* Night wipes in steps, like a bad signal locking on. */
+  :root[data-theme="night"] .thumb[data-glaze]::before,
+  :root[data-theme="night"] .thumb[data-glaze]::after {
+    transition-duration: 0.45s;
+    transition-timing-function: steps(7);
+  }
+
+  :root .card:is(:hover, :focus-within) .thumb[data-glaze]::before,
+  :root .card:is(:hover, :focus-within) .thumb[data-glaze]::after {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+
+  /* Motion off: the picture still clears, it just doesn't sweep. */
+  :root[data-motion="off"] .thumb[data-glaze]::before,
+  :root[data-motion="off"] .thumb[data-glaze]::after {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="on"]) .thumb[data-glaze]::before,
+  :root:not([data-motion="on"]) .thumb[data-glaze]::after {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .thumb[data-glaze]::before,
+  :root .thumb[data-glaze]::after {
+    display: none;
+  }
 }
