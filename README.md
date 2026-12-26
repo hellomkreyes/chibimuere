@@ -273,6 +273,16 @@ it to, so project dates like "Place / 2026" stay put:
 copies of the CSS, JS, and favicon in `public/scaffold/`. Vite copies it as-is,
 so it never picks up changes to the real site.
 
+🪟 One visible addition is the **introduction window**, which says what the page is
+and opens on every visit. It copies the site's window look and its working
+dots, and lives in `scaffold/intro.css` and `scaffold/intro.js` so the original
+stays as it was. Its copy is in `scaffold.html`, because this page doesn't read
+`content.json`.
+
+| To close it | To park it |
+| --- | --- |
+| ×, "Look around", Escape, or a click outside | – leaves a tab at the bottom that brings it back |
+
 ## Standalone pieces
 
 `public/lasagna/` ([/lasagna/](https://chibimuere.com/lasagna/)),
