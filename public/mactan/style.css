@@ -1,0 +1,168 @@
+@font-face{font-family:Dela;src:url(fonts/dela-gothic-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mono;src:url(fonts/space-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mono;src:url(fonts/space-mono-700.woff2) format("woff2");font-weight:700;font-display:swap}
+/* --red is Mactan and nothing else. --sea and --ink are the water and whoever came over it. */
+:root{color-scheme:light;--paper:#eef1ec;--ink:#0b2f44;--sea:#0f4c6b;--red:#ff4f2e;--onred:#0b2f44;--burn:#0b2f44;--bar:84px;--storm:color-mix(in srgb,var(--sea) 62%,#dff1f7)}
+:root[data-print=night]{color-scheme:dark;--paper:#081a26;--ink:#eef1ec;--sea:#6fb3cf;--red:#ff6a45;--onred:#081a26;--burn:#02070b}
+/* what each ink is for: --land the island, --cut its people, --them the ships' side */
+:root{--land:var(--red);--cut:var(--paper);--them:var(--ink)}
+#carry{--them:var(--ink)}
+/* The colour print: red, blue, yellow and black. Mactan is yellow in peace on a blue sheet, and red from the refusal on,
+   the way the flag it borrows from is flown blue side up in peace and red side up in war. */
+:root[data-inks=four]{--paper:#fff4cf;--ink:#111;--sea:#0038a8;--red:#ce1126;--burn:#111}
+:root[data-inks=four][data-print=night]{--paper:#0b0b0d;--ink:#fff4cf;--sea:#5b8bff;--red:#e8203a;--burn:#000}
+[data-inks=four] .scene{color:var(--ink);--gold:#fcd116}
+[data-inks=four] :is(#island,#still){--paper:#0038a8;--ink:#fff8e1;--sea:#7fa9ff;--land:var(--gold);--them:#fff8e1}
+[data-inks=four][data-print=night] :is(#island,#still){--paper:#001a52;--sea:#4a7df0}
+[data-inks=four] #carry{--paper:#07070a;--ink:#fff8e1;--sea:#3d6fe0;--glow:#fffbe6;--glow2:#4f8dff;--deep:#07070a;--land:var(--gold)}
+[data-inks=four] #bulaia{--land:var(--gold);--red:#ff5a4f}
+[data-inks=four] #refusal{--paper:#fcd116;--ink:#111;--sea:#0038a8;--them:#0038a8}
+[data-inks=four][data-print=night] #refusal{--paper:#0b0b0d;--ink:#fcd116;--sea:#5b8bff;--them:#5b8bff}
+[data-inks=four] :is(#attack,#lapulapu,#fifteen,#answer){--paper:#0b0b0d;--ink:#fff4cf;--sea:#3d6fe0;--land:var(--red);--cut:var(--gold);--them:#8fb2ff;--onred:#c3d6ff}
+[data-inks=four] #victory{--paper:var(--gold);--ink:#111;--cut:var(--gold);--onred:#fcd116;--grain:#0b0b0d;--sea:#3d6fe0}
+[data-inks=four]:not(.motion) #victory{background:#0b0b0d}
+[data-inks=four] #victory .fleet{--ink:#fff8e1}
+[data-inks=four] .facts li{background:#fff4cf;color:#111;border-color:#111;outline-color:#fff4cf}
+[data-inks=four] .facts svg{fill:#0038a8}
+[data-inks=four] .facts li::before{background:#fff4cf!important;border-color:#111!important}
+[data-inks=four] .grain{opacity:.6}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 Mono,ui-monospace,Menlo,monospace;overflow-x:clip}
+h1,h2{font-family:Dela,Impact,"Arial Black",sans-serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:fixed;left:16px;top:-80px;z-index:9;background:var(--ink);color:var(--paper);padding:12px 16px}
+.skip:focus{top:16px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--paper)}
+
+/* one scene is one sheet of paper */
+.scene{position:relative}
+.stage{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--paper)}
+.art{position:absolute;inset:0;width:100%;height:100%}
+.art.tall{display:none}
+.art svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.defs{position:absolute}
+.art text{font-family:Mono,monospace}
+.grain{position:absolute;inset:0;background:var(--grain,var(--paper));-webkit-mask:url(grain.png) 0 0/320px;mask:url(grain.png) 0 0/320px;pointer-events:none}
+.words{position:absolute;z-index:1;left:28px;top:28px;max-width:min(500px,39vw);padding:20px;background:var(--paper);display:flex;flex-direction:column;gap:14px}
+.words h2{font-size:clamp(34px,3.5vw,58px)}
+#carry .words{max-width:min(640px,48vw)}
+#lapulapu .stage{background:var(--land)}
+#lapulapu .words{max-width:min(470px,37vw)}
+.ink{stroke-dasharray:102 200}
+#attack .words h2{font-size:clamp(44px,4.6vw,76px)}
+#fifteen .words{max-width:min(450px,39vw)}
+#fifteen .words h2{font-size:clamp(32px,3vw,48px)}
+/* the storm: this sheet is always night, so the one lit ship can glow */
+#carry{--paper:#061520;--ink:#eef1ec;--sea:var(--storm);--glow:#e6f8fd;--glow2:#6cc4ec;--deep:#061520;color:var(--ink);background:var(--paper)}
+.facts{list-style:none;margin:0;padding:8px 48px 72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+.facts li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:16px 18px;background:#eef1ec;color:#0b2f44;border:3px solid #0b2f44;outline:3px solid #eef1ec;border-radius:16px;font-size:16px;line-height:1.45;font-weight:700}
+.facts svg{width:28px;height:35px;fill:#0f4c6b}
+.motion .facts{position:sticky;top:0;height:100svh;min-height:560px;margin-top:max(-100svh,-100%);display:block;padding:0;z-index:2;pointer-events:none}
+.motion .facts li{position:absolute;width:min(370px,29vw);right:3vw;bottom:calc(var(--bar) + 28px);opacity:0;transform:scale(.3) rotate(-5deg);transform-origin:-10% 20%;transition:opacity .12s,transform .16s ease-in}
+.motion .facts li:nth-child(3n+2){right:auto;left:3vw;bottom:auto;top:46%;transform-origin:110% 60%}
+.motion .facts li:nth-child(3n){right:5.5vw;bottom:calc(var(--bar) + 86px)}
+.motion .facts li.on{opacity:1;transform:rotate(-1.2deg);transition:opacity .08s,transform .42s cubic-bezier(.3,1.9,.5,1)}
+.motion .facts li.on:nth-child(even){transform:rotate(1.2deg)}
+.motion .facts li::before{content:"";position:absolute;left:-13px;top:26px;width:18px;height:18px;background:#eef1ec;border:solid #0b2f44;border-width:0 0 3px 3px;transform:rotate(45deg) skew(12deg,12deg)}
+.motion .facts li:nth-child(3n+2)::before{left:auto;right:-13px;border-width:3px 3px 0 0}
+.names{position:absolute;z-index:1;left:48px;bottom:calc(var(--bar) + 12px);margin:0;padding:0 0 0 34px;font-size:14px;line-height:1.5;background:var(--paper)}
+@media(max-height:760px){.names{line-height:1.25}}
+
+/* the red sheet: its ragged top edge and the title share one scale */
+#victory{--u:max(100vw/1280,100svh/800)}
+#victory .stage{background:none}
+#victory .words{left:3.4vw;right:3.4vw;top:calc(var(--u)*104);max-width:none;padding:0;background:none;align-items:flex-start;gap:18px;color:var(--onred)}
+#victory .words h2{font-size:min(12.9vw,32svh);line-height:1;white-space:nowrap}
+#victory .words p{background:var(--paper);color:var(--ink);font-weight:700;padding:8px 14px;font-size:clamp(16px,1.4vw,22px)}
+
+.end{padding:96px 48px calc(var(--bar) + 64px);display:grid;gap:18px;max-width:760px}
+.end h2{font-size:clamp(28px,3vw,40px)}
+.again{margin-top:12px;display:flex;flex-wrap:wrap;gap:12px}
+
+/* controls */
+.bar{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:0 40px max(24px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar div{display:flex;gap:12px}
+.where{background:var(--paper);padding:6px 10px;margin-left:-10px;font-size:15px}
+.btn{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 16px;border:2px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);font:inherit;font-size:15px;text-decoration:none;cursor:pointer}
+.btn[hidden]{display:none}
+.btn:hover,.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--paper);color:var(--ink)}
+#say{position:fixed;z-index:6;left:40px;bottom:var(--bar);background:var(--ink);color:var(--paper);padding:8px 14px;font-size:15px}
+#say:empty{display:none}
+
+dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(760px,100vw);max-width:none;height:100dvh;max-height:none;border:0;border-left:6px solid var(--ink);background:var(--paper);color:var(--ink);padding:0 40px 40px;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(4 16 24/.45)}
+dialog header{position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px 0 14px;z-index:1}
+.print{display:grid;gap:14px}.soon{font-size:15px}
+details{margin-top:24px;border-top:2px solid var(--ink)}summary{min-height:52px;padding:14px 0;font-weight:700;cursor:pointer}
+#open svg{width:20px;height:20px;margin-right:8px;fill:none;stroke:currentColor;stroke-width:2.2}
+#close{flex:none}dialog h2{font-size:38px}dialog h3{font-size:18px;margin:28px 0 8px}
+dialog ul{list-style:none;margin:0;padding:0}
+.claims{margin-top:18px;font-size:15px;line-height:1.45}
+.claims li{border-top:2px solid var(--ink);padding:12px 0;display:grid;grid-template-columns:270px minmax(0,1fr);gap:6px 20px}
+.claims div{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.tag{font-size:14px;font-weight:700;padding:2px 8px;border:2px solid var(--ink)}
+.tag.us,.tag.guess{border-style:dashed}
+.links a{display:inline-block;color:inherit;padding:10px 0;text-underline-offset:4px;overflow-wrap:anywhere}
+
+/* motion: the scenes grow tall so the scroll can drive them. Without it each one is a finished print. */
+#island .art,#still .art{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.motion .stage{position:sticky;top:0}
+.motion #island{height:200svh}.motion #carry{height:580svh}.motion #bulaia{height:250svh}.motion #refusal{height:320svh}
+.motion #attack{height:500svh}
+.motion #victory{height:240svh;margin-top:-240svh;z-index:1}
+.motion #lapulapu{height:600svh}.motion #fifteen{height:640svh}.motion #answer{height:230svh}.motion #still{height:300svh}
+
+/* a phone on its side keeps the wide print, a little taller than the screen */
+@media(max-width:899px) and (min-aspect-ratio:11/10){.stage{min-height:660px}.words h2,#fifteen .words h2{font-size:28px}.words p{font-size:15px}.names{font-size:13px;line-height:1.25}.bar div{gap:8px}.where{display:none}}
+@media(max-aspect-ratio:11/10){
+ :root{--bar:80px}
+ .art.wide{display:none}.art.tall{display:block}
+ .stage{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:520px;padding-bottom:0}
+ .art{position:relative;inset:auto;grid-row:2}
+ .art .grain{top:-70svh;bottom:-70svh}
+ .more{display:none}
+ #lapulapu .stage{background:var(--paper)}
+ #refusal .art,#carry .art{height:calc(100% - var(--bar) + 40px)}
+ .words,#carry .words,#lapulapu .words,#fifteen .words{position:relative;left:auto;top:auto;max-width:680px;padding:28px 20px 14px;grid-row:1;gap:12px}
+ .words h2{font-size:clamp(27px,7.7vw,52px)}
+ #attack .words h2{font-size:clamp(34px,9.7vw,64px)}
+ #fifteen .words h2{font-size:clamp(27px,7.7vw,52px)}
+ .words p{font-size:clamp(15px,3.9vw,20px);line-height:1.5}
+ #fifteen .stage{grid-template-rows:auto minmax(0,1fr) auto var(--bar)}
+ .facts{padding:8px 20px 64px}
+ .motion .facts{min-height:520px}
+ .motion .facts li,.motion .facts li:nth-child(n){left:20px;right:20px;top:auto;bottom:calc(var(--bar) + 12px);width:auto;max-width:460px;margin:auto;padding:12px 14px;font-size:clamp(14px,3.8vw,18px);transform-origin:50% -20%}
+ .motion .facts li::before,.motion .facts li:nth-child(n)::before{left:calc(50% - 9px);right:auto;top:-13px;border-width:3px 0 0 3px}
+ @media(min-height:761px){.motion #carry .art{height:calc(100% - var(--bar) - 90px)}}
+ @media(max-height:760px){
+  .names{line-height:1.3}
+  /* no room under the ship: the fact takes the paragraph's place while it is up */
+  .motion :is(#carry,#lapulapu) .words p{transition:opacity .15s}
+  .motion :is(#carry,#lapulapu):has(.on) .words p{opacity:0}
+  .motion .facts li:nth-child(n){top:136px;bottom:auto;transform-origin:50% 120%}
+  .motion .facts li:nth-child(n)::before{top:auto;bottom:-13px;border-width:0 3px 3px 0}
+ }
+ .names{position:relative;left:auto;bottom:auto;grid-row:3;columns:2;column-gap:36px;padding:4px 10px 4px 38px;font-size:13px;line-height:1.5}
+ #victory{--u:max(100vw/390,100svh/844)}
+ #victory .art{position:absolute;inset:0}
+ .motion #attack{height:590svh}.motion #victory{height:330svh;margin-top:-330svh}
+ :root:not(.motion) #victory .stage{height:calc(var(--u)*2470)}
+ :root:not(.motion) #victory .art{height:100svh;bottom:auto}
+ :root:not(.motion) #victory .grain{bottom:-300svh}
+ #victory .words{position:absolute;left:20px;right:20px;top:calc(var(--u)*100);padding:0}
+ #victory .words h2{font-size:min(18.4vw,20svh);white-space:normal}
+ .bar{padding:0 20px max(14px,env(safe-area-inset-bottom));flex-direction:column;align-items:flex-start;gap:8px}
+ .bar div{gap:8px}.where{display:none}
+ .btn{padding:0 11px;font-size:14px}
+ #say{left:20px;right:20px}
+ .end{padding:64px 20px calc(var(--bar) + 48px)}
+ dialog h2{font-size:26px}dialog{width:100vw;border-left:0;border-top:6px solid var(--ink);inset:auto 0 0;height:auto;max-height:88dvh;padding:0 20px 28px}
+ .claims li{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:339px){.bar div{gap:5px}#open svg{display:none}}
+@media(max-width:339px) and (max-height:760px){.motion .facts li:nth-child(n){top:160px}}
+@media(max-width:379px){.btn{padding:0 8px;font-size:13px}#open svg{margin-right:5px}.names{padding:4px 2px 4px 30px;column-gap:34px;letter-spacing:-.5px;word-spacing:-3px}}

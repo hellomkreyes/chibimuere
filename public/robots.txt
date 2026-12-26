@@ -1,6 +1,7 @@
 # Do not crawl or index this site, except the standalone pieces.
 User-agent: *
 Allow: /lasagna/
+Allow: /mactan/
 Allow: /readme/
 Allow: /seven-moons/
 Disallow: /
