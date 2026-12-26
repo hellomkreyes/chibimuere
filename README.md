@@ -118,6 +118,10 @@ game, shown after the filename), `caption` (the one-liner) and `alt`, then
 set `"show": true`. An original named `thumbs-db` becomes the Thumbs.db
 easter egg.
 
+📱 On phones (700px and under) the window is a swipe carousel: one whole,
+uncropped picture at a time with its name, place and caption. It uses the
+full-size file, so there is nothing extra to make.
+
 Folders come from `home.artsy.folders`. A picture with `"bin": true` is
 hidden until the visitor ticks "Show hidden items" (the Recycle Bin folder
 and Thumbs.db work this way). If a thumbnail crop cuts off the subject, add

@@ -522,6 +522,7 @@
         "windowTitle": "chibi.muere · Camera Reel",
         "hint": "Double-click a picture to open it",
         "hintTouch": "Tap a picture twice to open it",
+        "hintSwipe": "Swipe to flip through",
         "items": "items",
         "back": "Back to all",
         "previous": "Previous",

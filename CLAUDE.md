@@ -39,6 +39,10 @@ Working notes for chibimuere.com. Read this before changing the site.
 - Case study cards have one "Read the case study" button that opens the case's `<dialog>`. Outbound links in the dialog are icons by `kind` (award, press, agency) and only appear when there's a URL. Without JS the card shows a plain link to the live site.
 - Case data (role, made at, live URL, blurb, links, `shot`) lives in `content.json` under `home.cases.cards`. Add `"shot": "/path.webp"` to show a screenshot.
 
+## My Pictures
+
+- Phones (700px and under) get a swipe carousel inside the window, not the thumbnail grid (M.K.'s call, Dec 2026). Pictures show whole, never cropped, and the viewer stays off there.
+
 ## Project cards
 
 - Cards with a `shot` in `content.json` show a square preview image, subject centred, no pop-ups in frame.

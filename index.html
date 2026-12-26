@@ -447,7 +447,7 @@
               <h3 class="pics-title" id="pics-title" data-copy="artsy.folder.windowTitle">chibi.muere · My Pictures</h3>
             </div>
             <p class="pics-status">
-              <span data-pics-hint><span class="pics-hint-mouse" data-copy="artsy.folder.hint">Double-click a picture to open it</span><span class="pics-hint-touch" data-copy="artsy.folder.hintTouch">Tap a picture twice to open it</span></span>
+              <span data-pics-hint><span class="pics-hint-mouse" data-copy="artsy.folder.hint">Double-click a picture to open it</span><span class="pics-hint-touch" data-copy="artsy.folder.hintTouch">Tap a picture twice to open it</span><span class="pics-hint-swipe" data-copy="artsy.folder.hintSwipe">Swipe to flip through</span></span>
               <span data-pics-count aria-live="polite" hidden><span data-pics-count-num></span> <span data-copy="artsy.folder.items">items</span></span>
             </p>
             <div class="pics-body">
@@ -455,7 +455,7 @@
                 <template data-copy-list="artsy.folders"><button class="pics-folder{{#bin}} pics-folder-bin{{/bin}}" type="button" data-folder-pick="{{id}}">{{label}}</button></template>
               </nav>
               <ul class="pics-grid" data-pics-grid>
-                <template data-copy-list="artsy.pictures"><li{{#bin}} hidden data-bin{{/bin}}><a class="pics-thumb{{#cursed}} pics-cursed{{/cursed}}" href="/art/{{src}}@2x.webp" data-pic="{{src}}" data-folder="{{folder}}" data-where="{{where}}" data-width="{{width}}" data-height="{{height}}"{{#cursed}} data-cursed{{/cursed}}><span class="pics-img"><picture><source type="image/avif" srcset="/art/{{src}}-thumb.avif 1x, /art/{{src}}-thumb@2x.avif 2x" /><img src="/art/{{src}}-thumb.webp" srcset="/art/{{src}}-thumb@2x.webp 2x" width="240" height="144" loading="lazy" decoding="async" alt="{{alt}}" /></picture><span class="pics-cap">{{caption}}</span></span><span class="pics-name">{{file}}</span></a></li></template>
+                <template data-copy-list="artsy.pictures"><li{{#bin}} hidden data-bin{{/bin}}><a class="pics-thumb{{#cursed}} pics-cursed{{/cursed}}" href="/art/{{src}}@2x.webp" data-pic="{{src}}" data-folder="{{folder}}" data-where="{{where}}" data-width="{{width}}" data-height="{{height}}"{{#cursed}} data-cursed{{/cursed}}><span class="pics-img"><picture><source media="(max-width: 700px)" type="image/avif" srcset="/art/{{src}}.avif 1x, /art/{{src}}@2x.avif 3x" /><source type="image/avif" srcset="/art/{{src}}-thumb.avif 1x, /art/{{src}}-thumb@2x.avif 2x" /><img src="/art/{{src}}-thumb.webp" srcset="/art/{{src}}-thumb@2x.webp 2x" width="240" height="144" loading="lazy" decoding="async" alt="{{alt}}" /></picture><span class="pics-cap">{{caption}}</span></span><span class="pics-name">{{file}}</span></a></li></template>
               </ul>
             </div>
             <!-- The viewer, filled in by pictures.js when a picture is opened -->
