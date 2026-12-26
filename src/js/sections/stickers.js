@@ -5,11 +5,16 @@
  * the sticker is in the viewport); the layers themselves are CSS (see "Resume
  * stickers" in src/styles/main.css). With motion off (Pause Motion or reduced
  * motion) the variable is cleared and the stickers sit still.
+ *
+ * The homepage's project cards wear the same foil as a glaze over their preview
+ * image ([data-glaze]), so they share the shine. Touch screens show the images
+ * clear, so there is nothing to move there.
  */
 import { motionEnabled, onMotionChange } from "../motion.js";
 
 export default function initStickers() {
-  const stickers = [...document.querySelectorAll("[data-sticker]")];
+  const glazed = matchMedia("(hover: hover) and (pointer: fine)").matches ? ", [data-glaze]" : "";
+  const stickers = [...document.querySelectorAll(`[data-sticker]${glazed}`)];
   if (!stickers.length) return;
 
   let queued = false;
