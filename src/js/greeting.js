@@ -10,6 +10,13 @@ const FALLBACK =
 
 let hasLogged = false;
 
+/** The bantay seal (public/bantay.js) waits for the page to finish loading; nobody needs it for first paint. */
+function loadSeal() {
+  const script = document.createElement("script");
+  script.src = "/bantay.js";
+  document.head.append(script);
+}
+
 export function initGreeting() {
   if (hasLogged) return;
   if (typeof console === "undefined" || typeof console.log !== "function") return;
@@ -30,6 +37,8 @@ export function initGreeting() {
     }
 
     hasLogged = true;
+    if (document.readyState === "complete") loadSeal();
+    else window.addEventListener("load", loadSeal, { once: true });
   } catch {
     // Never let a joke break the page.
   }

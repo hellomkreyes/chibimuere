@@ -154,6 +154,26 @@ player select (one button per open slot), then the co-op screen with a
 CONTINUE? countdown (it doesn't tick while motion is paused) and the join
 link, which moves focus to the contact heading. Esc or Back closes it.
 
+## Bantay 🐕
+
+*Bantay* means **guard**. It's M.K.'s mark, written in Baybayin (ba · n · ta · y),
+and it watches the site from two places:
+
+| Where | What | File |
+| --- | --- | --- |
+| 🦶 Footer | the word in one line, 1rem tall, in the theme's ink | `public/icons.svg#bantay` |
+| 🖥️ Console | the red wax seal in braille dots, 50 characters wide | `public/bantay.js` |
+
+**One rule:** all four letters, always. One letter alone isn't bantay.
+
+**On a subdomain:** copy `public/bantay.js` into that site's `public/` folder and
+add `<script src="/bantay.js" defer></script>` to each page. It needs nothing
+else. Run `bantay.print()` in the console to see it again.
+
+Here, the homepage and resume load it from `src/js/greeting.js` after the page
+finishes loading, so it stays out of the first-visit budget. The 404, scaffold,
+lasagna and readme pages use the script tag.
+
 ## Resume stickers
 
 The resume page's section numbers are die-cut stickers (a cute day set and a
@@ -253,7 +273,7 @@ it to, so project dates like "Place / 2026" stay put:
 copies of the CSS, JS, and favicon in `public/scaffold/`. Vite copies it as-is,
 so it never picks up changes to the real site.
 
-🪟 The one addition is the **introduction window**, which says what the page is
+🪟 One visible addition is the **introduction window**, which says what the page is
 and opens on every visit. It copies the site's window look and its working
 dots, and lives in `scaffold/intro.css` and `scaffold/intro.js` so the original
 stays as it was. Its copy is in `scaffold.html`, because this page doesn't read
