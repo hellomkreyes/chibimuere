@@ -11,6 +11,7 @@
     <title>chibi muere</title>
     <link rel="icon" href="scaffold/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="scaffold/styles.css" />
+    <link rel="stylesheet" href="scaffold/intro.css" />
   </head>
   <body id="body-wrapper">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -345,6 +346,49 @@
         <p>Made in collaboration with the AI overlords</p>
       </div>
     </footer>
+    <!-- Added later: the introduction window (scaffold/intro.css, scaffold/intro.js). It opens on every visit. -->
+    <dialog class="intro-win" id="intro-win" aria-labelledby="intro-win-title">
+      <div class="intro-win-bar">
+        <div class="intro-win-dots" role="group" aria-label="Window controls">
+          <button type="button" data-intro="close" aria-label="Close soft-launch.html"><span aria-hidden="true">×</span></button>
+          <button type="button" data-intro="minimize" aria-label="Minimize soft-launch.html"><span aria-hidden="true">–</span></button>
+          <button type="button" data-intro="maximize" aria-label="Maximize soft-launch.html"><span aria-hidden="true">+</span></button>
+        </div>
+        <p>soft-launch.html</p>
+      </div>
+      <div class="intro-win-body">
+        <h2 id="intro-win-title" tabindex="-1" autofocus>You found version one.</h2>
+        <p>
+          This is the first version of chibimuere.com, and my first stab at vibe
+          coding. The projects and the CV on this page are placeholders, so
+          please don’t hire me based on them.
+        </p>
+        <p>
+          It took a lot of iterations, and a lot of trial and error, to get from
+          here to the site you know now.
+        </p>
+        <div class="intro-win-actions">
+          <button type="button" data-intro="close">Look around</button>
+          <a href="./">Go to the real site</a>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="intro-win intro-joke" id="intro-joke" aria-labelledby="intro-joke-text">
+      <div class="intro-win-bar">
+        <div class="intro-win-dots">
+          <button type="button" data-intro="close" aria-label="Close Maximize"><span aria-hidden="true">×</span></button>
+        </div>
+        <p>Maximize</p>
+      </div>
+      <p id="intro-joke-text">you like it big, eh? <span aria-hidden="true">🤫</span></p>
+    </dialog>
+
+    <button class="intro-tab" id="intro-tab" type="button" aria-label="Restore soft-launch.html" hidden>
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.5" y="2.5" width="13" height="11" /><path d="M1.5 5.5h13" /></svg>
+      soft-launch.html
+    </button>
     <script src="scaffold/script.js" defer></script>
+    <script src="scaffold/intro.js" defer></script>
   </body>
 </html>

@@ -1,0 +1,291 @@
+/*
+ * The introduction window: the current site's window look (.cw, .win-dots and
+ * .win-dock in src/styles/main.css), copied here because this page is frozen
+ * with its own styles.
+ */
+@font-face {
+  font-family: "Manrope";
+  font-weight: 200 500;
+  font-display: swap;
+  src: url("../fonts/manrope-latin-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/space-mono-latin-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pirata One";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/pirata-one-latin-400.woff2") format("woff2");
+}
+
+.intro-win,
+.intro-tab {
+  --win-bg: #f7f3ee;
+  --win-ink: #5a4e46;
+  --win-soft: #766760;
+  --win-line: rgba(120, 100, 90, 0.18);
+  --win-edge: rgba(255, 255, 255, 0.7);
+  --win-accent: #a8506e;
+  --win-focus: #a8506e;
+  --win-button: var(--win-ink);
+  --win-bar: linear-gradient(90deg, #f9c9d4, #fbd9bd, #fbf1b8, #d3f3d2, #c6e6fb, #dcd0f7);
+  --win-title: "Manrope", system-ui, sans-serif;
+  --win-radius: 14px;
+  --win-pill: 999px;
+  --win-dot: 50%;
+  font-family: "Space Mono", ui-monospace, monospace;
+}
+:root[data-theme="dark"] :is(.intro-win, .intro-tab) {
+  --win-bg: #07060a;
+  --win-ink: #e7e7ee;
+  --win-soft: #8a8a96;
+  --win-line: #3a3a44;
+  --win-edge: #ff2a4f;
+  --win-accent: #ff2a4f;
+  --win-focus: #19e3f0;
+  --win-button: #ff2a4f;
+  --win-bar: #07060a;
+  --win-title: "Pirata One", "Manrope", serif;
+  --win-radius: 0;
+  --win-pill: 0;
+  --win-dot: 0;
+}
+
+.intro-win {
+  width: min(calc(100% - 24px), 620px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--win-edge);
+  border-radius: var(--win-radius);
+  background: var(--win-bg);
+  box-shadow: 0 30px 80px -30px rgba(120, 80, 70, 0.5);
+  color: var(--win-ink);
+}
+.intro-win::backdrop {
+  background: rgba(60, 40, 36, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+:root[data-theme="dark"] .intro-win {
+  box-shadow: none;
+}
+:root[data-theme="dark"] .intro-win::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+}
+html:has(.intro-win[open]) {
+  overflow: hidden;
+}
+:is(.intro-win, .intro-tab):focus-visible,
+.intro-win :focus-visible:not(h2) {
+  outline: 2px solid var(--win-focus);
+  outline-offset: 2px;
+}
+
+.intro-win-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--win-line);
+  background: var(--win-bar);
+  color: var(--win-ink);
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+}
+.intro-win-bar p {
+  margin: 0;
+}
+:root[data-theme="dark"] .intro-win-bar {
+  color: var(--win-soft);
+}
+
+/* 26px targets around small dots, growing to 44px tall for touch, as on the site. */
+.intro-win-dots {
+  display: inline-flex;
+  gap: 2px;
+  margin: -4px 2px -4px -6px;
+}
+.intro-win-dots button {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--win-ink);
+  cursor: pointer;
+}
+.intro-win-dots button:focus-visible {
+  outline-offset: 0;
+}
+.intro-win-dots span {
+  display: grid;
+  width: 13px;
+  height: 13px;
+  place-items: center;
+  border: 1px solid var(--win-soft);
+  border-radius: var(--win-dot);
+  background: var(--win-bg);
+  color: transparent;
+  font: 700 10px/1 ui-monospace, monospace;
+}
+.intro-win-dots button:first-child span,
+:root[data-theme="dark"] .intro-win-dots span {
+  border-color: var(--win-accent);
+}
+.intro-win-dots:is(:hover, :focus-within) span {
+  color: var(--win-ink);
+}
+@media (hover: none) {
+  .intro-win-dots span {
+    color: var(--win-ink);
+  }
+}
+@media (pointer: coarse) {
+  .intro-win-dots {
+    gap: 0;
+    margin: -12px 0 -12px -12px;
+  }
+  .intro-win-dots button {
+    width: 40px;
+    height: 44px;
+  }
+}
+
+.intro-win-body {
+  padding: 22px 20px 24px;
+}
+.intro-win-body h2 {
+  margin: 0 0 16px;
+  font-family: var(--win-title);
+  font-size: clamp(1.75rem, 6vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+.intro-win-body h2:focus {
+  outline: none; /* focus starts here so screen readers begin at the title; it isn't a control */
+}
+.intro-win-body p {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.intro-win-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+.intro-win-actions > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--win-button);
+  border-radius: var(--win-pill);
+  background: transparent;
+  color: var(--win-button);
+  cursor: pointer;
+  font: 13px/1 "Space Mono", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.intro-win-actions button {
+  background: var(--win-button);
+  color: var(--win-bg);
+}
+.intro-win-actions > :hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.intro-joke {
+  width: min(calc(100% - 24px), 320px);
+}
+.intro-joke > p {
+  margin: 0;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+/* The minimized window. It sits above the phone's bottom bar. */
+.intro-tab {
+  position: fixed;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  left: 16px;
+  z-index: 9;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px 0 10px;
+  border: 1px solid var(--win-line);
+  border-top: 3px solid #fbd9bd;
+  border-radius: 12px 12px 4px 4px;
+  background: var(--win-bg);
+  box-shadow: 0 10px 30px -14px rgba(120, 80, 70, 0.55);
+  color: var(--win-ink);
+  cursor: pointer;
+  font-size: 13px;
+}
+.intro-tab[hidden] {
+  display: none;
+}
+.intro-tab svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--win-accent);
+  stroke-width: 1.4;
+}
+:root[data-theme="dark"] .intro-tab {
+  border: 1px solid var(--win-edge);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (min-width: 701px) {
+  .intro-win-body {
+    padding: 28px 32px 32px;
+  }
+  .intro-win-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .intro-tab {
+    right: 20px;
+    bottom: 20px;
+    left: auto; /* clear of the hero button */
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro-win[open],
+  .intro-win[open]::backdrop {
+    animation: intro-win-in 0.35s ease-out;
+  }
+  @keyframes intro-win-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+@media print {
+  .intro-win,
+  .intro-tab {
+    display: none;
+  }
+}
