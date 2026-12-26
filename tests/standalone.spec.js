@@ -80,3 +80,43 @@ test("seven moons: says it needs JavaScript when it is off", async ({ browser, b
   await expect(page.locator("noscript p")).toBeVisible(); // getByText skips noscript
   await context.close();
 });
+
+test("mactan: loads clean with no axe violations", async ({ page }) => {
+  const problems = await open(page, "/mactan/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Tide at Mactan");
+  await axe(page);
+  await page.locator("#inks").click();
+  await axe(page);
+  await page.locator("#open").click();
+  await page.locator("#about summary").click();
+  await axe(page);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#about")).toBeHidden();
+  await expect(page.locator("#open")).toBeFocused();
+  expect(problems).toEqual([]);
+});
+
+test("mactan: scroll drives the pictures, and pause stops it", async ({ page }) => {
+  const problems = await open(page, "/mactan/");
+  await expect(page.locator("html")).not.toHaveClass(/motion/); // reduced motion opens it as finished prints
+  await page.locator("#pause").click();
+  await expect(page.locator("html")).toHaveClass(/motion/);
+  await page.evaluate(() => {
+    const scene = document.getElementById("lapulapu");
+    scrollTo(0, scene.getBoundingClientRect().top + scrollY + (scene.offsetHeight - innerHeight) * 0.5);
+  });
+  await expect(page.locator("#lapulapu .facts .on")).toHaveCount(1);
+  await page.locator("#pause").click();
+  await expect(page.locator("html")).not.toHaveClass(/motion/);
+  await expect(page.locator("#lapulapu .facts li").last()).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+test("mactan: reads without JavaScript", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto("/mactan/");
+  await expect(page.getByRole("heading", { name: "His name was Lapulapu." })).toBeVisible();
+  await expect(page.locator("#about details")).toBeVisible();
+  await context.close();
+});
