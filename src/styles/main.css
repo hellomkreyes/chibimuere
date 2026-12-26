@@ -5209,6 +5209,14 @@ h2 em {
   }
 }
 
+/* Nine 44px stars do not fit one phone row, so they sit as five over four. */
+.projects .case-pager {
+  flex-wrap: wrap;
+  gap: 0;
+  max-width: 220px;
+  margin-inline: auto;
+}
+
 @media (min-width: 721px) {
   .projects .case-pager {
     display: none;
@@ -6240,6 +6248,11 @@ dialog.win-joke {
 
 .case-cta[hidden] {
   display: none;
+}
+
+/* Night's NO_SIGNAL is only for cards without a preview image. */
+:root[data-theme="night"] .thumb.has-shot::after {
+  content: none;
 }
 
 .thumb img {
