@@ -81,3 +81,61 @@ test("Previous and Next stay inside the open folder", async ({ page }) => {
   for (let i = 0; i < total; i += 1) await page.locator("[data-pics-next]").click();
   await expect(caption).toHaveText(first);
 });
+
+test.describe("on a phone the folder is a carousel", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  const position = (page) => page.locator(".pics-flip-at span").last();
+  // The slide in the middle of the strip, by filename.
+  const centred = (page) =>
+    page.locator("[data-pics-grid]").evaluate((grid) => {
+      const box = grid.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const slide = [...grid.querySelectorAll("li:not([hidden])")].find((li) => {
+        const r = li.getBoundingClientRect();
+        return r.left <= x && r.right >= x;
+      });
+      return slide?.querySelector(".pics-name").textContent;
+    });
+
+  test("one whole picture at a time; Next, Previous and the arrow keys step and wrap; axe", async ({ page }) => {
+    const names = await page.locator("li:not([hidden]) .pics-name").allTextContents();
+    await expect(position(page)).toHaveText("1 / 13");
+    expect(await centred(page)).toBe(names[0]);
+
+    await page.locator(".pics-flip").getByRole("button", { name: "Next" }).click();
+    await expect(position(page)).toHaveText("2 / 13");
+    expect(await centred(page)).toBe(names[1]);
+    await expect(page.locator("li:not([hidden]) .pics-cap").nth(1)).toBeVisible();
+
+    await page.locator("[data-pics-grid]").focus();
+    await page.keyboard.press("ArrowLeft");
+    await expect(position(page)).toHaveText("1 / 13");
+
+    await page.locator(".pics-flip").getByRole("button", { name: "Previous" }).click();
+    await expect(position(page)).toHaveText("13 / 13");
+    expect(await centred(page)).toBe(names[12]);
+
+    const { violations } = await new AxeBuilder({ page }).include(".pics").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+    expect(violations.map((v) => v.id)).toEqual([]);
+  });
+
+  test("scrolling the strip moves the position, and a tap doesn't open the viewer", async ({ page }) => {
+    await page.locator("[data-pics-grid]").evaluate((grid) => grid.scrollTo({ left: grid.querySelector("li:not([hidden])").offsetWidth * 2, behavior: "instant" }));
+    await expect(position(page)).toHaveText("3 / 13");
+    await page.locator("li:not([hidden]) > [data-pic]").nth(2).tap();
+    await page.locator("li:not([hidden]) > [data-pic]").nth(2).tap();
+    await expect(page.locator("[data-pics-viewer]")).toBeHidden();
+  });
+
+  test("the Recycle Bin starts at its first picture, and widening the window brings the grid back", async ({ page }) => {
+    await page.locator(".pics-flip").getByRole("button", { name: "Next" }).click();
+    await expect(position(page)).toHaveText("2 / 13");
+    await page.getByRole("button", { name: "Recycle Bin" }).click();
+    await expect(position(page)).toHaveText("1 / 4");
+
+    await page.setViewportSize({ width: 1024, height: 800 });
+    await expect(page.locator(".pics-flip")).toBeHidden();
+    await expect(page.locator("[data-pic]").first()).toHaveAttribute("href", /@2x\.webp$/);
+  });
+});
