@@ -259,4 +259,5 @@ so it never picks up changes to the real site.
 `public/readme/` ([/readme/](https://chibimuere.com/readme/)) are self-contained
 pages with their own styles, scripts, fonts and licences. Vite copies them as-is,
 so they don't use `content.json` and the budget check doesn't measure them.
-`tests/standalone.spec.js` covers them. Both were vibe coded with Claude.
+`tests/standalone.spec.js` covers them. `public/robots.txt` lets search
+engines and link preview bots read these two, and keeps the rest of the site closed. Both were vibe coded with Claude.
