@@ -4,7 +4,10 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navigationLinks = document.querySelectorAll(".site-nav a");
 const brands = document.querySelector(".brands");
 const contentPage = document.body.dataset.contentPage;
-const savedTheme = localStorage.getItem("chibi-theme");
+// The current site saves "day" / "night"; this page only knows "light" / "dark".
+const themeNames = { day: "light", night: "dark" };
+const storedTheme = localStorage.getItem("chibi-theme");
+const savedTheme = themeNames[storedTheme] ?? storedTheme;
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
 function getContentValue(content, key) {
