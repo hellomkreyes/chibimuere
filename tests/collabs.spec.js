@@ -38,6 +38,7 @@ test.describe("with JS", () => {
 /* Layout, in every browser we run (WebKit included): the nodes must end up spread around the
    centre inside the chart, not bunched in a corner, at desktop and phone widths. */
 test("the chart's nodes and lines end up spread around the centre", async ({ page }) => {
+  test.setTimeout(90_000);
   await page.addInitScript(() => {
     localStorage.setItem("chibi-motion", "on");
     localStorage.setItem("chibi-cookie-peek", "dismissed");
@@ -70,8 +71,9 @@ test("the chart's nodes and lines end up spread around the centre", async ({ pag
   for (const [width, height] of [[1280, 900], [390, 844]]) {
     await page.setViewportSize({ width, height });
     await page.locator(".ship").scrollIntoViewIfNeeded();
-    // Wait out the entrance animation: every line must reach its node.
-    await expect.poll(async () => (await measure()).lineGap, { timeout: 10000 }).toBeLessThan(0.5);
+    // Wait out the entrance animation: every line must reach its node. When a frame takes over half
+    // a second (WebKit on a busy CI runner), GSAP moves on only 33ms per frame, so 2s can become 30s.
+    await expect.poll(async () => (await measure()).lineGap, { timeout: 45000 }).toBeLessThan(0.5);
     const m = await measure();
     expect(m.chart[0], `chart width at ${width}`).toBeGreaterThan(250);
     expect(m.chart[1], `chart height at ${width}`).toBeGreaterThan(250);
