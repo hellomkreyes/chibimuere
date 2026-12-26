@@ -252,3 +252,11 @@ it to, so project dates like "Place / 2026" stay put:
 `public/scaffold.html` is the original Copilot scaffold, frozen with its own
 copies of the CSS, JS, and favicon in `public/scaffold/`. Vite copies it as-is,
 so it never picks up changes to the real site.
+
+## Standalone pieces
+
+`public/lasagna/` ([/lasagna/](https://chibimuere.com/lasagna/)) and
+`public/readme/` ([/readme/](https://chibimuere.com/readme/)) are self-contained
+pages with their own styles, scripts, fonts and licences. Vite copies them as-is,
+so they don't use `content.json` and the budget check doesn't measure them.
+`tests/standalone.spec.js` covers them. Both were vibe coded with Claude.

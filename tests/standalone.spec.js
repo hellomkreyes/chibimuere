@@ -1,0 +1,55 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+/*
+ * Standalone pieces: self-contained pages in public/ that Vite copies as-is, so
+ * they don't share the site's theme, copy or scripts. Each one must load clean,
+ * fetch nothing from other hosts, fit a phone, and pass axe in its main states.
+ */
+const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+const axe = async (page) => expect((await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()).violations).toEqual([]);
+
+async function open(page, path) {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  const problems = [];
+  page.on("pageerror", (error) => problems.push(error.message));
+  page.on("response", (response) => response.status() >= 400 && problems.push(`${response.status()} ${response.url()}`));
+  page.on("request", (request) => !/^(http:\/\/localhost|data:|blob:)/.test(request.url()) && problems.push(`outside request: ${request.url()}`));
+  await page.goto(path);
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  return problems;
+}
+
+test("lasagna: loads clean with no axe violations", async ({ page }) => {
+  const problems = await open(page, "/lasagna/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your phone is a lasagna");
+  await axe(page);
+  await page.locator("#next").click();
+  await expect(page.locator("#count")).toHaveText("2 / 14");
+  await page.locator("#easy").click();
+  await axe(page);
+  expect(problems).toEqual([]);
+});
+
+test("readme: loads clean with no axe violations", async ({ page }) => {
+  const problems = await open(page, "/readme/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Tech Witch's README");
+  await axe(page);
+  await page.locator("#modeB").click();
+  await axe(page);
+  if (await page.locator("#plainB").isVisible()) await page.locator("#plainB").click(); // hidden when there is no WebGL: the page is already plain
+  await expect(page.locator("html")).toHaveClass(/plain/);
+  await axe(page);
+  expect(problems).toEqual([]);
+});
+
+test("readme: reads without JavaScript", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto("/readme/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.locator("#about")).toBeVisible();
+  await context.close();
+});
