@@ -176,7 +176,7 @@ else. Run `bantay.print()` in the console to see it again.
 
 Here, the homepage and resume load it from `src/js/greeting.js` after the page
 finishes loading, so it stays out of the first-visit budget. The 404, scaffold,
-lasagna and readme pages use the script tag.
+lasagna, mactan, readme and seven-moons pages use the script tag.
 
 ## Resume stickers
 
