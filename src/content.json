@@ -998,16 +998,38 @@
       "title": "Work, slowly collected.",
       "entries": [
         {
-          "years": "2024 &mdash; now",
+          "years": "Nov 2026 &mdash; now",
           "role": "Senior Engineer 2",
           "org": "Domaine",
-          "description": "Front-end engineer for new and retaining Shopify clients, and their tech lead from 2024 to 2026. I help teams by ensuring only the best semantic, and accessible code makes it to production."
+          "description": "Moved from tech lead into a senior engineer role. Front-end engineer for new and retaining Shopify clients. I help teams by ensuring only the best semantic, and accessible code makes it to production."
         },
         {
-          "years": "2021 &mdash; 2024",
+          "years": "2025",
+          "role": "Maternity leave",
+          "description": "Time away from work."
+        },
+        {
+          "years": "2024 &mdash; Nov 2026",
+          "role": "Tech Lead",
+          "org": "Domaine",
+          "description": "Led the team behind new and retaining Shopify clients as their tech lead. I helped teams ship only the best semantic, accessible code to production."
+        },
+        {
+          "years": "2022 &mdash; 2024",
           "role": "Development Manager",
           "org": "Endy",
-          "description": "Joined as a senior dev in 2021 & stepped into development manager in 2022. Highlights: migrating Endy.com to headless Shopify (Next, Sanity, TS), automated scheduled deployments, and introducing agile workflow to the marketing dept."
+          "description": "Stepped into development manager in 2022. Highlights: migrating Endy.com to headless Shopify (Next, Sanity, TS), automated scheduled deployments, and introducing agile workflow to the marketing dept."
+        },
+        {
+          "years": "2022",
+          "role": "Maternity leave",
+          "description": "Time away from work."
+        },
+        {
+          "years": "2021 &mdash; 2022",
+          "role": "Senior Developer",
+          "org": "Endy",
+          "description": "Joined Endy as a senior dev in 2021, before stepping into development management."
         },
         {
           "years": "2020 &mdash; 2021",
@@ -1040,7 +1062,7 @@
       "title": "Things I&apos;m proud of.",
       "endy": "<strong>Endy.com</strong> Site migration to headless Shopify with Next.js, Sanity CMS and TypeScript, automated scheduled deployments, and introducing an agile workflow to the Growth department.",
       "munge": "<strong>StudioMunge.com</strong> WordPress multisite, SVG animations, custom filtering, and a custom-built intranet inventory system. Won a Gold W3 Award for Architecture &amp; Design, Silver W3 Award for Website Features, and nominated for a Webby Award.",
-      "clients": "<strong>Also worked with</strong> ELTE, Mkt, Royal Conservatory of Music, Canadian Cancer Society, Canada Learning Code, Interac, Another Room, Happy Fairy Art, OPFA, Forest Ontario and Salad King."
+      "clients": "<strong>Also worked with</strong> ELTE, Mkt, Royal Conservatory of Music, Canadian Cancer Society, Canada Learning Code, Interac, Another Room, Happy Fairy Art, Forest Ontario and Salad King."
     },
     "practice": {
       "eyebrow": "Practice",
