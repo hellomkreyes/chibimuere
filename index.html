@@ -361,11 +361,9 @@
                 </div>
                 <div class="cw-body">
                   <div class="cw-file">
+                    <h3 class="cw-name" id="case-{{id}}-title">{{title}}</h3>
                     {{#shot}}<img class="cw-shot" src="{{shot}}"{{#clip}} data-clip{{/clip}} alt="{{cases.window.shotOf}} {{site}}" loading="lazy" decoding="async" />{{/shot}}{{^shot}}<div class="cw-shot is-pending" aria-hidden="true"><span>{{site}} · {{cases.window.shotPending}}</span></div>{{/shot}}
-                    <div>
-                      <h3 class="cw-name" id="case-{{id}}-title">{{title}}</h3>
-                      <p class="cw-blurb">{{blurb}}</p>
-                    </div>
+                    <p class="cw-blurb">{{blurb}}</p>
                   </div>
                   <dl class="cw-rows">
                     <div><dt>{{cases.window.role}}</dt><dd>{{role}}</dd></div>
