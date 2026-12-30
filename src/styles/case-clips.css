@@ -1,7 +1,7 @@
-/* A clip sits exactly over its screenshot: same grid cell in the window, stacked in the card's thumb. */
+/* A clip sits exactly over its screenshot: same grid cell in the window (row 2, under the title), stacked in the card's thumb. */
 .cw-shot[data-clip],
 .cw-file > .shot-clip {
-  grid-area: 1 / 1;
+  grid-area: 2 / 1;
 }
 
 .shot-clip {

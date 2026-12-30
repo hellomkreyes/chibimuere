@@ -6125,6 +6125,19 @@ html:has(dialog.cw[open]) {
   gap: 16px;
 }
 
+/* Order inside the window: title, picture, then the blurb. */
+.cw-file > .cw-name {
+  grid-area: 1 / 1;
+}
+
+.cw-file > .cw-shot {
+  grid-area: 2 / 1;
+}
+
+.cw-file > .cw-blurb {
+  grid-area: 3 / 1;
+}
+
 .cw-shot {
   display: grid;
   width: 100%;
@@ -6274,7 +6287,7 @@ html:has(dialog.cw[open]) {
 
 @media (min-width: 720px) {
   .cw-file {
-    grid-template-columns: 240px 1fr;
+    grid-template-columns: minmax(0, 360px);
     align-items: start;
   }
 
