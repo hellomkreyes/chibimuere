@@ -290,6 +290,8 @@
           "madeLine": "at Significant Other",
           "site": "studiomunge.com",
           "live": "https://studiomunge.com/",
+          "shot": "/cases/studio-munge.webp",
+          "clip": true,
           "blurb": "[MK: your long case study notes]",
           "legend": "Awards, press, agency",
           "links": [
@@ -326,6 +328,8 @@
           "madeLine": "In-house",
           "site": "endy.com",
           "live": "https://endy.com/",
+          "shot": "/cases/endy.webp",
+          "clip": true,
           "blurb": "[MK: your long case study notes]",
           "legend": "Press",
           "links": [
@@ -346,13 +350,20 @@
           "madeLine": "at Deloitte Digital (formerly TWG)",
           "site": "canadalearningcode.ca",
           "live": "https://www.canadalearningcode.ca/",
+          "shot": "/cases/canada-learning-code.webp",
+          "clip": true,
           "blurb": "[MK: your long case study notes]",
-          "legend": "Agency",
+          "legend": "Agency, design",
           "links": [
             {
               "kind": "agency",
               "label": "Deloitte Digital (formerly TWG)",
               "url": "https://www.deloitte.com/ca/en/Industries/technology/perspectives/deloitte-digital.html"
+            },
+            {
+              "kind": "press",
+              "label": "Site design and images by Studio Function",
+              "url": "https://studiofunction.com/case-studies/canada-learning-code/"
             }
           ]
         }
