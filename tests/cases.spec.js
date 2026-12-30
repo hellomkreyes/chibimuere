@@ -148,3 +148,31 @@ test.describe("on a touch screen", () => {
     expect(await glaze(card)).toBe("clear");
   });
 });
+
+/* Clips: a short recording over the screenshot. The picture always stays underneath. */
+
+const clipCard = (page) => page.locator(".case-card").filter({ has: page.locator("[data-clip]") }).first();
+
+test("clips: with motion off, only the screenshot shows", async ({ page }) => {
+  await clipCard(page).scrollIntoViewIfNeeded();
+  await clipCard(page).hover();
+  await expect(clipCard(page).locator("img")).toBeVisible();
+  await expect(page.locator(".shot-clip")).toHaveCount(0);
+});
+
+test("clips: play once in view, replay on hover, and go away when motion is paused", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("chibi-motion", "on"));
+  await page.goto("/");
+  await clipCard(page).locator(".thumb").scrollIntoViewIfNeeded();
+  const video = clipCard(page).locator(".shot-clip");
+  await expect(video).toHaveCount(1);
+  await expect(video).toHaveJSProperty("muted", true);
+  await expect(video).toHaveJSProperty("loop", false);
+  await expect.poll(() => video.evaluate((el) => el.ended), { timeout: 10_000 }).toBe(true);
+  expect(await video.evaluate((el) => el.duration)).toBeLessThan(5);
+  await page.mouse.move(0, 0);
+  await clipCard(page).hover();
+  await expect.poll(() => video.evaluate((el) => el.ended)).toBe(false);
+  await page.locator("[data-motion-toggle]:visible").first().click();
+  await expect(page.locator(".shot-clip")).toHaveCount(0);
+});
