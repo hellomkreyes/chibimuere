@@ -1,0 +1,23 @@
+/* A clip sits exactly over its screenshot: same grid cell in the window, stacked in the card's thumb. */
+.cw-shot[data-clip],
+.cw-file > .shot-clip {
+  grid-area: 1 / 1;
+}
+
+.shot-clip {
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+  pointer-events: none;
+}
+
+.cw-file > .shot-clip {
+  aspect-ratio: 16 / 10;
+  border: 1px solid transparent;
+}
+
+.thumb > .shot-clip {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}

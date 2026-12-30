@@ -306,9 +306,7 @@
         </div>
         <div class="brands" role="group" data-copy-attr="aria-label={{brands.label}}" aria-label="Selected brand collaborations">
           <div class="shell brands-window" data-copy-attr="data-scroll-label={{brands.scrollLabel}}" data-scroll-label="Brand collaborations. Scroll sideways to see them all.">
-            <!-- The list runs twice for a seamless loop; the copy is hidden from screen readers
-                 and dropped entirely when motion is paused (the strip then scrolls sideways;
-                 see src/js/brands-strip.js). -->
+            <!-- Runs twice for a seamless loop; the copy is hidden from screen readers and dropped with motion off (src/js/brands-strip.js). -->
             <div class="brands-track">
               <template data-copy-list="brands.list"><span class="brand-logo brand-logo-{{style}}">{{name}}</span></template>
               <template data-copy-list="brands.list"><span aria-hidden="true" class="brand-logo brand-logo-{{style}}">{{name}}</span></template>
@@ -321,21 +319,20 @@
         </div>
       </section>
 
-      <!-- Case studies: between the brands CTA and the project deck. One list: a row on wide screens, a swipeable carousel on phones. -->
+      <!-- Case studies: a row on wide screens, a carousel on phones. -->
       <section id="cases" class="cases-section" aria-labelledby="cases-title">
         <div class="shell">
           <div class="cases-heading">
             <h2 id="cases-title" data-copy="cases.title">Case studies</h2>
             <p class="cases-intro" data-copy="cases.intro">The receipts behind the brands above.</p>
           </div>
-          <div class="cases" data-cases>
+          <div class="cases" data-cases data-section="case-clips">
             <ol class="cases-track" tabindex="0" data-cases-track data-copy-attr="aria-label={{cases.trackLabel}}" aria-label="Case study cards">
-              <!-- One slide per content.json cases.cards item. "Read the case study" opens the
-                   case's Properties window below; without JS it's a plain link to the live site. -->
+              <!-- One slide per case; without JS it links to the live site. -->
               <template data-copy-list="cases.cards">
                 <li class="case-slide" data-case-slide>
                   <article class="card case-card">
-                    <div class="thumb" aria-hidden="true">{{#shot}}<img src="{{shot}}" alt="" loading="lazy" decoding="async" />{{/shot}}</div>
+                    <div class="thumb{{#shot}} has-shot{{/shot}}" aria-hidden="true">{{#shot}}<img src="{{shot}}"{{#clip}} data-clip{{/clip}} alt="" loading="lazy" decoding="async" />{{/shot}}</div>
                     <div class="card-meta">
                       <div>
                         <h3>{{title}}</h3>
@@ -355,7 +352,7 @@
                 <button class="case-star" type="button" data-case-star aria-label="{{pager}}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5 L14.38 9.62 L19 12 L14.38 14.38 L12 19 L9.62 14.38 L5 12 L9.62 9.62Z" /></svg></button>
               </template>
             </nav>
-            <!-- One Properties window per case (src/js/windows.js opens them). Up to six icon links each. -->
+            <!-- One window per case, up to six icon links (src/js/windows.js). -->
             <template data-copy-list="cases.cards">
               <dialog class="cw case-window" id="case-{{id}}" aria-labelledby="case-{{id}}-title" data-window data-win-name="{{id}}.site">
                 <div class="cw-bar">
@@ -364,7 +361,7 @@
                 </div>
                 <div class="cw-body">
                   <div class="cw-file">
-                    {{#shot}}<img class="cw-shot" src="{{shot}}" alt="{{cases.window.shotOf}} {{site}}" loading="lazy" decoding="async" />{{/shot}}{{^shot}}<div class="cw-shot is-pending" aria-hidden="true"><span>{{site}} · {{cases.window.shotPending}}</span></div>{{/shot}}
+                    {{#shot}}<img class="cw-shot" src="{{shot}}"{{#clip}} data-clip{{/clip}} alt="{{cases.window.shotOf}} {{site}}" loading="lazy" decoding="async" />{{/shot}}{{^shot}}<div class="cw-shot is-pending" aria-hidden="true"><span>{{site}} · {{cases.window.shotPending}}</span></div>{{/shot}}
                     <div>
                       <h3 class="cw-name" id="case-{{id}}-title">{{title}}</h3>
                       <p class="cw-blurb">{{blurb}}</p>
@@ -405,9 +402,7 @@
           </div>
           <div class="projects" data-cases data-section="stickers">
           <div class="portfolio-grid" tabindex="0" data-cases-track data-copy-attr="aria-label={{portfolio.trackLabel}}" aria-label="Project cards">
-            <!-- One card per content.json portfolio.projects item. The year is a project date,
-                 not "this year", so it stays out of the current-year script. On phones the grid
-                 becomes a swipeable row (cases.js), like the case studies. -->
+            <!-- One card per portfolio.projects item. The year is the project's, so the current-year script skips it. -->
             <template data-copy-list="portfolio.projects">
               <article class="card" data-case-slide>
                 <div class="thumb{{#shot}} has-shot{{/shot}}"{{#shot}} data-glaze{{/shot}} aria-hidden="true">{{#shot}}<img src="{{shot}}" alt="" width="736" height="736" loading="lazy" decoding="async" />{{/shot}}{{^shot}}<span class="thumb-glyph">{{glyph}}</span>{{/shot}}</div>
