@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-CA"><head><meta charset="utf-8"><title>What feeling consumes you</title>
+<meta name="format-detection" content="telephone=no"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A quiet page for a heavy moment. Three gentle questions bring you to a chakra, a lotus that breathes with you, live ambient sound, and a place to let a thought go.">
+<link rel="canonical" href="https://chibimuere.com/lotus/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Lotus">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chibimuere.com/lotus/">
+<meta property="og:title" content="What feeling consumes you?">
+<meta property="og:description" content="A quiet page for a heavy moment. Three gentle questions bring you to a chakra, a lotus that breathes with you, live ambient sound, and a place to let a thought go.">
+<meta property="og:image" content="https://chibimuere.com/lotus/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One lotus by day, airbrushed in soft green, and by night, drawn in lines of green light. Title: What feeling consumes you?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<noscript><style>header,main,#hint{display:none!important}.nojs{padding:30vh 26px;font-size:22px}</style></noscript></head><body>
+<noscript><p class="nojs">This page is drawn and played live, so it needs JavaScript to open.</p></noscript>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><button id="back" class="round" aria-label="Go back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<p id="step" hidden></p>
+<button id="sky" class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/><path class="sun" d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button><button id="motion" class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="go" d="M8 5l11 7-11 7z"/></svg></button></header>
+<main>
+<div id="top"><h1 id="line" tabindex="-1"></h1><p id="where" hidden></p></div>
+<div id="art" role="group" aria-labelledby="line"></div>
+<form id="release" hidden><label class="sr" for="thought">Release negative thoughts here</label><textarea id="thought" rows="1" maxlength="240" placeholder="Release negative thoughts here" autocomplete="off" enterkeyhint="enter"></textarea><button id="submit" hidden>Submit</button></form>
+<p id="letters" aria-hidden="true" hidden></p>
+<button id="affirm" hidden></button>
+<p id="mantra" hidden></p>
+<div id="tune" role="group" aria-label="Choose a chakra" hidden></div>
+<nav aria-label="Controls"><button id="unsure">Not sure</button><button id="breathe">Just breathe</button><button id="guide" hidden>Practice</button><button id="write" hidden>Release a thought</button><button id="sounds" hidden>Sounds</button><button id="over" hidden>Start over</button><button id="help">Talk to someone</button></nav>
+</main>
+<p id="hint" hidden>Tap anywhere to come back</p>
+<div id="say" class="sr" aria-live="polite"></div>
+<dialog id="mix" aria-labelledby="mh"><h2 id="mh" tabindex="-1" autofocus>Sounds</h2><p id="hz"></p><div id="layers"></div><button data-close>Done</button></dialog>
+<dialog id="how" aria-labelledby="wh"><h2 id="wh" tabindex="-1" autofocus></h2><div id="card"></div>
+<details><summary>How to practise</summary><ol><li>Sit in any way that's comfortable. Eyes open or closed.</li><li>To open, many Kundalini Yoga classes chant Ong Namo Guru Dev Namo three times.</li><li>Breathe in as the lotus opens. Say the mantra as it closes, out loud, in a whisper or in your mind.</li><li>Three to five minutes is plenty. To close, say a long Sat Nam.</li></ol><p class="soft">If you feel dizzy or panicky, stop and breathe normally. If your teacher shows you another way, follow your teacher.</p></details>
+<p class="soft">Mantras and mudras come from Kundalini Yoga, with roots in Sikh and Indian traditions. Matching each one to a chakra is this page's own idea.</p>
+<button id="keep" aria-pressed="true">Mantra on screen</button> <button data-close>Done</button></dialog>
+<dialog id="about" aria-labelledby="ah"><h2 id="ah" tabindex="-1" autofocus>Someone to talk to</h2>
+<p>These are listening lines. You don't need to be in a crisis to call, and nothing here dials by itself.</p>
+<details name="place"><summary>Canada</summary><dl>
+<dt>Ontario, evenings</dt><dd><b>416-960-9276</b>The Warm Line, a friendly ear from trained peers. 6 pm to midnight, every day. Chat at <a href="https://warmline.ca">warmline.ca</a>.</dd>
+<dt>Much of Ontario, English and French</dt><dd><b>1-866-856-9276</b>Regional Warm Line, peer support. 6 pm to midnight, every day.</dd>
+<dt>Nova Scotia</dt><dd><b>1-800-307-1686</b>Peer Support Phone Service. Wednesday to Friday 5 to 11 pm, weekends 11 am to 11 pm. <a href="https://www.nshealth.ca/when-youre-ready-talk-were-ready-listen">Details</a></dd>
+<dt>Newfoundland and Labrador</dt><dd><b>1-855-753-2560</b>Lifewise Warm Line, peer support. 10 am to midnight, every day. French: 1-833-753-5460.</dd>
+<dt>New Brunswick, ages 55 and up</dt><dd><b>1-855-892-9992</b>A Friendly Voice, English and French. At least weekdays, 9 am to 6 pm.</dd>
+<dt>Quebec</dt><dd><b>8-1-1</b>Info-Social, a free talk with a psychosocial worker, any time. French and English.</dd>
+<dt>Alberta</dt><dd><b>1-877-303-2642</b>Alberta Mental Health Line, confidential support, any time.</dd>
+<dt>Indigenous people, all of Canada</dt><dd><b>1-855-242-3310</b>Hope for Wellness, any time. Chat at <a href="https://www.hopeforwellness.ca">hopeforwellness.ca</a>.</dd>
+<dt>Anywhere else in Canada</dt><dd><b>2-1-1</b>Finds free local services near you, any time, in 150+ languages. <a href="https://211.ca">211.ca</a></dd></dl></details>
+<details name="place"><summary>USA</summary><dl>
+<dt>Find a warmline by state</dt><dd>Peer-run phone lines for emotional support, listed by NAMI with their hours. <a href="https://helplinefaqs.nami.org/article/577-nami-national-warmline-directory">Open the directory</a></dd>
+<dt>Every day, 9 am to 9 pm Central</dt><dd><b>866-927-6327</b>Compassionate Ear Warmline, based in Missouri. Takes calls from other states.</dd></dl></details>
+<details name="place"><summary>Europe</summary><dl>
+<dt>UK and Ireland</dt><dd><b>116 123</b>Samaritans, free, day or night. <a href="https://www.samaritans.org">samaritans.org</a></dd>
+<dt>France</dt><dd><b>0 800 858 858</b>Croix-Rouge Écoute, for anyone who feels the need to talk. Free. Weekdays 9 am to 7 pm, weekends noon to 6 pm.</dd>
+<dt>France, in English</dt><dd><b>01 46 21 46 46</b>SOS Amitié, 3 to 11 pm, every day.</dd>
+<dt>Germany</dt><dd><b>116 123</b>TelefonSeelsorge, free, on any topic, day or night. <a href="https://www.telefonseelsorge.de">telefonseelsorge.de</a></dd></dl></details>
+<p class="soft">If your thoughts are putting you in danger, you don't have to hold that alone. In Canada and the USA, 9-8-8 answers calls and texts day and night.</p>
+<p class="soft">This page is a quiet space, not medical care. It makes no health claims and doesn't replace therapy or urgent services.</p>
+<p class="soft">Made by <a href="https://chibimuere.com/">M.K. Muere</a>, coded with Claude. Nothing you type or choose is saved or sent.</p>
+<button data-close>Back to the page</button></dialog>
+<script src="content.js"></script><script src="practice.js"></script><script src="match.js"></script><script src="engine.js"></script><script src="sound.js"></script><script src="night.js"></script><script src="scene.js"></script><script src="app.js"></script><script src="/bantay.js" defer></script>
+</body></html>
