@@ -1,5 +1,6 @@
 # Do not crawl or index this site, except the standalone pieces.
 User-agent: *
+Allow: /babaylan/
 Allow: /calendar/
 Allow: /exhale/
 Allow: /lasagna/
