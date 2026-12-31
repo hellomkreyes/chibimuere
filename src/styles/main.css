@@ -6382,14 +6382,6 @@ dialog.win-joke {
   margin-bottom: 16px;
 }
 
-/* The card shows two lines of the teaser; the full text lives in the case window. */
-.case-card.is-clamped .card-meta p.case-made + p {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
 .case-cta {
   align-self: flex-start;
   margin-top: auto;

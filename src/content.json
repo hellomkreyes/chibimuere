@@ -319,10 +319,9 @@
         },
         {
           "id": "endy",
-   "clamp": true,
           "role": "Sr. Dev & Project Owner & Technical Stakeholder",
           "title": "Endy.com Headless Rebuild",
-          "body": "Cleaning up shop for this household Canadian name. My plan was from 2 stores to 1, from monolithic to headless, and from waterfall to agile. Our dev team teamed up with Rangle to make the vision happen! This is the type of work I find most fulfilling.",
+          "body": "Cleaning up shop for this household Canadian name. My plan was from 2 stores to 1, from monolithic to headless, and from waterfall to agile.",
           "pager": "Show Endy.com Headless Rebuild",
           "made": "In-house",
           "madeLine": "In-house",
@@ -330,7 +329,7 @@
           "live": "https://endy.com/",
           "shot": "/cases/endy.webp",
           "clip": true,
-          "blurb": "[MK: your long case study notes]",
+          "blurb": "Cleaning up shop for this household Canadian name. My plan was from 2 stores to 1, from monolithic to headless, and from waterfall to agile. Our dev team teamed up with Rangle to make the vision happen! This is the type of work I find most fulfilling.",
           "legend": "Press",
           "links": [
             {
