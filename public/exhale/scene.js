@@ -50,11 +50,11 @@ void main(){float y=vP.y,u=clamp(y,.0,1.),x=(vP.x-uBend*u*u)*uSize.x;float w=uSi
   const plant = c => { const P = c.pal.map(rgb), d = rgb(c.deep), h = rgb(c.heart), n = c.petals, f = fan(n).map(p => [...p, 1]);
     if (n < 10) f.push([-.3, .56, .2, 3, .9], [.3, .56, .2, 3, .9], [0, .6, .2, 4, .9]); // the small bud every lotus shares
     return { petals: f, base: tone(d, h, .45), deep: d, mid: P[1], tip: P[0], heart: h, n, of: c }; };
-  const night = makeNight(gl, prog, dust, rgb); let detail = 1; const quad = (u, c) => gl.uniform3fv(u, c.map(rgb).flat()), sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  const night = makeNight(gl, prog, dust, rgb), snake = makeSnake(gl, prog, dust, rgb); let detail = 1; const quad = (u, c) => gl.uniform3fv(u, c.map(rgb).flat()), sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
   return { plant, easeOff() { detail = Math.max(.45, detail * .8); }, // called when a phone can't keep up
     draw(s) { // t, from, to, flood, drop, ptr, breath, bloom, glow, rest, at [x, y, size], plant
       const dp = Math.min(devicePixelRatio || 1, 2) * detail, W = Math.round(innerWidth * dp), H = Math.round(innerHeight * dp); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-      const [X, Y, M] = s.at; gl.viewport(0, 0, W, H); if (s.night < 1) day(s, W, H, dp, X, Y, M); if (s.night > 0) night(s, W, H, dp, detail); } };
+      const [X, Y, M] = s.at; gl.viewport(0, 0, W, H); if (s.night < 1) day(s, W, H, dp, X, Y, M); if (s.night > 0) night(s, W, H, dp, detail); if (s.snake > 0) snake(s, W, H, dp, detail, CHAKRAS); } };
   function day(s, W, H, dp, X, Y, M) { gl.disable(gl.BLEND); gl.useProgram(liquid.p); const u = liquid.u;
       gl.uniform2f(u.uRes, W, H); gl.uniform2f(u.uPtr, s.ptr[0] * dp, H - s.ptr[1] * dp); gl.uniform2f(u.uDrop, s.drop[0] * dp, H - s.drop[1] * dp); gl.uniform2f(u.uHeart, X * dp, H - (Y - M * .3) * dp);
       gl.uniform1f(u.uDpr, Math.max(1, dp * .6)); gl.uniform1f(u.uRing, Math.max(1, s.ring * dp)); gl.uniform1f(u.uT, s.t); gl.uniform1f(u.uFlood, s.flood); gl.uniform1f(u.uBreath, s.breath); gl.uniform1f(u.uGlow, s.glow); gl.uniform1f(u.uRest, s.rest); gl.uniform1f(u.uHalo, s.halo); quad(u.uFrom, s.from); quad(u.uTo, s.to); gl.drawArrays(gl.TRIANGLES, 0, 3);

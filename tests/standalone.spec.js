@@ -122,11 +122,19 @@ test("mactan: reads without JavaScript", async ({ browser, baseURL }) => {
 });
 
 for (const [name, hour] of [["day", 12], ["night", 21]]) {
-  test(`lotus: the whole path has no axe violations by ${name}`, async ({ page }) => {
+  test(`exhale: the whole path has no axe violations by ${name}`, async ({ page }) => {
     test.slow(); // four screens, three dialogs and a held affirmation
     await page.clock.setFixedTime(new Date(`2027-01-01T${hour}:00:00`));
-    const problems = await open(page, "/lotus/");
+    const problems = await open(page, "/exhale/");
     const heading = page.getByRole("heading", { level: 1 });
+    for (const words of [/coiled like a serpent/, /seven chakras/, /its own tone/, /float away/, /Then breathe/]) {
+      await expect(heading).toHaveAccessibleName(words);
+      if (/tone|coiled/.test(words.source)) {
+        await page.waitForTimeout(3500); // the words fade in slowly here
+        await axe(page);
+      }
+      await page.locator("#next").click();
+    }
     await expect(page.locator("body")).toHaveClass(hour > 12 ? /night/ : /^(?!.*night)/);
     for (const [question, choice] of [["Where does it feel heavy right now?", "Chest"], ["What feeling consumes you right now?", "Anger"], ["What do your inner waters look like?", "Still"]]) {
       await expect(heading).toHaveAccessibleName(question);
@@ -155,10 +163,21 @@ for (const [name, hour] of [["day", 12], ["night", 21]]) {
   });
 }
 
-test("lotus: says it needs JavaScript when it is off", async ({ browser, baseURL }) => {
+test("exhale: the introduction plays once, and How this works brings it back", async ({ page }) => {
+  await page.goto("/exhale/");
+  await page.getByRole("button", { name: "Skip" }).click();
+  const question = page.getByRole("heading", { name: "Where does it feel heavy right now?" });
+  await expect(question).toBeVisible();
+  await page.reload();
+  await expect(question).toBeVisible();
+  await page.getByRole("button", { name: "How this works" }).click();
+  await expect(page.getByRole("heading", { name: /coiled like a serpent/ })).toBeVisible();
+});
+
+test("exhale: says it needs JavaScript when it is off", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
-  await page.goto("/lotus/");
+  await page.goto("/exhale/");
   await expect(page.locator("noscript p")).toBeVisible();
   await context.close();
 });
