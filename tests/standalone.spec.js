@@ -144,3 +144,62 @@ test("calendar: says it needs JavaScript when it is off", async ({ browser, base
   await expect(page.locator("noscript p")).toBeVisible();
   await context.close();
 });
+
+for (const [name, hour] of [["day", 12], ["night", 21]]) {
+  test(`exhale: the whole path has no axe violations by ${name}`, async ({ page }) => {
+    test.slow(); // four screens, three dialogs and a held affirmation
+    await page.clock.setFixedTime(new Date(`2027-01-01T${hour}:00:00`));
+    const problems = await open(page, "/exhale/");
+    const heading = page.getByRole("heading", { level: 1 });
+    await expect(heading).toHaveAccessibleName(/let it go. Follow the breath of the lotus/);
+    await expect(page.locator("body")).toHaveClass(/words/, { timeout: 15_000 }); // a line of light passes first
+    await page.waitForTimeout(3500);
+    await axe(page);
+    await page.getByRole("button", { name: "Begin" }).click();
+    await expect(page.locator("body")).toHaveClass(hour > 12 ? /night/ : /^(?!.*night)/);
+    for (const [question, choice] of [["Where does it feel heavy right now?", "Chest"], ["What feeling consumes you right now?", "Anger"], ["What do your inner waters look like?", "Still"]]) {
+      await expect(heading).toHaveAccessibleName(question);
+      await page.waitForTimeout(900); // the words fade in
+      await axe(page);
+      await page.getByRole("button", { name: choice, exact: true }).click();
+    }
+    await expect(heading).toHaveAccessibleName("Heart chakra");
+    await page.getByLabel("Release negative thoughts here").fill("ok");
+    await page.waitForTimeout(900);
+    await axe(page);
+    await page.getByRole("button", { name: "Submit" }).click();
+    await expect(page.locator("#affirm")).toHaveText("I can soften without giving in.");
+    await expect(page.locator("#mantra")).toBeVisible({ timeout: 10_000 });
+    await page.waitForTimeout(900);
+    await axe(page);
+    for (const [button, title] of [["Practice", "Heart practice"], ["Sounds", "Sounds"], ["Talk to someone", "Someone to talk to"]]) {
+      await page.mouse.click(195, 120); // the controls rest after six seconds; a tap brings them back
+      await expect(page.locator("body")).not.toHaveClass(/quiet/);
+      await page.getByRole("button", { name: button, exact: true }).click();
+      await expect(page.getByRole("dialog", { name: title })).toBeVisible();
+      await axe(page);
+      await page.keyboard.press("Escape");
+    }
+    expect(problems).toEqual([]);
+  });
+}
+
+test("exhale: the introduction plays once, and How this works brings it back", async ({ page }) => {
+  await page.goto("/exhale/");
+  await page.mouse.click(190, 300); // a tap brings the words sooner
+  await page.getByRole("button", { name: "Begin" }).click();
+  const question = page.getByRole("heading", { name: "Where does it feel heavy right now?" });
+  await expect(question).toBeVisible();
+  await page.reload();
+  await expect(question).toBeVisible();
+  await page.getByRole("button", { name: "How this works" }).click();
+  await expect(page.getByRole("heading", { name: /Follow the breath/ })).toBeVisible();
+});
+
+test("exhale: says it needs JavaScript when it is off", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto("/exhale/");
+  await expect(page.locator("noscript p")).toBeVisible();
+  await context.close();
+});

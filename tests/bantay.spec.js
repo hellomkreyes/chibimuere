@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 /* The bantay mark: the wax seal in every page's console, the word in the footer. */
 
-for (const path of ["/", "/resume.html", "/404.html", "/scaffold.html", "/lasagna/", "/mactan/", "/readme/", "/seven-moons/"]) {
+for (const path of ["/", "/resume.html", "/404.html", "/scaffold.html", "/lasagna/", "/exhale/", "/mactan/", "/readme/", "/seven-moons/"]) {
   test(`${path} prints the seal in the console once`, async ({ page }) => {
     const seals = [];
     page.on("console", (message) => /[\u2801-\u28FF]/.test(message.text()) && seals.push(message.text()));
