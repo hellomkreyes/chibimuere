@@ -5557,7 +5557,7 @@ h2 em {
   }
 
   @page {
-    margin: 1.3cm;
+    margin: 1cm;
   }
 
   .fx-layers,
@@ -5620,7 +5620,7 @@ h2 em {
 
   /* Sections flow across pages; only a single entry or detail is kept whole. */
   .resume-page .resume-section {
-    padding: 0.8rem 0;
+    padding: 0.35rem 0;
     border-top: 0;
   }
 
@@ -5632,6 +5632,24 @@ h2 em {
   .resume-page .resume-year {
     letter-spacing: 0.04em;
     white-space: nowrap;
+  }
+
+  /* Paper: body text stays at 9.5pt or larger; Education runs in two columns to save a page. */
+  .resume-page .resume-entry p,
+  .resume-page .resume-detail-list p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .resume-page #education-title + .resume-sub + .resume-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
+  }
+
+  .resume-page #education-title + .resume-sub + .resume-list .resume-entry {
+    grid-template-columns: 6rem 1fr;
+    gap: 0.5rem;
   }
 
   .resume-page h2 {
@@ -5668,7 +5686,7 @@ h2 em {
   .resume-page .resume-entry {
     grid-template-columns: 7.5rem 1fr;
     gap: 0.75rem;
-    padding: 0.3rem 0;
+    padding: 0.15rem 0;
     break-inside: avoid;
   }
 }

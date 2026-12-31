@@ -38,6 +38,7 @@ Working notes for chibimuere.com. Read this before changing the site.
 - Close on a page window leaves a "You closed it" note with Reopen; minimize leaves a note and a tab in the dock (`.win-dock`, z 20, beside the `</>` and cookie buttons). Maximize only opens the "you like it big, eh?" joke.
 - Case study cards have one "Read the case study" button that opens the case's `<dialog>`. Outbound links in the dialog are icons by `kind` (award, press, agency) and only appear when there's a URL. Without JS the card shows a plain link to the live site.
 - Case data (role, made at, live URL, blurb, links, `shot`) lives in `content.json` under `home.cases.cards`. Add `"shot": "/cases/id.webp"` to show a screenshot on the card and in the window (square, logo at the top: the window crops the bottom).
+- The window reads top to bottom: title, picture, blurb, then the role details, disclaimer and links. A case with `"clamp": true` shows only two lines of its teaser on the card; the full blurb is in the window.
 - A case can also have `"clip": true` (an `.mp4` and `.webm` beside the shot with the same name, silent, square, under 5 seconds, first frame matching the shot). It plays once when it comes into view and again on hover or focus, never with motion off (`src/js/sections/case-clips.js`).
 
 ## My Pictures
