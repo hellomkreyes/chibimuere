@@ -176,7 +176,7 @@ else. Run `bantay.print()` in the console to see it again.
 
 Here, the homepage and resume load it from `src/js/greeting.js` after the page
 finishes loading, so it stays out of the first-visit budget. The 404, scaffold,
-exhale, lasagna, mactan, readme and seven-moons pages use the script tag.
+calendar, exhale, lasagna, mactan, readme and seven-moons pages use the script tag.
 
 ## Resume stickers
 
@@ -289,6 +289,7 @@ stays as it was. Its copy is in `scaffold.html`, because this page doesn't read
 
 ## Standalone pieces
 
+`public/calendar/` ([/calendar/](https://chibimuere.com/calendar/)),
 `public/exhale/` ([/exhale/](https://chibimuere.com/exhale/)),
 `public/lasagna/` ([/lasagna/](https://chibimuere.com/lasagna/)),
 `public/mactan/` ([/mactan/](https://chibimuere.com/mactan/)),
@@ -297,7 +298,7 @@ stays as it was. Its copy is in `scaffold.html`, because this page doesn't read
 pages with their own styles, scripts, fonts and licences. Vite copies them as-is,
 so they don't use `content.json` and the budget check doesn't measure them.
 `tests/standalone.spec.js` covers them. `public/robots.txt` lets search
-engines and link preview bots read these five, and keeps the rest of the site closed. All were vibe coded with Claude.
+engines and link preview bots read these six, and keeps the rest of the site closed. All were vibe coded with Claude.
 
 The words, questions and support lines for `exhale` are in its `content.js`, `practice.js` and `index.html`.
 Its sound is made live in the browser, so there are no audio files. What people type or choose is never kept or sent;
