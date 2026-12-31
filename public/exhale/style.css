@@ -78,9 +78,8 @@ body.night:not(.gl){background:linear-gradient(#ffb3c6,#ffd9cf 55%,#f0c6e8)}body
 @media(orientation:landscape) and (max-height:560px){.lit h1{font-size:26px}.lit #where{font-size:16px}}
 
 /* ---------- the introduction ---------- */
-#stage{position:relative;flex:1;min-height:0;width:100%;max-width:560px;cursor:pointer}.intro #top{order:1;min-height:148px;display:grid;align-content:center}.intro nav{order:2;margin-top:6px}
-.intro h1{font-size:clamp(20px,5.9vw,26px);line-height:1.3;max-width:22em}.intro h1 span{animation-duration:1.5s;animation-delay:calc(var(--i)*.07s + .2s)}
-#lift{position:absolute;left:min(50% + min(17vw,76px),100% - 5em);top:40%;width:5em;font-size:clamp(19px,6.2vw,24px);line-height:1.25;text-align:left}#lift span{white-space:nowrap}#lift i{font-style:normal;display:inline-block;white-space:pre}
+.intro #top{flex:1;display:grid;align-content:center}.intro h1{font-size:clamp(19px,6.1vw,30px);line-height:1.4;max-width:16em}.intro h1 span{animation-duration:1.4s;animation-delay:calc(var(--i)*.09s)}
+.intro.still #top{padding-top:12vh}
+.intro #next{font-size:17px;padding:0 26px;transition:opacity 1.2s 1.6s}.intro:not(.words) h1{opacity:0}.intro:not(.words) h1 span{animation:none}.intro:not(.words) #next:not(:focus-visible){opacity:0;pointer-events:none;transition:none}
 #how-to{grid-column:1/3;grid-row:1;justify-self:start;font-size:15px;line-height:1.15;text-align:left;width:88px;min-height:46px;padding:0 0 0 10px;border:0;background:none}#how-to:hover{text-decoration:underline;text-underline-offset:3px}
-.intro #next{font-size:17px;padding:0 24px}
-@media(orientation:landscape) and (max-height:560px){.intro main{display:grid}.intro #stage{grid-area:1/2/3/3;width:calc(100% - 100px);height:calc(100% + 44px);margin-top:-44px}.intro #top{min-height:0;max-width:none;text-align:center;align-self:center}}
+@media(orientation:landscape) and (max-height:560px){.intro main{display:flex}.intro h1{max-width:none}}

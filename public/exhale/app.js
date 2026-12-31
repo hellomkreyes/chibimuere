@@ -5,9 +5,9 @@ body.classList.toggle('gl', !!scene);
 let moving = !matchMedia('(prefers-reduced-motion: reduce)').matches, stage = 0, answers = [], pick = null, hue = REST, touched = false, night = false, line = 0, busy = false, turn = 0;
 
 /* ---------- words ---------- */
-const speak = t => { const h = $('line'); h.setAttribute('aria-label', t); h.innerHTML = t.split(' ').map((w, i) => `<span aria-hidden="true" style="--i:${i}">${w}</span>`).join(' '); };
+const speak = t => { const h = $('line'); h.setAttribute('aria-label', t); h.innerHTML = t.split(' ').map((w, i) => `<span aria-hidden="true" style="--i:${i}">${w}</span>${/\.$/.test(w) ? '<br>' : ''}`).join(' '); };
 const drops = n => [0, 1, 2].map(i => `<svg viewBox="-10 -16 20 28" class="${i <= n ? 'f' : ''}" aria-hidden="true"><path d="M0-14C3-9 9-5 9 1A9 9 0 0 1-9 1C-9-5-3-9 0-14z"/></svg>`).join('') + `<span>${n + 1} of 3</span>`;
-const show = (...ids) => ['back', 'how-to', 'stage', 'skip', 'hear', 'next', 'step', 'where', 'art', 'release', 'letters', 'affirm', 'unsure', 'breathe', 'write', 'sounds', 'over', 'help', 'hint', 'top', 'tune', 'guide', 'mantra'].forEach(i => $(i).hidden = !ids.includes(i));
+const show = (...ids) => ['back', 'how-to', 'next', 'step', 'where', 'art', 'release', 'letters', 'affirm', 'unsure', 'breathe', 'write', 'sounds', 'over', 'help', 'hint', 'top', 'tune', 'guide', 'mantra'].forEach(i => $(i).hidden = !ids.includes(i));
 const byClock = () => { const h = new Date().getHours(); return h >= NIGHT.from || h < NIGHT.to; }, art = k => `art/${k.toLowerCase()}${night ? '-n' : ''}.webp`;
 const tint = c => { hue = c; const lit = night && c !== REST; body.classList.toggle('night', night); body.classList.toggle('lit', lit); document.documentElement.style.background = lit ? '#02040a' : night ? NIGHT.pal[0] : ''; body.style.setProperty('--ink', lit ? '#fff' : night ? NIGHT.ink : c.ink); ['a', 'b', 'c'].forEach((k, i) => body.style.setProperty('--' + k, c.pal[i])); };
 
@@ -32,7 +32,7 @@ const paint = () => { const a = $('art'), w = a.clientWidth, h = a.clientHeight,
 /* ---------- moving between screens ---------- */
 const s = { t: 20, from: REST.pal, to: REST.pal, flood: 0, drop: [0, 0], ptr: [-999, -999], breath: .5, bloom: 0, glow: 0, rest: 0, halo: 0, ring: 100, at: [0, 0, 1], plant: null,
   night: 0, dawn: 0, sun: [0, 0], nfrom: NIGHT.pal, nto: NIGHT.pal, space: [0, 0], banks: [.9, .955, 1.1, 1.1, 0, 1],
-  snake: 0, head: 0, hood: 0, rings: 0, lights: Array(7).fill(0), box: [0, 0, 1] };
+  line: 0, high: .5 };
 // Night hills for each question: four heights, how much sea, and the glow behind the body.
 const HILLS = [[.9, .955, 1.1, 1.1, 0, 1], [.24, .29, 1.1, 1.1, 1, 0], [.21, .39, .59, .8, 0, 0]];
 let floodAt = null, bloomTo = 0, glowTo = 0, restTo = 0, haloTo = 0, nightTo = 0, born = 0, dirty = true;
@@ -45,22 +45,14 @@ const water = () => { const p = [...REST.pal]; answers.forEach((v, q) => { if (v
 const nightWater = () => { const p = [...NIGHT.pal]; answers.forEach((v, q) => { if (v != null) p[[3, 1, 2][q]] = blend(CHAKRAS[v].pal[0], CHAKRAS[v].pal[1]); }); return p; };
 // At night the words wait for the dark (or the pink) to arrive, so they are always readable.
 const go = async (els, then) => { const pause = night && s.space[0] !== s.space[1] ? 800 : 0; busy = true; const me = ++turn; els.forEach(i => $(i).classList.add('leaving')); if (moving) await wait(600); if (moving && pause) await wait(pause); els.forEach(i => $(i).classList.remove('leaving')); busy = false; if (me === turn) { then(); dirty = true; } };
-const ask = q => { stage = q; pick = null; if (!q && !touched && byClock() !== night) dusk(!night, [innerWidth, 0]); if (!moving) s.banks = HILLS[q]; bloomTo = glowTo = restTo = haloTo = 0; body.className = body.className.replace(/\b(there|quiet|chosen|rest)\b/g, ''); show('top', 'step', 'art', 'unsure', 'help', ...(q ? ['back'] : ['breathe', 'how-to'])); body.classList.remove('intro'); $('step').innerHTML = drops(q); speak(QUESTIONS[q]); paint(); };
-/* ---------- the introduction: the serpent rises, one screen at a time ---------- */
-let tale = 0, met = false, lifting = 0; try { met = !!localStorage.getItem('exhale-intro'); } catch {} // the only thing kept: that you've met her
-const dots = n => TALE.map((_, i) => `<svg viewBox="-10 -16 20 28" class="${i <= n ? 'f' : ''}" aria-hidden="true"><path d="M0-14C3-9 9-5 9 1A9 9 0 0 1-9 1C-9-5-3-9 0-14z"/></svg>`).join('') + `<span class="sr">${n + 1} of ${TALE.length}</span>`;
-const lift = async w => { const me = ++lifting, p = $('lift'); p.innerHTML = w ? w.split(' ').map(x => `<span>${[...x].map(c => `<i>${c}</i>`).join('')}</span>`).join(' ') : ''; if (!w || !moving) return; p.animate([{ opacity: 0 }, { opacity: 1 }], 900); await wait(2600); if (me !== lifting) return;
-  p.querySelectorAll('i').forEach(i => i.animate([{ opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: `translate(${(Math.random() - .5) * 120}px,${-150 - Math.random() * 160}px) rotate(${(Math.random() - .5) * 120}deg) scale(1.4)`, filter: 'blur(6px)' }], { duration: 2600 + Math.random() * 1400, delay: Math.random() * 1200, easing: 'cubic-bezier(.4,.1,.5,1)', fill: 'both' })); };
-const tell = n => { const t = TALE[n], c = CHAKRAS[t.chakra]; tale = n; stage = 'intro'; pick = c; if (!t.tone) hush(); s.plant = scene?.plant(CHAKRAS[6]); bloomTo = +!!t.lotus; glowTo = t.lotus ? .5 : 0; body.classList.add('intro'); show('top', 'stage', 'step', 'next', 'skip', ...(n ? ['back'] : []), ...(t.tone ? ['hear'] : [])); $('step').innerHTML = dots(n); $('next').textContent = t.lotus ? 'Begin' : 'Next'; speak(t.say); lift(t.words); if (!moving) { pose(9); s.bloom = bloomTo; s.glow = glowTo; s.breath = .9; } dirty = true; };
-const turnPage = n => { if (busy) return; const c = CHAKRAS[TALE[n].chakra]; flood(c.pal, mid($('stage')), 1); tint(c); go(['line'], () => { tell(n); $('line').focus({ preventScroll: true }); }); };
-const hush = () => { if (Sound.playing && stage === 'intro') Sound.stop(1.5); $('hear').setAttribute('aria-pressed', false); $('hear').textContent = 'Hear one'; };
-const begin = () => { if (busy) return; hush(); met = true; try { localStorage.setItem('exhale-intro', '1'); } catch {} lift(''); answers = []; flood(REST.pal, mid($('stage'))); tint(REST); bloomTo = glowTo = 0; if (!moving) s.bloom = s.glow = 0; stage = 'leaving'; go(['line', 'step'], () => { ask(0); $('line').focus({ preventScroll: true }); }); };
-// Eases her toward the current screen's pose; pose(9) is far enough to arrive at once, for still mode.
-const pose = dt => { const on = stage === 'intro', t = TALE[tale], full = SNAKE.reach(t.rise), near = (v, to, k) => v + (to - v) * Math.min(1, dt * k); s.snake = toward(s.snake, +on, 1.4, 1.1, dt); if (!on) { s.head += dt * 40; s.rings = near(s.rings, 0, 3); return; }
-  s.head += Math.max(-dt * 220, Math.min(dt > 1 ? 1e4 : dt * 310, (full - s.head) * Math.min(1, dt * 1.5))); s.hood = near(s.hood, +(tale > 0), .9); s.rings = near(s.rings, +!!t.tone, 1.2); const h = t.rise * (s.head > full - 60 ? 1 : 0) ; s.lights = s.lights.map((v, i) => near(v, i < t.lights && s.head > SNAKE.reach(0) + i * 6 ? (SNAKE.lights[i] < h - 20 ? .95 : .62) : 0, 2.2 / (1 + i * .35))); };
-$('next').onclick = () => tale === TALE.length - 1 ? begin() : turnPage(tale + 1); $('skip').onclick = begin; $('stage').onclick = () => $('next').click();
-$('hear').onclick = () => { if ($('hear').getAttribute('aria-pressed') === 'true') return hush(); Sound.play(pick.hz); $('hear').setAttribute('aria-pressed', true); $('hear').textContent = 'Stop'; };
-$('how-to').onclick = () => { if (busy) return; const c = CHAKRAS[0]; s.head = 0; s.hood = 0; s.lights = Array(7).fill(0); flood(c.pal, mid($('how-to')), 1); tint(c); go(['line', 'art', 'step'], () => { tell(0); $('line').focus({ preventScroll: true }); }); };
+const ask = q => { stage = q; pick = null; if (!q && !touched && byClock() !== night) dusk(!night, [innerWidth, 0]); if (!moving) s.banks = HILLS[q]; bloomTo = glowTo = restTo = haloTo = 0; body.className = body.className.replace(/\b(there|quiet|chosen|rest)\b/g, ''); show('top', 'step', 'art', 'unsure', 'help', ...(q ? ['back'] : ['breathe', 'how-to'])); body.classList.remove('intro', 'words'); $('step').innerHTML = drops(q); speak(QUESTIONS[q]); paint(); };
+/* ---------- the introduction: one line of light, then what to do ---------- */
+let met = false; try { met = !!localStorage.getItem('exhale-intro'); } catch {} // the only thing kept: that it was seen
+const reveal = () => body.classList.add('words'); // the line has left (or was tapped), so the words fade in
+const intro = () => { stage = 'intro'; body.classList.remove('words'); body.classList.add('intro'); show('top', 'next'); speak(INTRO); s.line = .01; s.high = .5; if (!moving || !scene) { s.line = 2.4; s.high = .77; reveal(); } dirty = true; };
+const begin = () => { if (busy) return; met = true; try { localStorage.setItem('exhale-intro', '1'); } catch {} go(['line'], () => { if (!moving) s.line = 0; ask(0); $('line').focus({ preventScroll: true }); }); };
+$('next').onclick = begin; addEventListener('pointerdown', e => { if (stage === 'intro' && !body.classList.contains('words') && !e.target.closest('button')) { s.line = Math.max(s.line, 2.7); reveal(); } });
+$('how-to').onclick = () => { if (!busy) go(['line', 'art', 'step'], () => { intro(); $('line').focus({ preventScroll: true }); }); };
 const answer = (v, at) => { if (busy || typeof stage !== 'number') return; answers = [...answers.slice(0, stage), v]; body.classList.add('chosen'); $('art').querySelectorAll(`[data-i="${v}"],[data-d="${v}"]`).forEach(e => e.classList.add('on'));
   if (stage === 2) return arrive(match(answers), at);
   flood(water(), at); go(['line', 'art'], () => { ask(stage + 1); $('line').focus({ preventScroll: true }); }); };
@@ -76,7 +68,7 @@ $('art').onclick = e => { let b = e.target.closest('button'); const r = $('art')
 $('unsure').onclick = () => answer(null, mid($('unsure')));
 $('breathe').onclick = () => { if (busy) return; const at = mid($('breathe')); pick = CHAKRAS[0]; stage = 'rest'; Sound.play(pick.hz); born = s.t; s.plant = scene?.plant(pick); flood(pick.pal, at, 1); tint(pick);
   go(['line', 'art', 'step'], () => { body.classList.add('there'); title(); rest(); stir(); $('line').focus({ preventScroll: true }); }); };
-$('back').onclick = () => { if (busy) return; if (stage === 'intro') return turnPage(tale - 1); answers.pop(); flood(water(), mid($('back'))); go(['line', 'art'], () => { ask(stage - 1); $('line').focus({ preventScroll: true }); }); };
+$('back').onclick = () => { if (busy) return; answers.pop(); flood(water(), mid($('back'))); go(['line', 'art'], () => { ask(stage - 1); $('line').focus({ preventScroll: true }); }); };
 $('over').onclick = () => { if (busy) return; Sound.stop(2); answers = []; flood(REST.pal, mid($('over'))); tint(REST); bloomTo = glowTo = restTo = haloTo = 0; clearTimeout(swapping); if (!moving) s.bloom = s.glow = s.rest = s.halo = 0; $('thought').value = ''; grow(); go(['line', 'where'], () => { ask(0); $('line').focus({ preventScroll: true }); }); };
 
 /* ---------- letting a thought go: nothing typed is kept or sent ---------- */
@@ -130,7 +122,7 @@ const still = () => { body.classList.toggle('still', !moving); $('motion').setAt
 const named = () => $('sky').setAttribute('aria-label', night ? 'Switch to day' : 'Switch to night');
 function dusk(v, at) { night = v; s.sun = at; nightTo = +v; s.dawn = +!v; if (!moving) s.night = nightTo; tint(hue); named(); if (typeof stage === 'number') paint(); if (stage === 'affirm') $('affirm').textContent = night ? say($('affirm').textContent) : $('affirm').textContent.replace('tonight', 'today'); measure(); dirty = true; }
 $('sky').onclick = () => { touched = true; dusk(!night, mid($('sky'))); };
-$('motion').onclick = () => { moving = !moving; if (!moving) { if (floodAt !== null) settle(); s.night = nightTo; if (typeof stage === 'number') s.banks = HILLS[stage]; pose(9); s.bloom = bloomTo; s.glow = glowTo; s.rest = restTo; s.halo = haloTo; s.breath = .85; } still(); dirty = true; };
+$('motion').onclick = () => { moving = !moving; if (!moving) { if (floodAt !== null) settle(); s.night = nightTo; if (typeof stage === 'number') s.banks = HILLS[stage]; if (stage === 'intro') { s.line = 2.4; s.high = .77; reveal(); } else s.line = 0; s.bloom = bloomTo; s.glow = glowTo; s.rest = restTo; s.halo = haloTo; s.breath = .85; } still(); dirty = true; };
 
 /* ---------- every frame ---------- */
 let want = null; for (const t of ['pointermove', 'pointerdown']) addEventListener(t, e => { want = [e.clientX, e.clientY]; }, { passive: true });
@@ -138,18 +130,17 @@ let size = ''; document.fonts?.ready.then(() => measure()); addEventListener('re
 let last = performance.now(), slow = 0, seen = 0; const toward = (v, to, up, dn, dt) => v + Math.max(-dt / dn, Math.min(dt / up, to - v));
 // Beside the lotus screen, place() finds the room left between the title and the buttons for the ring and the mantra.
 let room = [124, 480]; const measure = () => { if (stage === 'rest' && $('tune').offsetHeight) { const y = e => e.getBoundingClientRect(); room = [y($('top')).bottom, y($('tune')).top - Math.max(chant ? y($('mantra')).height : 0, 36) - 14]; } };
-const place = () => { if (stage === 'intro' || s.snake > 0) { const b = $('stage').getBoundingClientRect(); if (b.height) { const u = Math.min(b.width / 390, b.height / 505, 1.5), x = b.x + b.width / 2, y = b.bottom - 66 * u; s.box = [x, y, u]; } const [x, y, u] = s.box; s.at = [x, y - (SNAKE.y0 + SNAKE.top - 8) * u, 116 * u]; return; }
-   const W = innerWidth, H = body.clientHeight, wide = W > H, low = wide && H < 560, e = s.rest * s.rest * (3 - 2 * s.rest), on = (a, b) => a + (b - a) * e;
+const place = () => { const W = innerWidth, H = body.clientHeight, wide = W > H, low = wide && H < 560, e = s.rest * s.rest * (3 - 2 * s.rest), on = (a, b) => a + (b - a) * e;
   const r = low ? H * .37 : Math.min(W * .41, (room[1] - room[0] - 34) / 2.2, 230), cy = low ? H * .5 : room[0] + 22 + r * 1.1 + (room[1] - room[0] - 34 - 2.2 * r) * .4, m = r * (1.95 - .45 * s.halo); s.ring = r;
   s.at = [on(W / 2, low ? W * .76 : W / 2), on(H * (!wide ? .52 : low ? .4 : .56), cy + m * .3), on(Math.min(W * .94, H * .5), m)]; body.style.setProperty('--under', cy + r * 1.1 + 14 + 'px'); };
 const frame = now => { const gap = now - last, dt = Math.min(.05, gap / 1000); last = now;
   if (gap < 250) { seen++; if (gap > 24) slow++; if (seen === 90) { if (slow > 45) scene?.easeOff(); seen = slow = 0; } }
   if (moving) { s.t += dt; if (want) s.ptr = s.ptr[0] < -900 ? want : s.ptr.map((v, i) => v + (want[i] - v) * Math.min(1, dt * 2.2));
     if (floodAt !== null) { floodAt += dt / (night ? 2.6 : 3.2); const x = Math.min(1, floodAt); s.flood = x * x * (3 - 2 * x); if (x === 1) settle(); }
-    s.night = toward(s.night, nightTo, 1.5, 1.5, dt); if (stage === 'intro' || s.snake > 0) pose(dt); if (typeof stage === 'number') s.banks = s.banks.map((v, i) => v + (HILLS[stage][i] - v) * Math.min(1, dt * 1.6));
+    s.night = toward(s.night, nightTo, 1.5, 1.5, dt); if (s.line) { s.line += dt; if (s.line > 3.9 && stage === 'intro') reveal(); if (s.line > 6.5) s.line = 0; } if (typeof stage === 'number') s.banks = s.banks.map((v, i) => v + (HILLS[stage][i] - v) * Math.min(1, dt * 1.6));
     s.bloom = toward(s.bloom, bloomTo, 3.4, 1.4, dt); s.glow = toward(s.glow, glowTo, 3.4, 2, dt); s.rest = toward(s.rest, restTo, 4, 2, dt); s.halo = toward(s.halo, haloTo, 5, 2, dt);
     const t = Sound.time ?? s.t - born; s.breath += (.5 - .5 * Math.cos(t / BREATH * Math.PI * 2) - s.breath) * Math.min(1, dt * 3); }
   if (moving || dirty) { place(); scene?.draw(s); dirty = false; } requestAnimationFrame(frame); };
-night = byClock(); s.night = nightTo = +night; tint(REST); named(); still(); if (met) ask(0); else { const c = CHAKRAS[0]; s.from = s.to = s.nfrom = s.nto = c.pal; s.space = [1, 1]; tint(c); tell(0); } document.fonts?.ready.then(paint); requestAnimationFrame(frame);
+night = byClock(); s.night = nightTo = +night; tint(REST); named(); still(); if (met) ask(0); else intro(); document.fonts?.ready.then(paint); requestAnimationFrame(frame);
 window.__page = { s, plant: scene?.plant, get stage() { return stage; }, set(o) { place(); Object.assign(s, o); scene?.draw(s); } }; // used by the tests
 }
