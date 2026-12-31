@@ -120,3 +120,27 @@ test("mactan: reads without JavaScript", async ({ browser, baseURL }) => {
   await expect(page.locator("#about details")).toBeVisible();
   await context.close();
 });
+
+test("calendar: loads clean with no axe violations", async ({ page }) => {
+  const problems = await open(page, "/calendar/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("calendar without rulers.");
+  await axe(page);
+  await page.locator("#view [data-o]").first().click();
+  await page.locator("#sheet .now summary").first().click();
+  await axe(page);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#sheet")).toBeHidden();
+  await page.getByRole("button", { name: "Moons and planets" }).click();
+  await axe(page);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#src")).toBeHidden();
+  expect(problems).toEqual([]);
+});
+
+test("calendar: says it needs JavaScript when it is off", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto("/calendar/");
+  await expect(page.locator("noscript p")).toBeVisible();
+  await context.close();
+});
