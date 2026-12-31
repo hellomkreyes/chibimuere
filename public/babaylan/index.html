@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rediscovering the Babaylan</title>
+<meta name="description" content="A 3D grimoire to the babaylan: spirit mediums, healers and memory-keepers of the Philippines. With a map, a candle, and a plain Easy view.">
+<link rel="canonical" href="https://chibimuere.com/babaylan/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2c1030">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chibimuere.com/babaylan/">
+<meta property="og:title" content="Rediscovering the Babaylan">
+<meta property="og:description" content="A 3D grimoire to the babaylan: spirit mediums, healers and memory-keepers of the Philippines. With a map, a candle, and a plain Easy view.">
+<meta property="og:image" content="https://chibimuere.com/babaylan/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rediscovering the Babaylan, a clasped grimoire by candlelight.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" aria-label="The map">
+  <canvas id="flies" aria-hidden="true"></canvas>
+  <canvas id="stage" role="img" aria-label="A 3D fold-out map of the Philippines on a table. Everything on it can also be reached with the buttons, or read in the Easy view."></canvas>
+  <div id="pins"></div>
+  <div id="wipe"></div>
+  <div id="intro">
+    <h1 class="sr">Rediscovering the Babaylan</h1>
+    <p>The Spanish wrote it all down and got a lot of it wrong. Bring a candle. The margins have notes.</p>
+    <div class="row"><button class="btn" id="unfold" type="button">Undo the clasp</button><a class="btn light" href="#easy" data-easy="on">Easy view</a></div>
+  </div>
+  <div id="ribbons" role="group" aria-label="Chapters" hidden><button type="button" data-mode="origins">Origins</button><button type="button" data-mode="names">Names</button><button type="button" data-mode="regions">Regions</button><button type="button" data-mode="diwatas">Diwatas</button><button type="button" data-mode="services">Services</button><button type="button" data-mode="today">Today</button></div>
+  <div id="bar">
+    <button class="btn" id="read" type="button" hidden>Read by candle</button>
+    <div id="count" hidden></div>
+    <button class="btn light pause" type="button">Pause motion</button>
+  </div>
+  <section id="card" aria-label="About this place">
+    <div id="words"><p id="place"></p><h2 id="title" tabindex="-1"></h2><div id="say"></div><p id="src"></p></div>
+    <div id="go"></div>
+    <p style="margin:12px 0 0;font-size:16px"><a href="#easy" data-easy="on">Read it all in Easy view</a></p>
+  </section>
+  <button class="btn light" id="skip" type="button" hidden>Skip the unfolding</button>
+  <p id="live" class="sr" role="status"></p>
+</main>
+
+<main id="page" aria-label="The candle page" hidden>
+  <div id="book"></div>
+  <canvas id="dark" aria-hidden="true"></canvas>
+  <button id="flame" type="button" aria-label="Candle. Drag it, or move it with the arrow keys."><svg viewBox="0 0 120 176" aria-hidden="true"><ellipse cx="60" cy="160" rx="50" ry="13" fill="#8a5a12"/><ellipse cx="60" cy="155" rx="50" ry="13" fill="#f0a830"/><ellipse cx="60" cy="154" rx="36" ry="8" fill="#c9821c"/><path d="M106 146C122 136 124 162 107 160" fill="none" stroke="#f0a830" stroke-width="6" stroke-linecap="round"/><path d="M43 72C49 66 70 66 77 72L79 152C70 158 50 158 41 152Z" fill="#fbf1dc"/><path d="M67 68C72 68 75 70 77 72L79 152C75 155 71 156 66 156Z" fill="#e4c99a"/><path d="M44 73C44 90 48 92 48 104C48 111 55 111 55 103C55 92 59 88 59 74Z" fill="#fff"/><path d="M60 54V71" stroke="#1d1636" stroke-width="4" stroke-linecap="round"/><g class="f"><path d="M60 2C75 19 81 29 79 42C76 55 68 60 60 60C51 60 42 55 41 42C40 28 54 20 60 2Z" fill="#f0a830"/><path d="M60 22C68 32 70 38 69 46C67 52 64 55 60 55C55 55 51 52 51 46C51 37 57 32 60 22Z" fill="#fff3c4"/></g></svg><span id="hint">Drag me</span></button>
+  <div id="tools"><button class="btn" id="shut" type="button">Back to the map</button><button class="btn light" id="turn" type="button">Turn the page</button><button class="btn" id="every" type="button">Light every candle</button><button class="btn light pause" type="button">Pause motion</button><p id="notes" role="status"></p></div>
+</main>
+<template id="glow-t">Put the candle down</template>
+<template id="glow-by"><p class="by">This page makes its own light. These are some of the diwatas the babaylan worked with. Receipts are in the Diwatas chapter.</p></template>
+<template id="wick"><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C16 6 18 9 17 13C16 16 14 17 12 17C9 17 7 15 7 12C7 8 11 6 12 1Z" fill="var(--wick,#d9b98a)" stroke="#1d1636" stroke-width="1.6"/><path d="M8 20H16V31H8Z" fill="#fbf1dc" stroke="#1d1636" stroke-width="1.6"/></svg></template>
+
+<dialog id="till" aria-labelledby="till-t">
+  <div id="paper">
+    <h2 id="till-t">Siquijor</h2>
+    <p class="c">Your receipt. You asked for one.</p>
+    <dl><dt>Big pot, stirred for hours</dt><dd>1</dd><dt>Fridays spent gathering plants</dt><dd>7</dd><dt>Plants counted in use (2015)</dt><dd>218</dd><dt>Spirit world, said to open Good Friday</dt><dd>1</dd><dt>Made-up ancient facts</dt><dd>0</dd></dl>
+    <p>Small print: the Silliman study says some healers have added a bit of show for the cameras. So some of it is for you.</p>
+    <p>Sources: <a href="https://www.rappler.com/nation/166943-siquijor-regaining-healing-powers-while-christ-dead" target="_blank" rel="noopener">Rappler</a> and the <a href="https://sillimanjournal.su.edu.ph/index.php/sj/article/view/226" target="_blank" rel="noopener">Silliman Journal, 2022</a>.</p>
+    <button class="btn close" type="button">Keep the receipt</button>
+  </div>
+</dialog>
+
+<main id="easy">
+  <a class="btn needs3d" href="#map" data-easy="off">Back to the map</a>
+  <h1 tabindex="-1">Rediscovering the Babaylan</h1>
+  <p>Babaylan were spirit mediums, healers and memory-keepers in the Philippines before Spanish rule. Their work still goes on today. Most of the early accounts were written by people who had come to convert them or tax them, so read those with one eyebrow up. Reading this will not make you a babaylan. That title comes from a community, not a book.</p>
+
+  <h2>Origins</h2>
+  <article data-k="origins" data-place="Before the friars"><h3>One old word, many islands</h3><p class="say">Linguists trace balyán, belian and walian back to one ancestor word for a shaman, *balian. It turns up in Bali, Borneo and Java too. The job is far older than anyone’s report on it.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://acd.clld.org/cognatesets/25057">Austronesian Comparative Dictionary</a>. For “babaylan”: <a target="_blank" rel="noopener" href="https://www.academia.edu/29924934/_Baylan_Animist_Religion_and_Philippine_Peasant_Ideology_in_Philippine_Quarterly_of_Culture_and_Society_Vol_10_No_3_September_1982_pp_141_194">Alfred McCoy, 1982</a></p></article>
+
+  <h2>Names</h2>
+  <article data-k="names" data-place="All over the map"><h3>One job, many names</h3><p class="say">Cross the water and the same kind of specialist answers to something else. In 1589 the friar Juan de Plasencia spelled the Tagalog one “catolonan”, then filed her under priests of the devil.</p>
+    <table><thead><tr><th scope="col">Name</th><th scope="col">People or place</th></tr></thead><tbody><tr><td>baglan</td><td>Ilocano</td></tr><tr><td>mumbaki</td><td>Ifugao</td></tr><tr><td>managanito</td><td>Pangasinan</td></tr><tr><td>katalonan</td><td>Tagalog</td></tr><tr><td>balyán</td><td>Bikol</td></tr><tr><td>ma-aram</td><td>Karay-a</td></tr><tr><td>babaylan</td><td>Visayas</td></tr><tr><td>babalyan</td><td>Tagbanwa</td></tr><tr><td>bälyan</td><td>Palaw’an</td></tr><tr><td>balian</td><td>Subanen</td></tr><tr><td>baylan</td><td>Talaandig</td></tr><tr><td>mabalian</td><td>Bagobo</td></tr></tbody></table>
+    <p class="src"><strong>Receipt:</strong> baglan, <a target="_blank" rel="noopener" href="https://archium.ateneo.edu/budhi/vol27/iss1/3/">Agcaoili, 2023</a>; mumbaki, <a target="_blank" rel="noopener" href="https://scispace.com/pdf/the-ifugao-alim-chanted-narrated-dramatic-discourse-in-3084iex61b.pdf">de Santos, 2013</a>; managanito, <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/57550">Isabelo de los Reyes, 1889</a>; katalonan, <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/13701">Plasencia, 1589</a>; balyán and balian, <a target="_blank" rel="noopener" href="https://acd.clld.org/cognatesets/25057">Austronesian Comparative Dictionary</a>; ma-aram, <a target="_blank" rel="noopener" href="https://www.aswangproject.com/cosmogony-engkantu-ma-aram-beliefs-kinaray/">Magos, 1992, quoted by The Aswang Project</a>; babaylan, <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/18102">Medina, 1630</a>; babalyan, <a target="_blank" rel="noopener" href="https://nlpdl.nlp.gov.ph/CC01/monographs/1994/NLP00VM052mcd/v1/v45.pdf">Maranan, National Library of the Philippines</a>; bälyan, <a target="_blank" rel="noopener" href="https://edblogs.columbia.edu/worldepics/project/kudaman">Nicole Revel</a>; baylan, <a target="_blank" rel="noopener" href="https://sherj-smcc.com/index.php/sherj/article/download/387/96">Arcilla and others, 2019</a>; mabalian, <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/18273">Cole, 1913</a></p></article>
+
+  <h2>Regions</h2>
+  <article data-k="regions:Ifugao" data-place="Ifugao"><h3>The epics they carried</h3><p class="say">The Hudhud is chanted mostly by elderly women, described as “historians and preachers”. The mumbaki, the ritual specialists, have a different job.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://ich.unesco.org/en/RL/hudhud-chants-of-the-ifugao-00015">UNESCO</a></p></article>
+  <article data-k="regions:Bolinao" data-place="Bolinao"><h3>Who held the role?</h3><p class="say">Between 1679 and 1685 an investigation here named 145 women as shamans, and three men who dressed as women to perform the rituals.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://openresearch-repository.anu.edu.au/bitstreams/d398bc62-cd06-4a03-9d8d-53892b683c33/download">Carolyn Brewer, 1999</a></p></article>
+  <article data-k="regions:Panay" data-place="Panay"><h3>The living hard drives</h3><p class="say">Preciosa Caballero was a binukot and a babaylan. She helped keep a ten-epic cycle alive in memory.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.dailyguardian.com.ph/blog/binukots-story-wins-national-book-award-for-panay-epic-ginlawan">Daily Guardian</a></p></article>
+  <article data-k="regions:Bohol" data-place="Bohol"><h3>The one that fought back</h3><p class="say">In 1621 a babaylan called Tamblot promised that a diwata would make the mountains rise and the muskets jam. Four villages burned their churches and headed for the hills.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/50111">Murillo Velarde</a>, and <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/18102">Juan de Medina, 1630</a> for the name Tamblot</p></article>
+  <article data-k="regions:Siquijor" data-place="Siquijor"><h3>How it survived</h3><p class="say">Healers here gather plants for seven Fridays before Good Friday, when the spirit world is said to open.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://sillimanjournal.su.edu.ph/index.php/sj/article/view/226">Silliman Journal</a>, <a target="_blank" rel="noopener" href="https://www.rappler.com/nation/166943-siquijor-regaining-healing-powers-while-christ-dead">Rappler</a></p></article>
+  <article data-k="regions:Palawan" data-place="Palawan"><h3>The spirits talk to her</h3><p class="say">After the harvest, Tagbanua families gather at the house of the babaylan, the priestess the spirits speak to. There’s rice wine, and the spirits get a share.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.tpb.gov.ph/?p=4786">Tourism Promotions Board</a></p></article>
+  <article data-k="regions:Davao" data-place="Davao"><h3>Picked in a dream</h3><p class="say">A Bagobo woman could reach middle age with no plans, then be told in a dream that the spirits had chosen her. Months of training with an older mabalian followed.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/18273">Cole, 1913</a></p></article>
+
+  <h2>Diwatas</h2>
+  <p>Not one pantheon. Each people had its own, and these are the ones an early source names. “Diwata” is the word used in the Visayas and Mindanao; Tagalog speakers said anito.</p>
+  <article data-k="diwatas:Lacapati" data-place="Tagalog" data-label="Lacapati"><h3>Keeper of the fields</h3><p class="say">Lacapati and Idianale looked after farmland and everyone who worked it. The katalonan sang to them, and the crowd sang back.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/13701">Plasencia, 1589</a></p></article>
+  <article data-k="diwatas:Varangao" data-place="Visayas" data-label="Varangao"><h3>The rainbow</h3><p class="say">People called on Varangao, who is the rainbow, before a raid or a war. Those who died in battle climbed it to the sky and became gods.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/16501">Loarca, 1582</a></p></article>
+  <article data-k="diwatas:Sidapa" data-place="Panay" data-label="Sidapa"><h3>He measures you at birth</h3><p class="say">Sidapa keeps a very tall tree on a mountain in Panay. He marks each newborn’s height on it. Grow to your mark and your time is up.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/16501">Loarca, 1582</a></p></article>
+  <article data-k="diwatas:Lalahon" data-place="Negros" data-label="Lalahon"><h3>She lives in the volcano</h3><p class="say">Farmers asked Lalahon for a good harvest. If she wasn’t in the mood, she sent locusts. Loarca adds, a little startled: “This Lalahon is a woman.”</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/16501">Loarca, 1582</a></p></article>
+  <article data-k="diwatas:Maguayen" data-place="Visayas" data-label="Maguayen"><h3>The ferry over</h3><p class="say">Maguayen carries the dead across in his boat. To bring a soul back, the babaylan called on the ancestors, who answered.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/16501">Loarca, 1582</a></p></article>
+  <article data-k="diwatas:Baitpandi" data-place="Bagobo" data-label="Baitpandi"><h3>She taught the weaving</h3><p class="say">Baitpandi taught women to weave. The mabalian knew how to dye the warriors’ red cloth, so she was under Baitpandi’s protection and could wear red too.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/18273">Cole, 1913</a></p></article>
+  <article data-k="diwatas:Diwata" data-place="Mandaya" data-label="Diwata"><h3>Sometimes it’s one person</h3><p class="say">On this coast Diwata is a name: a good spirit, asked for help against the bad ones. A ballyan who couldn’t read a palm would dance for him all night and try again.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/18273">Cole, 1913</a></p></article>
+  <article data-k="diwatas:Bakunawa" data-place="Visayas" data-label="Bakunawa"><h3>The one who eats moons</h3><p class="say">The Bakunawa isn’t anyone’s helper. It swallows the moon, and the whole village comes out to make a racket until it lets go.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.academia.edu/29924934/_Baylan_Animist_Religion_and_Philippine_Peasant_Ideology_in_Philippine_Quarterly_of_Culture_and_Society_Vol_10_No_3_September_1982_pp_141_194">Alfred McCoy, 1982</a>, who found the name in a 1637 Visayan dictionary. For the racket: <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/35391">Ortiz, 1731</a></p></article>
+  <article data-k="serpent" data-place="Uh oh"><h3>The Bakunawa ate the moon</h3><p class="say">In 1731 the friar Tomás Ortiz complained that people met an eclipse by banging bells in the street, to save the moon from being swallowed. You have a pot.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/35391">Ortiz, 1731</a></p></article>
+  <article data-k="rising" data-hide data-place="Hang on"><h3>Something is surfacing</h3><p class="say">That is not a whale. Keep an eye on the moon.</p><p class="src"><strong>Receipt:</strong> on its way up.</p></article>
+  <article data-k="moonback" data-hide data-place="Phew"><h3>You got the moon back</h3><p class="say">Ortiz wanted this habit stopped. The moon has no complaints.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/35391">Ortiz, 1731</a></p></article>
+
+  <h2>Services</h2>
+  <article data-k="services:harvest" data-place="Tagalog" data-label="Harvests"><h3>Ask for a good harvest</h3><p class="say">Plasencia lists why people held a feast: someone sick, a voyage, a harvest, a war, a birth, a marriage. The sick came first.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/13701">Plasencia, 1589</a></p></article>
+  <article data-k="services:girls" data-place="Tagalog" data-label="First periods"><h3>Seeing a girl through</h3><p class="say">When a girl got her first period, family and friends came to eat. On the last day the katalonan led her to the water, bathed her and washed her hair.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/13701">Plasencia, 1589</a></p></article>
+  <article data-k="services:healer" data-place="Visayas" data-label="Healing"><h3>Heal the sick</h3><p class="say">This is the one every source agrees on. She sang, the spirit came, and she told the family whether the patient would recover.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/16501">Loarca, 1582</a></p></article>
+  <article data-k="services:diviner" data-place="Visayas" data-label="Fortunes"><h3>Say what’s coming</h3><p class="say">“In regard to other matters, she foretells the future,” Loarca writes, and moves on as if that were nothing.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/16501">Loarca, 1582</a></p></article>
+  <article data-k="services:farewell" data-place="Visayas" data-label="The drowned"><h3>Speak to the drowned</h3><p class="say">If a drowned person’s family fell ill, the baylana took them out by boat. Where she pointed, they gave the sea a chest of clothes and called on their ancestors.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/16501">Loarca, 1582</a></p></article>
+  <article data-k="services:medicine" data-place="Bagobo" data-label="Medicine"><h3>Know the plants</h3><p class="say">A new mabalian learned which medicine to use and when, how to build a shrine, and the prayers for each spirit. It took months.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/18273">Cole, 1913</a></p></article>
+  <article data-k="services:birth" data-place="Mandaya" data-label="Births"><h3>Be there at the start and the end</h3><p class="say">Planting, reaping, births, deaths: the ballyan ran them all. The rest of the week she dressed and lived like everyone else.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/18273">Cole, 1913</a></p></article>
+
+  <h2>Today</h2>
+  <article data-k="today:Davao" data-place="Davao"><h3>Still counting</h3><p class="say">In 2013 a Mandaya leader counted about 21 balyan left among his people, and said most of the elders had died. Few is not the same as gone.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://mindanews.com/top-stories/2013/01/practice-of-balyan-among-mindanaos-lumads-vanishing/">MindaNews</a></p></article>
+  <article data-k="today:Palawan" data-place="Palawan"><h3>Still hosting</h3><p class="say">The Tagbanua still hold the Pagdiwata, a thanksgiving after the harvest.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.tpb.gov.ph/?p=4786">Tourism Promotions Board</a></p></article>
+  <article data-k="today:Siquijor" data-place="Siquijor"><h3>Still in business</h3><p class="say">A 2015 government study counted 218 plants in use by healers here. You can go ashore and see what’s in the pot.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.rappler.com/nation/166943-siquijor-regaining-healing-powers-while-christ-dead">Rappler</a>, <a target="_blank" rel="noopener" href="https://sillimanjournal.su.edu.ph/index.php/sj/article/view/226">Silliman Journal</a></p></article>
+  <article data-k="today:Ifugao" data-place="Ifugao"><h3>Still singing</h3><p class="say">The Hudhud is sung when rice is sown, when it’s harvested and at wakes. A full recital can last several days, and the few singers left are very old.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://ich.unesco.org/en/RL/hudhud-chants-of-the-ifugao-00015">UNESCO</a></p></article>
+  <article data-k="today:Overseas" data-place="Overseas"><h3>Off the edge of the map</h3><p class="say">In 2019 the Center for Babaylan Studies, a diaspora group, set its fourth international conference at a summer camp in Ontario, Canada. This map is going to need another fold.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://usa.inquirer.net/38705/4th-intl-babaylan-conference-set-for-sept-20-22-in-ontario">Inquirer USA</a></p></article>
+
+  <h2>Ashore on Siquijor</h2>
+  <article data-k="ashore" data-place="Ashore on Siquijor"><h3>Look around</h3><p class="say">Four things here come with a receipt. Find them all and stay until dark. You can drag to look around.</p><p class="src"><strong>House rule:</strong> look, don’t touch.</p></article>
+  <article data-k="spot:pot" data-place="Ashore on Siquijor"><h3>The big pot</h3><p class="say">On Black Saturday, plants, coconut oil, ashes, blessed candles and holy water get stirred for hours. Healers across the Visayas and Mindanao get a share.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.rappler.com/nation/166943-siquijor-regaining-healing-powers-while-christ-dead">Rappler</a></p></article>
+  <article data-k="spot:candles" data-place="Ashore on Siquijor"><h3>Blessed candles</h3><p class="say">Church objects turn up here as ingredients. It looks less like the new religion replacing the old toolkit, and more like the toolkit pocketing it.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.rappler.com/nation/166943-siquijor-regaining-healing-powers-while-christ-dead">Rappler</a>. The second sentence is our reading.</p></article>
+  <article data-k="spot:plants" data-place="Ashore on Siquijor"><h3>The plant search</h3><p class="say">A 2015 study by the science department, DOST, counted 218 plants in use by the island’s healers.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.rappler.com/nation/166943-siquijor-regaining-healing-powers-while-christ-dead">Rappler</a></p></article>
+  <article data-k="spot:mountain" data-place="Ashore on Siquijor"><h3>Mount Bandila-&#8288;an</h3><p class="say">This is where healers gather the plants, one Friday at a time. The search peaks on Good Friday.</p><p class="src"><strong>Receipt:</strong> <a target="_blank" rel="noopener" href="https://www.rappler.com/nation/166943-siquijor-regaining-healing-powers-while-christ-dead">Rappler</a>, <a target="_blank" rel="noopener" href="https://sillimanjournal.su.edu.ph/index.php/sj/article/view/226">Silliman Journal</a></p></article>
+
+  <h2>The margins</h2>
+  <p>Three men wrote about babaylan without asking them to check the draft. Here is what they printed, with notes.</p>
+  <section class="leaf"><h3>Baylanas</h3><p class="by">Miguel de Loarca, 1582. He collected tribute on Panay. English from the 1903 edition. <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/16501">Read the original</a></p>
+    <div class="line"><blockquote lang="es">pone se la saçerdotisa muy galana con su guirnalda en la caueça y muçho oro</blockquote><p class="en">“The priestesses dress very gaily, with garlands on their heads, and are resplendent with gold.”</p><p class="note">Garland, gold, bells, drums. He really noticed the outfit.</p></div>
+    <div class="line"><blockquote lang="es">ynuoca Al <span class="wrong">demonio</span> y el le apareçe muy galano, con vn vestido todo de oro</blockquote><p class="en">“…and invokes the demon, who appears to her all glistening in gold.”</p><p class="note">His word. Hers was probably diwata.</p></div>
+    <div class="line"><blockquote lang="es">Diçe si El enfermo a de tener salud o no</blockquote><p class="en">“She declares whether the sick person is to recover or not.”</p><p class="note">So she is the doctor.</p></div>
+    <div class="line"><blockquote lang="es">ynuocan a sus antepasados los muertos y diçen qe les veen y qe les Responden</blockquote><p class="en">“They invoke also their ancestors, and the dead, claiming to see them and receive answers.”</p><p class="note">He files this under “opinion”. It’s in the chapter title.</p></div>
+  </section>
+  <section class="leaf"><h3>Priests of the what?</h3><p class="by">Fray Juan de Plasencia, 1589. An actual friar, writing from Laguna. English from the 1903 edition. <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/13701">Read the original</a></p>
+    <div class="line"><blockquote>“The distinctions made among the priests <span class="wrong">of the devil</span> were as follows”</blockquote><p class="note">He lists twelve kinds. The first is the katalonan.</p></div>
+    <div class="line"><blockquote>“This office was an honorable one among the natives, and was held ordinarily by people of rank”</blockquote><p class="note">Same page. He wrote both of these down.</p></div>
+    <div class="line"><blockquote>“a man whose nature inclined toward that of a woman”</blockquote><p class="note">Number twelve on his list of priests, the bayoguin. He seems to think this is a complaint.</p></div>
+    <div class="line"><blockquote>“in the morning, returned it to his body”</blockquote><p class="note">“It” is his head. Number seven takes his off at night. Also a priest, apparently.</p></div>
+    <div class="line"><blockquote>“among all the Tagalos not a trace of this is left”</blockquote><p class="note">He means the patianac. Ask anyone’s lola about the tiyanak.</p></div>
+  </section>
+  <section class="leaf"><h3>Poor creatures</h3><p class="by">Pedro Rosell, a Jesuit missionary among the Mandaya, 1885. English from the 1906 edition. <a target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/35391">Read the original</a></p>
+    <div class="line"><blockquote>“they possess considerable authority and influence among the Mandayas”</blockquote><p class="note">More than the war chiefs, by his own account.</p></div>
+    <div class="line"><blockquote>“the profession of bailan is a lucrative trade”</blockquote><p class="note">Paid for her work. Imagine.</p></div>
+    <div class="line"><blockquote>“those women are the most difficult to attract to our holy faith”</blockquote><p class="note">They already had one.</p></div>
+    <div class="line"><blockquote>“Poor creatures, how mistaken they are!”</blockquote><p class="note">That was 1885. In 2013 a Mandaya leader could still count about 21 balyan.</p></div>
+  </section>
+</main>
+<script src="lib/gsap.min.js"></script>
+<script type="module" src="app.js"></script>
+<script src="/bantay.js" defer></script>
+</body>
+</html>

@@ -203,3 +203,11 @@ test("exhale: says it needs JavaScript when it is off", async ({ browser, baseUR
   await expect(page.locator("noscript p")).toBeVisible();
   await context.close();
 });
+
+test("babaylan: loads clean with no axe violations", async ({ page }) => {
+  const problems = await open(page, "/babaylan/");
+  await axe(page);
+  await page.getByRole("link", { name: "Easy view" }).click();
+  await axe(page);
+  expect(problems).toEqual([]);
+});
