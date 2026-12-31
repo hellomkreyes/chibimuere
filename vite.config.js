@@ -2,14 +2,14 @@ import { defineConfig } from "vite";
 import { resolve } from "node:path";
 import { contentPlugin } from "./scripts/content-plugin.js";
 
-// Authoring comments stay in the source. The built pages drop them, so the
-// first-visit budget counts only what a visitor needs. The "night terminal"
-// comment is a view-source easter egg and stays.
+// Build notes stay in the source. The built pages drop them, so the first-visit
+// budget counts only what a visitor needs. Comments written for view-source
+// readers stay: the night terminal, the easter eggs, and the cookie joke.
 const stripBuildComments = {
   name: "strip-build-comments",
   transformIndexHtml: {
     order: "post",
-    handler: (html) => html.replace(/<!--[\s\S]*?-->/g, (comment) => (comment.includes("night terminal") ? comment : "")),
+    handler: (html) => html.replace(/<!--[\s\S]*?-->/g, (comment) => (/night terminal|easter egg|this is the joke/i.test(comment) ? comment : "")),
   },
 };
 
