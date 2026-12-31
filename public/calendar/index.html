@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calendar without rulers</title>
+<meta name="description" content="Thirteen months of 28 days, drawn like a git graph. Moon phases, retrogrades, zodiac seasons and holidays, with printable PDFs.">
+<link rel="canonical" href="https://chibimuere.com/calendar/">
+<meta name="theme-color" content="#080c22">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chibimuere.com/calendar/">
+<meta property="og:title" content="Calendar without rulers">
+<meta property="og:description" content="Thirteen months of 28 days, drawn like a git graph. Moon phases, retrogrades, zodiac seasons and holidays, with printable PDFs.">
+<meta property="og:image" content="https://chibimuere.com/calendar/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The title calendar without rulers over a night sky, with coloured lines branching like a git graph.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080c22'/%3E%3Cpath d='M10 3v26M10 6c0 7 11 3 11 10s-11 3-11 10' fill='none' stroke='%23ff8fc4' stroke-width='3'/%3E%3Cpath d='M10 3v26' stroke='%23eef0ff' stroke-width='3'/%3E%3Ccircle cx='10' cy='16' r='4.5' fill='%23eef0ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hero">
+  <div id="sky" aria-hidden="true"></div>
+  <div class="wrap hero">
+    <h1>calendar without rulers.</h1>
+    <div class="lede"><p>Thirteen months of 28 days, all on one main line. When a planet goes retrograde it branches off, and when it goes direct it merges back. No gods, no master branch.</p>
+    <p id="today" class="today"></p></div>
+  </div>
+</header>
+<main>
+  <noscript><p class="wrap nojs">The calendar is drawn with JavaScript. Turn it on to see the months.</p></noscript>
+  <section id="app" class="wrap app" aria-label="Calendar">
+    <div class="bar">
+      <div class="toggle" role="group" aria-label="View">
+        <button id="v-line" type="button">Line</button>
+        <button id="v-grid" type="button">Grid</button>
+        <button id="v-year" type="button">Year</button>
+      </div>
+      <button id="motion" type="button"></button>
+    </div>
+    <nav id="year" aria-label="Months"></nav>
+    <div id="month">
+      <div class="top"><button id="back" type="button" aria-label="Previous month"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3 6 10l7 7"/></svg></button><div><h2 id="name" tabindex="-1"></h2><p id="span"></p></div><button id="on" type="button" aria-label="Next month"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7"/></svg></button></div>
+      <p class="tip">Tap a day to learn what its labels mean.</p>
+      <p id="ahead" hidden>This is the run-up to year one. Weekdays here are one ahead of everyone else’s until April 4, 2027.</p>
+      <ul id="key" aria-label="Planets in retrograde this month"></ul>
+      <div id="view"></div>
+    </div>
+    <aside id="day" aria-label="Selected day"></aside>
+  </section>
+  <dialog id="sheet" aria-label="Day"></dialog>
+
+  <section class="wrap find">
+    <h2>find a day.</h2>
+    <div>
+      <label for="date">A date up to April 2028, such as your birthday</label>
+      <input id="date" type="date" min="2026-12-12" max="2028-04-03" value="2027-06-27">
+      <p id="found" role="status"></p>
+      <button id="goto" type="button">Show it on the line</button>
+    </div>
+  </section>
+
+  <section class="print">
+    <div class="wrap">
+      <h2>take it off the screen.</h2>
+      <p>The paper PDFs cover year one, April 2027 to April 2028. The phone background can be any month from December 2026 on.</p>
+      <div class="press">
+        <form id="opts">
+          <fieldset id="kinds"><legend>Format</legend></fieldset>
+          <fieldset id="papers"><legend>Your printer’s paper</legend>
+            <label><input type="radio" name="paper" value="letter" id="p-letter" checked> Letter</label>
+            <label><input type="radio" name="paper" value="a4" id="p-a4"> A4</label>
+          </fieldset>
+          <fieldset id="tones"><legend>Colour</legend>
+            <label><input type="radio" name="tone" value="light" id="t-light"> White, easy on ink</label>
+            <label><input type="radio" name="tone" value="dark" id="t-dark"> Black, uses a lot of ink</label>
+          </fieldset>
+          <div id="phone-opts"><label for="pic">Picture</label><select id="pic"></select></div>
+          <button id="save" type="submit"></button>
+          <p id="status" role="status"></p>
+        </form>
+        <div class="proof">
+          <canvas id="proof" role="img"></canvas>
+          <div class="pager"><button id="prev" type="button">Back</button><span id="pageno"></span><button id="next" type="button">Next</button></div>
+        </div>
+        <div id="how"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts"><div class="wrap">
+    <h2>how it works.</h2>
+    <div class="folds">
+      <details><summary><h3>Four weeks, no leftovers</h3></summary><p>Every month has 28 days, starts on a Sunday and ends on a Saturday. So the 13th is always a Friday, in all thirteen months.</p></details>
+      <details><summary><h3>Retrograde is an illusion</h3></summary><p>Think of passing a slower car on the highway. For a moment it looks like it’s rolling backwards. Planets do that when Earth passes them, or when Mercury passes us. The branch shows how long it lasts.</p></details>
+      <details><summary><h3>Year Day and Leap Day are detached</h3></summary><p>Thirteen times 28 is 364, so a year has at least one day left over. That’s Year Day, April 2, 2028. Year one also gets Leap Day on April 3. They belong to no month and no week, so no line runs through them.</p></details>
+      <details><summary><h3>Before year one</h3></summary><p>Year one starts April 4, 2027. The months before it are here so you can find today. Their weekdays run one ahead, until Year Day on April 3 resets the count.</p></details>
+      <details><summary><h3>Season start dates</h3></summary><p>A season, such as Aquarius season, starts at the moment the Sun enters that sign. The times shown are for where you are, so if you were born on the edge, check the minute against your birth time.</p></details>
+      <details><summary><h3>After year one</h3></summary><p>All of year one lines up with everyone else’s weekdays. Year Day and Leap Day break that, so in year two your Sunday is the office’s Tuesday. Rebellion has a cost.</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <h2>sources and credits.</h2>
+    <p>Tap one for the details and links.</p>
+    <ul class="srcs">
+      <li><button type="button" data-src="s0" aria-haspopup="dialog">The 13 month plan</button></li>
+      <li><button type="button" data-src="s1" aria-haspopup="dialog">Raven’s reel</button></li>
+      <li><button type="button" data-src="s2" aria-haspopup="dialog">Moons and planets</button></li>
+      <li><button type="button" data-src="s3" aria-haspopup="dialog">Holiday dates</button></li>
+      <li><button type="button" data-src="s4" aria-haspopup="dialog">Explanations</button></li>
+      <li><button type="button" data-src="s5" aria-haspopup="dialog">The look</button></li>
+      <li><button type="button" data-src="s6" aria-haspopup="dialog">Type and PDFs</button></li>
+    </ul>
+    <p>Made by M.K. Muere, coded with Claude. All drawings are code, no generated images.</p>
+    <p><a class="home" href="https://chibimuere.com/">chibimuere.com</a></p>
+    <template id="s0"><h2 id="srcname" tabindex="-1">the 13 month plan.</h2><p>The 13 month plan is the <a href="https://en.wikipedia.org/wiki/International_Fixed_Calendar">International Fixed Calendar</a>, proposed by Moses Cotsworth in 1902. Kodak ran on it for decades.</p></template>
+    <template id="s1"><h2 id="srcname" tabindex="-1">raven’s reel.</h2><p>The April start, and the reason this exists, is <a href="https://www.instagram.com/reel/Dgzt1QVIaCj/">Raven’s reel</a>, @x.the.burnt.cauldron.x.</p></template>
+    <template id="s2"><h2 id="srcname" tabindex="-1">moons and planets.</h2><p>Moons, retrogrades, eclipses, solstices and zodiac season start times (tropical zodiac) were worked out with <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> by Don Cross, and shown in your time zone, <span class="zone"></span>. Moons and seasons are the northern hemisphere’s.</p></template>
+    <template id="s3"><h2 id="srcname" tabindex="-1">holiday dates.</h2><p>Lunar, Hebrew and Islamic dates come from the <a href="https://icu.unicode.org">Unicode ICU</a> calendars. Islamic dates can move a day with the moon sighting. Jewish and Islamic days begin the evening before. The <a href="https://www.prokerala.com/festivals/diwali.html">Diwali date</a> is from Prokerala.</p></template>
+    <template id="s4"><h2 id="srcname" tabindex="-1">explanations.</h2><p>The explanations in each day card were written by Claude; astrology readings in them are tradition, not science.</p></template>
+    <template id="s5"><h2 id="srcname" tabindex="-1">the look.</h2><p>The look takes its mood from <a href="https://en.wikipedia.org/wiki/Tron">Tron</a> (1982), transit maps, and a print of ribbon roads in space by an artist credited only as JM on Pinterest. All the drawing here is new. Not connected to any of them.</p></template>
+    <template id="s6"><h2 id="srcname" tabindex="-1">type and pdfs.</h2><p>Lettering is <a href="https://github.com/floriankarsten/space-grotesk">Space Grotesk</a> by Florian Karsten, under the SIL Open Font License. PDFs are made with <a href="https://github.com/parallax/jsPDF">jsPDF</a>.</p></template>
+    <dialog id="src" aria-labelledby="srcname"><div></div><button type="button" class="close">Close</button></dialog>
+  </div>
+</footer>
+<script src="/bantay.js" defer></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -176,7 +176,7 @@ else. Run `bantay.print()` in the console to see it again.
 
 Here, the homepage and resume load it from `src/js/greeting.js` after the page
 finishes loading, so it stays out of the first-visit budget. The 404, scaffold,
-lasagna, mactan, readme and seven-moons pages use the script tag.
+calendar, lasagna, mactan, readme and seven-moons pages use the script tag.
 
 ## Resume stickers
 
@@ -289,6 +289,7 @@ stays as it was. Its copy is in `scaffold.html`, because this page doesn't read
 
 ## Standalone pieces
 
+`public/calendar/` ([/calendar/](https://chibimuere.com/calendar/)),
 `public/lasagna/` ([/lasagna/](https://chibimuere.com/lasagna/)),
 `public/mactan/` ([/mactan/](https://chibimuere.com/mactan/)),
 `public/readme/` ([/readme/](https://chibimuere.com/readme/)) and
@@ -296,7 +297,7 @@ stays as it was. Its copy is in `scaffold.html`, because this page doesn't read
 pages with their own styles, scripts, fonts and licences. Vite copies them as-is,
 so they don't use `content.json` and the budget check doesn't measure them.
 `tests/standalone.spec.js` covers them. `public/robots.txt` lets search
-engines and link preview bots read these four, and keeps the rest of the site closed. All were vibe coded with Claude.
+engines and link preview bots read these five, and keeps the rest of the site closed. All were vibe coded with Claude.
 
 The two Seven Moons tracks are original: the score is written in its `index.html`, and
 `lullaby.mp3` and `budots.mp3` are recordings of that code.
