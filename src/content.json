@@ -387,51 +387,6 @@
       "pagerLabel": "Choose a project",
       "projects": [
         {
-          "title": "Mercury Rx",
-          "type": "Retrograde Tracker",
-          "year": "2026",
-          "glyph": "☿&#xFE0E;",
-          "description": "Is Mercury in the microwave? This is a pixel-art tracker for its retrograde and shadow phases.",
-          "link": "https://rx.chibimuere.com/",
-          "newTab": true,
-          "shot": "/projects/mercury-rx.webp",
-          "writeup": "",
-          "show": true
-        },
-        {
-          "title": "Kaidenpa",
-          "type": "Haunted TV",
-          "year": "2024",
-          "glyph": "◌",
-          "description": "A GSAP experimentation in haunted websites and cursed video tapes.",
-          "link": "https://tv.chibimuere.com/",
-          "shot": "/projects/kaidenpa.webp",
-          "writeup": "",
-          "show": true
-        },
-        {
-          "title": "Luna Pie",
-          "type": "Shoujo Tech",
-          "year": "2026",
-          "glyph": "☾&#xFE0E;",
-          "description": "A magical girl layer for Pi. Luna plans, I approve, and a smol mighty team of celestial agents build, test, and review.",
-          "link": "https://github.com/hellomkreyes/luna-pie",
-          "newTab": true,
-          "writeup": "",
-          "show": false
-        },
-        {
-          "title": "The Soft Launch",
-          "type": "Vibe Coding",
-          "year": "2026",
-          "glyph": "✦",
-          "description": "A study in first impressions. This is the starting iteration of chibimuere.com and my first stab at vibe coding.",
-          "link": "scaffold.html",
-          "shot": "/projects/soft-launch.webp",
-          "writeup": "",
-          "show": true
-        },
-        {
           "title": "Seven Moons",
           "type": "3D Folklore",
           "year": "2026",
@@ -465,6 +420,29 @@
           "show": true
         },
         {
+          "title": "Mercury Rx",
+          "type": "Retrograde Tracker",
+          "year": "2026",
+          "glyph": "☿&#xFE0E;",
+          "description": "Is Mercury in the microwave? This is a pixel-art tracker for its retrograde and shadow phases.",
+          "link": "https://rx.chibimuere.com/",
+          "newTab": true,
+          "shot": "/projects/mercury-rx.webp",
+          "writeup": "",
+          "show": true
+        },
+        {
+          "title": "Kaidenpa",
+          "type": "Haunted TV",
+          "year": "2024",
+          "glyph": "◌",
+          "description": "A GSAP experimentation in haunted websites and cursed video tapes.",
+          "link": "https://tv.chibimuere.com/",
+          "shot": "/projects/kaidenpa.webp",
+          "writeup": "",
+          "show": true
+        },
+        {
           "title": "Your phone is a lasagna",
           "type": "Explainer",
           "year": "2026",
@@ -472,6 +450,17 @@
           "description": "Scroll to cut a phone open, layer by layer. Served three ways, from “I&apos;m 5” to nerdy.",
           "link": "/lasagna/",
           "shot": "/projects/lasagna.webp",
+          "writeup": "",
+          "show": true
+        },
+        {
+          "title": "The Soft Launch",
+          "type": "Vibe Coding",
+          "year": "2026",
+          "glyph": "✦",
+          "description": "A study in first impressions. This is the starting iteration of chibimuere.com and my first stab at vibe coding.",
+          "link": "scaffold.html",
+          "shot": "/projects/soft-launch.webp",
           "writeup": "",
           "show": true
         },
@@ -498,6 +487,17 @@
           "shot": "/projects/give.webp",
           "writeup": "",
           "show": true
+        },
+        {
+          "title": "Luna Pie",
+          "type": "Shoujo Tech",
+          "year": "2026",
+          "glyph": "☾&#xFE0E;",
+          "description": "A magical girl layer for Pi. Luna plans, I approve, and a smol mighty team of celestial agents build, test, and review.",
+          "link": "https://github.com/hellomkreyes/luna-pie",
+          "newTab": true,
+          "writeup": "",
+          "show": false
         },
         {
           "title": "Small Strange Things",
