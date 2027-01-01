@@ -149,8 +149,8 @@ async function save(e) {
     const phone = st.kind === 'phone', f = current();
     let data;
     if (phone) { const c = document.createElement('canvas'); paint(c, f, 0, 1290); data = await new Promise(r => c.toBlob(r, 'image/png')); }
-    else data = await makePdf(f, `Calendar without rulers: ${KINDS[st.kind][0].toLowerCase()}`);
-    const filename = `calendar-without-rulers-${st.kind}-${phone ? (BLOCKS[+st.pic] ? `${BLOCKS[+st.pic].name}-${days[BLOCKS[+st.pic].start].gregYear}` : 'year-one') + '.png' : st.paper + (st.tone === 'dark' ? '-black' : '') + '.pdf'}`;
+    else data = await makePdf(f, `Anti-Greg calendar: ${KINDS[st.kind][0].toLowerCase()}`);
+    const filename = `anti-greg-calendar-${st.kind}-${phone ? (BLOCKS[+st.pic] ? `${BLOCKS[+st.pic].name}-${days[BLOCKS[+st.pic].start].gregYear}` : 'year-one') + '.png' : st.paper + (st.tone === 'dark' ? '-black' : '') + '.pdf'}`;
     if (window.claude?.use) {
       const dl = await window.claude.use('downloads');
       if (!dl) { say('Downloads aren’t available in this view. Open the calendar while signed in to Claude and try again.'); return; }
