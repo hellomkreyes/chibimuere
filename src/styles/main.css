@@ -6494,3 +6494,116 @@ dialog.win-joke {
     display: none;
   }
 }
+
+/* Grouped nav: Work and Artsy Fartsy are <details> dropdowns. Their summaries
+   take the same pill look as the plain links. */
+.nav-group {
+  position: relative;
+}
+
+.nav-group > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-group > summary::after {
+  content: "▾";
+  font-size: 0.75em;
+  margin-left: 0.2em;
+  opacity: 0.7;
+}
+
+.nav-group > summary:hover,
+.nav-group[open] > summary {
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 4px 18px -6px rgba(200, 160, 190, 0.45);
+}
+
+.nav-group > summary:focus-visible,
+.nav-external:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+.nav-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  min-width: 13rem;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--card-edge);
+  border-radius: 14px;
+  background: rgba(247, 243, 238, 0.96);
+  box-shadow: 0 20px 60px -30px rgba(160, 120, 100, 0.45);
+}
+
+.nav-group[open] > .nav-menu {
+  display: block;
+}
+
+.nav-menu a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: inherit;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+.nav-menu a:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.nav-external::after {
+  content: " ↗";
+  font-size: 0.85em;
+}
+
+/* Folded menu (below 1140px): groups sit in the column as labelled sections. */
+@media (max-width: 1140px) {
+  .nav-group > summary {
+    display: flex;
+    padding: 10px 14px;
+  }
+
+  .nav-menu {
+    position: static;
+    display: block;
+    min-width: 0;
+    margin: 0 0 4px 12px;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .nav-menu a {
+    padding: 10px 14px;
+  }
+
+  .nav-group > summary::after {
+    display: none;
+  }
+}
