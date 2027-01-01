@@ -1129,7 +1129,6 @@ body {
 .brands-section,
 .portfolio-section,
 .grimoire-section,
-.placeholder-section,
 .artsy-section,
 .fartsy-section,
 .contact-band {
@@ -4320,12 +4319,6 @@ h2 em {
   fill: currentColor;
 }
 
-/* Artsy / Fartsy: placeholder sections until the real content lands */
-.placeholder-note {
-  max-width: 38rem;
-  color: var(--ink-soft);
-}
-
 :root[data-theme="night"] .contact-inner h2 {
   font-size: clamp(4.5rem, 16vw, 12rem);
   color: var(--red);
@@ -4731,10 +4724,6 @@ h2 em {
   top: 0;
   right: clamp(0px, 4vw, 3rem);
   width: clamp(104px, 15vw, 180px);
-}
-
-.sticker-contact {
-  margin: 0 0 1rem;
 }
 
 @media (max-width: 700px) {
@@ -5639,7 +5628,6 @@ h2 em {
   .resume-page .contact-band,
   .resume-page .print-cv,
   .resume-page .resume-aside,
-  .resume-page .resume-cta,
   .resume-page .resume-practice,
   .resume-page .resume-offclock {
     display: none;

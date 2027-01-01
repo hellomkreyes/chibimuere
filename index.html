@@ -149,32 +149,34 @@
         ><span data-copy="site.name">chibi.muere</span></a>
       <div class="header-actions">
         <nav
-          class="site-nav"
-          id="primary-navigation"
-          data-copy-attr="aria-label={{site.nav.label}}"
-          aria-label="Primary navigation">
-          <a href="#bio"><span aria-hidden="true" data-copy="site.nav.bio.emoji">💀</span> <span data-copy="site.nav.bio.label">Bio</span></a>
-          <details class="nav-group" data-nav-group>
-            <summary><span aria-hidden="true" data-copy="site.nav.work.emoji">💼</span> <span data-copy="site.nav.work.label">Work</span></summary>
-            <ul class="nav-menu">
-              <li><a href="#portfolio"><span data-copy="site.nav.brands.label">Brands</span></a></li>
-              <li><a href="#cases"><span data-copy="site.nav.cases.label">Case studies</span></a></li>
-              <li><a href="#projects"><span data-copy="site.nav.projects.label">Projects</span></a></li>
-              <li><a href="#portfolio"><span aria-hidden="true" data-copy="site.nav.work.emoji">💼</span> <span data-copy="site.nav.work.label">Work</span></a></li>
-            </ul>
-          </details>
-          <details class="nav-group" data-nav-group>
-            <summary><span aria-hidden="true" data-copy="site.nav.artsyFartsy.emoji">🎨</span> <span data-copy="site.nav.artsyFartsy.label">Artsy Fartsy</span></summary>
-            <ul class="nav-menu">
-              <li data-copy-if="artsy.pictures artsy.lfg.stages"><a href="#artsy"><span aria-hidden="true" data-copy="site.nav.artsy.emoji">🎨</span> <span data-copy="site.nav.artsy.label">Artsy</span></a></li>
-              <li data-copy-if="fartsy.collabs fartsy.rotation"><a href="#fartsy"><span aria-hidden="true" data-copy="site.nav.fartsy.emoji">💩</span> <span data-copy="site.nav.fartsy.label">Fartsy</span></a></li>
-              <li><a href="#contact"><span aria-hidden="true" data-copy="site.nav.contact.emoji">💌</span> <span data-copy="site.nav.contact.label">Contact</span></a></li>
-              <li data-copy-if="artsy.pictures artsy.lfg.stages"><a href="#artsy"><span aria-hidden="true" data-copy="site.nav.artsyFartsy.emoji">🎨</span> <span data-copy="site.nav.artsyFartsy.label">Artsy Fartsy</span></a></li>
-            </ul>
-          </details>
-          <a href="resume.html"><span aria-hidden="true" data-copy="site.nav.resume.emoji">📜</span> <span data-copy="site.nav.resume.label">Resume</span></a>
-          <a class="nav-external" href="https://grim.chibimuere.com/" target="_blank" rel="noopener"><span aria-hidden="true" data-copy="site.nav.grimmoire.emoji">🔮</span> <span data-copy="site.nav.grimmoire.label">Grimmoire</span><span class="visually-hidden"> (opens in a new tab)</span></a>
-        </nav>
+class="site-nav"
+id="primary-navigation"
+data-copy-attr="aria-label={{site.nav.label}}"
+aria-label="Primary navigation">
+<a href="#bio"><span aria-hidden="true" data-copy="site.nav.bio.emoji">💀</span> <span data-copy="site.nav.bio.label">Bio</span></a>
+<details class="nav-group" data-nav-group>
+<summary><span aria-hidden="true" data-copy="site.nav.work.emoji">💼</span> <span data-copy="site.nav.work.label">Work</span></summary>
+<ul class="nav-menu">
+<li><a href="#portfolio"><span data-copy="site.nav.brands.label">Brands</span></a></li>
+<li><a href="#cases"><span data-copy="site.nav.cases.label">Case studies</span></a></li>
+<li><a href="#projects"><span data-copy="site.nav.projects.label">Projects</span></a></li>
+<li><a href="#portfolio"><span aria-hidden="true" data-copy="site.nav.work.emoji">💼</span> <span data-copy="site.nav.work.label">Work</span></a></li>
+</ul>
+</details>
+<details class="nav-group" data-nav-group>
+<summary><span aria-hidden="true" data-copy="site.nav.artsyFartsy.emoji">🎨</span> <span data-copy="site.nav.artsyFartsy.label">Artsy Fartsy</span></summary>
+<ul class="nav-menu">
+<li data-copy-if="artsy.pictures"><a href="#pics-title" data-copy="site.nav.pictures.label">My Pictures</a></li>
+<li data-copy-if="artsy.lfg.stages"><a href="#lfg-title" data-copy="site.nav.lfg.label">LFG</a></li>
+<li data-copy-if="fartsy.collabs"><a href="#ship-title" data-copy="site.nav.collabs.label">Dream Collabs</a></li>
+<li data-copy-if="fartsy.rotation"><a href="#rot-title" data-copy="site.nav.rotation.label">Dream Blunt Rotation</a></li>
+<li><a href="#contact"><span aria-hidden="true" data-copy="site.nav.contact.emoji">💌</span> <span data-copy="site.nav.contact.label">Contact</span></a></li>
+<li data-copy-if="artsy.pictures artsy.lfg.stages"><a href="#artsy"><span aria-hidden="true" data-copy="site.nav.artsyFartsy.emoji">🎨</span> <span data-copy="site.nav.artsyFartsy.label">Artsy Fartsy</span></a></li>
+</ul>
+</details>
+<a href="resume.html"><span aria-hidden="true" data-copy="site.nav.resume.emoji">📜</span> <span data-copy="site.nav.resume.label">Resume</span></a>
+<a class="nav-external" href="https://grim.chibimuere.com/" target="_blank" rel="noopener"><span aria-hidden="true" data-copy="site.nav.grimmoire.emoji">🔮</span> <span data-copy="site.nav.grimmoire.label">Grimmoire</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+</nav>
         <button
           class="menu-toggle"
           type="button"

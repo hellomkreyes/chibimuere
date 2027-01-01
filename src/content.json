@@ -30,13 +30,17 @@
         "emoji": "🎨",
         "label": "Artsy Fartsy"
       },
-      "artsy": {
-        "emoji": "🎨",
-        "label": "Artsy"
+      "pictures": {
+        "label": "My Pictures"
       },
-      "fartsy": {
-        "emoji": "💩",
-        "label": "Fartsy"
+      "lfg": {
+        "label": "LFG"
+      },
+      "collabs": {
+        "label": "Dream Collabs"
+      },
+      "rotation": {
+        "label": "Dream Blunt Rotation"
       },
       "contact": {
         "emoji": "💌",
