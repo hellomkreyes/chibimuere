@@ -6526,10 +6526,47 @@ dialog.win-joke {
   opacity: 0.7;
 }
 
-.nav-group > summary:hover,
-.nav-group[open] > summary {
+.nav-group > summary:hover {
   background: rgba(255, 255, 255, 0.75);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 4px 18px -6px rgba(200, 160, 190, 0.45);
+}
+
+/* Night: the summary takes the same bar-cell look as the plain links. */
+:root[data-theme="night"] .nav-group > summary {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+}
+
+:root[data-theme="night"] .nav-group > summary:hover {
+  background: var(--red);
+  box-shadow: none;
+  color: #000;
+}
+
+/* The open highlight marks a desktop dropdown; folded groups are always open. */
+@media (min-width: 1141px) {
+  :root[data-theme="night"] .nav-group[open] > summary {
+    background: var(--red);
+    box-shadow: none;
+    color: #000;
+  }
+}
+
+:root[data-theme="night"] .nav-menu {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: rgba(7, 6, 10, 0.96);
+  box-shadow: none;
+}
+
+:root[data-theme="night"] .nav-menu a {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
 }
 
 .nav-group > summary:focus-visible,
@@ -6584,6 +6621,8 @@ dialog.win-joke {
   .nav-group > summary {
     display: flex;
     padding: 10px 14px;
+    background: none;
+    box-shadow: none;
   }
 
   .nav-menu {
