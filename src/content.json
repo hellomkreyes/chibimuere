@@ -13,9 +13,22 @@
         "emoji": "💀",
         "label": "Bio"
       },
-      "portfolio": {
-        "emoji": "🔮",
-        "label": "Portfolio"
+      "work": {
+        "emoji": "💼",
+        "label": "Work"
+      },
+      "brands": {
+        "label": "Brands"
+      },
+      "cases": {
+        "label": "Case studies"
+      },
+      "projects": {
+        "label": "Projects"
+      },
+      "artsyFartsy": {
+        "emoji": "🎨",
+        "label": "Artsy Fartsy"
       },
       "artsy": {
         "emoji": "🎨",
@@ -25,13 +38,17 @@
         "emoji": "💩",
         "label": "Fartsy"
       },
+      "contact": {
+        "emoji": "💌",
+        "label": "Contact"
+      },
       "resume": {
         "emoji": "📜",
         "label": "Resume"
       },
-      "contact": {
-        "emoji": "💌",
-        "label": "Contact"
+      "grimmoire": {
+        "emoji": "🔮",
+        "label": "Grimmoire"
       }
     },
     "announcement": {
