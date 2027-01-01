@@ -4211,27 +4211,51 @@ h2 em {
 
 /* 10. Contact, buttons, footer ============================================= */
 
+/* Layout only: the portal's looks load with its section module (grimoire.css).
+   Its box is sized here so nothing shifts when they arrive. */
 .grimoire-inner {
   display: grid;
-  justify-items: center;
-  gap: 1rem;
-  text-align: center;
+  gap: 2.5rem;
 }
 
-.grimoire-inner h2 {
-  margin: 0;
-  font-size: clamp(2.5rem, 8vw, 5.5rem);
-  line-height: 0.95;
+.grimoire-text {
+  justify-self: start;
 }
 
 .grimoire-body {
   max-width: 34ch;
-  margin: 0;
+  margin: 0 0 1.5rem;
   color: var(--ink-soft);
 }
 
-.grimoire-link {
-  margin-top: 0.5rem;
+.grimoire-inner h2 em {
+  color: var(--title-ink);
+}
+
+:root[data-theme="night"] .grimoire-inner h2 em {
+  color: var(--red);
+}
+
+.grimoire-m {
+  color: var(--accent);
+}
+
+:root[data-theme="night"] .grimoire-m {
+  color: var(--cyan);
+}
+
+.grimoire-portal {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 28rem);
+  aspect-ratio: 1;
+}
+
+@media (min-width: 861px) {
+  .grimoire-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    align-items: center;
+  }
 }
 
 .contact-inner {

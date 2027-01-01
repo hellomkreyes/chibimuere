@@ -521,11 +521,11 @@
       ]
     },
     "grimoire": {
-      "title": "The Grimoire",
+      "title": "The<br /><em>Grim<span class=\"grimoire-m\">m</span>oire.</em>",
       "body": "Interested in esotericism and Filipino shamanism? Explore my online grimoire.",
       "link": {
-        "label": "Open the Grimoire",
-        "url": "https://grim.shouldbemaria.com/"
+        "label": "Step through",
+        "url": "https://grim.chibimuere.com/"
       }
     },
     "resume": {
