@@ -6675,8 +6675,6 @@ dialog.win-joke {
   .nav-group > summary::after {
     display: inline-block;
     content: "›";
-    margin-left: 0.6em;
-    font-size: 1.3em;
   }
 
   .nav-group[open] > summary::after {
@@ -6689,9 +6687,7 @@ dialog.win-joke {
   }
 
   .nav-menu {
-    position: absolute;
     inset: 0;
-    display: none;
     min-width: 0;
     padding: 8px;
     overflow-y: auto;
