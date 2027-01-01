@@ -13,6 +13,7 @@ export function initNav() {
   if (menuToggle) {
     const setMenuOpen = (isOpen) => {
       header.classList.toggle("menu-open", isOpen);
+      if (!isOpen) document.querySelectorAll("[data-nav-group]").forEach((group) => (group.open = false));
       menuToggle.setAttribute("aria-expanded", String(isOpen));
       menuToggle.setAttribute(
         "aria-label",
@@ -33,17 +34,6 @@ export function initNav() {
       if (header.classList.contains("menu-open") && !header.contains(event.target)) setMenuOpen(false);
     });
   }
-
-  // Below 1140px the groups are labelled sections in the folded menu, so they
-  // start open; on wider screens they start closed as dropdowns.
-  const foldQuery = window.matchMedia("(max-width: 1140px)");
-  const syncGroups = () => {
-    document.querySelectorAll("[data-nav-group]").forEach((group) => {
-      group.open = foldQuery.matches;
-    });
-  };
-  syncGroups();
-  foldQuery.addEventListener("change", syncGroups);
 
   // A 1px sentinel at the top of the page; no scroll listener needed.
   const sentinel = document.createElement("div");
