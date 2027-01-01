@@ -58,6 +58,11 @@ Working notes for chibimuere.com. Read this before changing the site.
 - "Press start" and the join link go to `#contact`, which is social links only (no form). Don't assume a contact form exists.
 - No genAI work on the board.
 
+## Grimmoire
+
+- The site is "The Grimmoire" (two m's, the extra one accented); the common noun stays "grimoire".
+- The portal's styles load lazily (`src/styles/grimoire.css`); only its layout box is in `main.css`, to keep the first visit under budget.
+
 ## Bantay
 
 - The mark is always all four Baybayin letters. Never split it or use one letter alone.

@@ -520,6 +520,14 @@
         }
       ]
     },
+    "grimoire": {
+      "title": "The<br /><em>Grim<span class=\"grimoire-m\">m</span>oire.</em>",
+      "body": "Interested in esotericism and Filipino shamanism? Explore my online grimoire.",
+      "link": {
+        "label": "Step through",
+        "url": "https://grim.chibimuere.com/"
+      }
+    },
     "resume": {
       "eyebrow": "The practical paperwork",
       "title": "CV / Resume",

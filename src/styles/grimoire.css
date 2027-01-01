@@ -1,0 +1,128 @@
+/* Grimmoire portal: a magic circle echoing the one at grim.chibimuere.com.
+   The three SVGs are masks, so each theme paints them its own colour. */
+.grimoire-portal {
+  --grim-line: var(--title-ink);
+  --grim-glow: #f0a8c0;
+  --grim-halo: rgba(190, 170, 235, 0.45);
+  --grim-core: radial-gradient(circle, #fff 0%, #cfe6fb 22%, #f6c3cf 48%, transparent 72%);
+}
+
+:root[data-theme="night"] .grimoire-portal {
+  --grim-line: #d9c7ff;
+  --grim-glow: #8b4dff;
+  --grim-halo: rgba(110, 60, 230, 0.45);
+  --grim-core: radial-gradient(circle, #fff 0%, #d8c2ff 22%, #7b45e6 55%, transparent 72%);
+}
+
+.grimoire-portal > span {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.grimoire-halo {
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--grim-halo) 40%, transparent 72%);
+  filter: blur(12px);
+}
+
+.grimoire-portal > .grimoire-core {
+  inset: 31%;
+  border-radius: 50%;
+  background: var(--grim-core);
+}
+
+.grimoire-lines {
+  filter: drop-shadow(0 0 7px var(--grim-glow));
+}
+
+.grimoire-lines > span {
+  position: absolute;
+  inset: 0;
+  background: var(--grim-line);
+  mask: var(--layer) center / contain no-repeat;
+}
+
+.grimoire-ring {
+  --layer: url("/grimmoire/ring.svg");
+}
+
+.grimoire-nodes {
+  --layer: url("/grimmoire/nodes.svg");
+}
+
+.grimoire-star {
+  --layer: url("/grimmoire/star.svg");
+}
+
+.grimoire-portal > .grimoire-spark {
+  inset: var(--at);
+  width: var(--size);
+  height: var(--size);
+  background: var(--tint);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+}
+
+.grimoire-halo,
+.grimoire-core {
+  animation: grimoire-breathe 6s ease-in-out infinite;
+}
+
+.grimoire-ring {
+  animation: grimoire-turn 90s linear infinite;
+}
+
+.grimoire-nodes {
+  animation: grimoire-turn 140s linear infinite reverse;
+}
+
+.grimoire-spark {
+  animation: grimoire-twinkle 3.2s ease-in-out infinite;
+}
+
+/* Hover or keyboard focus on either link opens the portal a little. */
+.grimoire-inner:has(a:hover, a:focus-visible) .grimoire-portal {
+  transform: scale(1.04);
+}
+
+.grimoire-portal {
+  transition: transform 0.5s var(--ease-out);
+}
+
+@keyframes grimoire-breathe {
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes grimoire-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes grimoire-twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+:root[data-motion="off"] .grimoire-portal,
+:root[data-motion="off"] .grimoire-portal * {
+  animation: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="on"]) .grimoire-portal,
+  :root:not([data-motion="on"]) .grimoire-portal * {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .grimoire-lines > span {
+    background: CanvasText;
+  }
+}
