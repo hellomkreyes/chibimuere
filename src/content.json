@@ -520,6 +520,14 @@
         }
       ]
     },
+    "grimoire": {
+      "title": "The Grimoire",
+      "body": "My spellbook, now live. Pages of rituals, notes and little workings, written the way I actually practise.",
+      "link": {
+        "label": "Open the Grimoire",
+        "url": "https://grim.shouldbemaria.com/"
+      }
+    },
     "resume": {
       "eyebrow": "The practical paperwork",
       "title": "CV / Resume",

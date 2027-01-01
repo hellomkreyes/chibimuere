@@ -424,6 +424,15 @@
         </div>
       </section>
 
+      <!-- Grimoire: a link out to its own site. Copy in content.json (home.grimoire). Not in the nav yet; dropped at build time if its copy is empty. -->
+      <section class="grimoire-section" data-copy-if="grimoire.title grimoire.link" aria-labelledby="grimoire-title">
+        <div class="shell grimoire-inner">
+          <h2 id="grimoire-title" data-copy="grimoire.title">The Grimoire</h2>
+          <p class="grimoire-body" data-copy="grimoire.body">My spellbook, now live.</p>
+          <a class="button grimoire-link" data-copy-attr="href={{grimoire.link.url}}" href="https://grim.shouldbemaria.com/" target="_blank" rel="noopener"><span data-copy="grimoire.link.label">Open the Grimoire</span> <span aria-hidden="true">↗</span><span class="visually-hidden"> <span data-copy="site.social.newTab">(opens in a new tab)</span></span></a>
+        </div>
+      </section>
+
       <!-- Artsy: My Pictures + LFG. Dropped at build time (with its nav link) until one has content. -->
       <section id="artsy" class="artsy-section" data-copy-if="artsy.pictures artsy.lfg.stages" aria-labelledby="artsy-title">
         <div class="shell">

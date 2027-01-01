@@ -1128,6 +1128,7 @@ body {
 .intro-band,
 .brands-section,
 .portfolio-section,
+.grimoire-section,
 .placeholder-section,
 .artsy-section,
 .fartsy-section,
@@ -4209,6 +4210,29 @@ h2 em {
 }
 
 /* 10. Contact, buttons, footer ============================================= */
+
+.grimoire-inner {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.grimoire-inner h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  line-height: 0.95;
+}
+
+.grimoire-body {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.grimoire-link {
+  margin-top: 0.5rem;
+}
 
 .contact-inner {
   display: grid;
