@@ -123,7 +123,7 @@ test("mactan: reads without JavaScript", async ({ browser, baseURL }) => {
 
 test("calendar: loads clean with no axe violations", async ({ page }) => {
   const problems = await open(page, "/calendar/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("calendar without rulers.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("anti-greg calendar.");
   await axe(page);
   await page.locator("#view [data-o]").first().click();
   await page.locator("#sheet .now summary").first().click();
