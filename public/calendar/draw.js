@@ -169,7 +169,7 @@ function strip(S, x, w, H, i, c) {
   const L = x + 11, W = w - 21;
   stars(S, x + 2, 4, w - 4, H - 8, 90, c, i * 7 + 3);
   if (i === 0) {
-    ['anti-greg', 'calendar.'].forEach((s, k) => S.text(s, L, 32 + k * 13, { size: 43, font: 'display', color: c.ink }));
+    ['the', 'anti-greg', 'calendar.'].forEach((s, k) => S.text(s, L, 32 + k * 13, { size: 43, font: 'display', color: c.ink }));
     yearLine(S, L, 72, W, H - 140, c);
     legend(S, L, H - 56, 8, c); lines(S, HOW, L, H - 43, 7.5, c.ink); lines(S, CREDIT, L, H - 27, 6.5, c.soft);
     return;
@@ -186,7 +186,7 @@ function insertPage(S, i, c) { // A5, wide margin on the left for the rings
   const L = 18, W = 121;
   stars(S, 4, 4, 140, 202, 90, c, i * 5 + 2);
   if (i === 0) {
-    S.text('anti-greg calendar.', L, 24, { size: shrink('anti-greg calendar.', W, 40, 'display'), font: 'display', color: c.ink });
+    S.text('the anti-greg calendar.', L, 24, { size: shrink('the anti-greg calendar.', W, 40, 'display'), font: 'display', color: c.ink });
     yearLine(S, L, 34, W, 128, c, { pitch: 5 }); legend(S, L, 172, 8, c, 40); lines(S, HOW, L, 185, 7.5, c.ink);
     return;
   }
@@ -208,7 +208,7 @@ function insertPage(S, i, c) { // A5, wide margin on the left for the rings
 function wall(S, W, H, c) {
   const M = 14, x0 = 48, p = (W - x0 - 26) / 28, y0 = 72, rh = (H - y0 - 40) / 13;
   stars(S, 0, 0, W, H, 420, c);
-  S.text('anti-greg calendar.', M, 33, { size: shrink('anti-greg calendar.', W - 2 * M, 74, 'display'), font: 'display', color: c.ink });
+  S.text('the anti-greg calendar.', M, 33, { size: shrink('the anti-greg calendar.', W - 2 * M, 74, 'display'), font: 'display', color: c.ink });
   legend(S, M, 45, 9, c, 30, 6); 
   for (let i = 0; i < 28; i++) S.text(WEEK[i % 7][0], x0 + (i + .5) * p, 57, { size: 8, font: 'bold', color: i % 7 === 6 ? c.sat : c.soft, align: 'center' });
   for (let m = 0; m < 13; m++) {
