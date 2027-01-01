@@ -437,6 +437,28 @@
         </div>
       </section>
 
+      <!-- Grimmoire: a portal out to its own site. Copy in content.json (home.grimoire). Not in the nav yet; dropped at build time if its copy is empty. -->
+      <section class="grimoire-section" data-copy-if="grimoire.title grimoire.link" data-section="grimoire" aria-labelledby="grimoire-title">
+        <div class="shell grimoire-inner">
+          <div class="grimoire-text">
+            <h2 id="grimoire-title" data-copy="grimoire.title">The<br /><em>Grimmoire.</em></h2>
+            <p class="grimoire-body" data-copy="grimoire.body">Explore my online grimoire.</p>
+            <a class="button" data-copy-attr="href={{grimoire.link.url}}" href="https://grim.chibimuere.com/" target="_blank" rel="noopener"><span data-copy="grimoire.link.label">Step through</span> <span aria-hidden="true">↗</span><span class="visually-hidden"> <span data-copy="site.social.newTab">(opens in a new tab)</span></span></a>
+          </div>
+          <!-- Same address as the button, so it is skipped by keyboard and screen readers. -->
+          <a class="grimoire-portal" data-copy-attr="href={{grimoire.link.url}}" href="https://grim.chibimuere.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <span class="grimoire-halo"></span>
+            <span class="grimoire-core"></span>
+            <span class="grimoire-lines"><span class="grimoire-ring"></span><span class="grimoire-nodes"></span><span class="grimoire-star"></span></span>
+            <span class="grimoire-spark" style="--at: 8% auto auto 6%; --size: 14px; --tint: #d98ab0"></span>
+            <span class="grimoire-spark" style="--at: 10% auto auto 88%; --size: 20px; --tint: #e0a24e"></span>
+            <span class="grimoire-spark" style="--at: 68% auto auto 94%; --size: 12px; --tint: #8f8ad6"></span>
+            <span class="grimoire-spark" style="--at: 76% auto auto 10%; --size: 18px; --tint: #8f8ad6"></span>
+            <span class="grimoire-spark" style="--at: 92% auto auto 78%; --size: 14px; --tint: #d98ab0"></span>
+          </a>
+        </div>
+      </section>
+
       <!-- Artsy: My Pictures + LFG. Dropped at build time (with its nav link) until one has content. -->
       <section id="artsy" class="artsy-section" data-copy-if="artsy.pictures artsy.lfg.stages" aria-labelledby="artsy-title">
         <div class="shell">

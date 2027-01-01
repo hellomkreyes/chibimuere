@@ -11,7 +11,7 @@ test("headings split while motion is on and come back whole when it's paused", a
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
 
-  await expect(page.locator(".has-seams > .seams")).toHaveCount(5);
+  await expect(page.locator(".has-seams > .seams")).toHaveCount(6);
   const heading = page.locator("#artsy-title");
   await heading.scrollIntoViewIfNeeded();
   await expect(heading.locator(".st-char").first()).toBeAttached();
