@@ -20,6 +20,8 @@ for (const path of ["/", "/resume.html"]) {
       await page.setViewportSize({ width, height: 800 });
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(path);
+      // The home page loads its lower stylesheet (below.css) after first paint, so wait for it before measuring the footer.
+      await page.waitForFunction(() => [...document.styleSheets].some((sheet) => sheet.href?.includes("below")));
       const mark = page.getByRole("img", { name: /bantay/i });
       await expect(mark).toHaveCount(1);
       await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));

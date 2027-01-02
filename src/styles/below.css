@@ -1,0 +1,5577 @@
+/* Below the fold: sections 6 onward. Loaded after first paint by src/main.js (index), or by a link on pages that need it up front. */
+
+/* 6. Shared section pieces ================================================= */
+
+.intro-band,
+.brands-section,
+.portfolio-section,
+.grimoire-section,
+.artsy-section,
+.fartsy-section,
+.contact-band {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+
+/* Seams: three hairlines down each big section, behind its content (added by
+   src/js/scroll-transitions.js). They're drawn finished here; with motion on,
+   GSAP scrubs them in from the top as the section scrolls into view. */
+.has-seams {
+  position: relative;
+}
+
+.has-seams > :not(.seams) {
+  position: relative;
+  z-index: 1;
+}
+
+.seams {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.seams span {
+  position: absolute;
+  top: 0;
+  left: 25%;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg, #f2c6d3, #c9dcf3 60%, transparent);
+  opacity: 0.7;
+  transform-origin: top;
+}
+
+.seams span:nth-child(2) {
+  left: 50%;
+  background: linear-gradient(180deg, #f6e4b8, #e9c9e6 60%, transparent);
+}
+
+.seams span:nth-child(3) {
+  left: 75%;
+}
+
+:root[data-theme="night"] .seams span {
+  background: linear-gradient(180deg, var(--red), transparent 85%);
+  opacity: 0.45;
+}
+
+:root[data-theme="night"] .seams span:nth-child(2) {
+  background: linear-gradient(180deg, var(--cyan), transparent 85%);
+}
+
+h2 {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.9);
+}
+
+h2 em {
+  font-style: normal;
+  font-weight: 400;
+}
+
+.side-note {
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  letter-spacing: 0.2em;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+:root[data-theme="night"] h2 {
+  font-family: var(--font-gothic);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+
+:root[data-theme="night"] h2 em {
+  color: var(--red);
+  font-weight: 400;
+}
+
+:root[data-theme="night"] .contact-lead::before {
+  color: var(--red);
+  content: "> ";
+  content: "> " / "";
+  letter-spacing: 0;
+}
+
+/* 7. Bio: messenger window ================================================= */
+/* A classic desktop-messenger conversation window: title bar, title header
+   with presence + personal message, chat log, display pictures, a compose box
+   with a working nudge and winks (no fake controls), and a status bar.
+   Day: pastel glass with rounded corners. Night: ruled terminal. */
+
+/* Full .shell width, so it lines up with the hero panel and the portfolio grid */
+.msn {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  -webkit-backdrop-filter: var(--panel-blur);
+  backdrop-filter: var(--panel-blur);
+}
+
+/* Title bar */
+.msn-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+}
+
+.msn-app {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+
+.msn-app svg {
+  width: 100%;
+  height: 100%;
+}
+
+.msn-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Header: display name (the section heading) as the title, then presence + personal message */
+.msn-to {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.msn-to h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  line-height: 1;
+}
+
+.msn-presence {
+  margin-top: 14px; /* clears the descenders in the title (the j in "just") */
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+}
+
+.msn-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 2px;
+  border-radius: 50%;
+  background: #7cc49a;
+  vertical-align: 0.05em;
+}
+
+.msn-psm {
+  font-style: italic;
+}
+
+.msn-psm::before {
+  content: "♫ ";
+  content: "♫ " / "";
+  font-style: normal;
+}
+
+/* Body: a 2x2 grid, so each display picture sits beside its own box */
+.msn-body {
+  display: grid;
+  grid-template-areas:
+    "log them"
+    "compose you";
+  grid-template-columns: minmax(0, 1fr) 168px;
+  gap: 14px;
+  align-items: start;
+  padding: 14px;
+}
+
+.msn-log {
+  grid-area: log;
+  min-height: 16rem;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  list-style: none;
+}
+
+.msn-line + .msn-line {
+  margin-top: 12px;
+}
+
+.msn-says {
+  display: block;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+.msn-line p {
+  max-width: 40rem;
+  margin: 2px 0 0 14px;
+}
+
+.msn-me .msn-says {
+  color: var(--accent);
+}
+
+.msn-system {
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  font-style: italic;
+}
+
+/* Compose: nudge + winks, then a note instead of a reply box */
+.msn-compose {
+  grid-area: compose;
+  border: 1px solid var(--line);
+}
+
+.msn-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.msn-action {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  cursor: var(--cur-hover);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.msn-action:hover {
+  background: var(--hover-bg, #fff);
+  color: var(--hover-ink, var(--ink));
+}
+
+.msn-action:disabled {
+  opacity: 0.6;
+  cursor: var(--cur-disabled);
+}
+
+.msn-reply {
+  margin: 0;
+  padding: 16px 14px;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+.msn-reply a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+/* Display pictures */
+.msn-pic {
+  margin: 0;
+}
+
+.msn-pic-them {
+  grid-area: them;
+}
+
+.msn-pic-you {
+  grid-area: you;
+}
+
+/* Two-column layout: the compose box stretches to the height of the "you"
+   picture beside it. (The single-column block below stacks them instead.) */
+@media (min-width: 861px) {
+  .msn-compose {
+    align-self: stretch;
+  }
+}
+
+.msn-pic-glyph {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--line);
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.msn-pic-you .msn-pic-glyph {
+  font-size: 2.5rem;
+}
+
+/* Photo display pictures fill the frame; the frame keeps its border and radius. */
+.msn-pic-glyph {
+  overflow: hidden;
+}
+
+.msn-pic-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.msn-pic figcaption {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  text-align: right;
+}
+
+/* Status bar */
+.msn-status {
+  padding: 6px 14px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+.msn-typing i {
+  font-style: normal;
+  animation: msn-typing 1.2s infinite;
+}
+
+.msn-typing i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.msn-typing i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes msn-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.2;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+/* Nudge: shake the whole window */
+.msn.is-nudged {
+  animation: msn-nudge 0.6s steps(12);
+}
+
+@keyframes msn-nudge {
+  0%,
+  100% {
+    transform: none;
+  }
+  10%,
+  50%,
+  90% {
+    transform: translate(-6px, 2px);
+  }
+  30%,
+  70% {
+    transform: translate(6px, -2px);
+  }
+}
+
+/* Winks: a full-screen overlay (built by src/js/sections/msn.js, hidden from
+   screen readers, never catches clicks) and a Skip button while one plays. */
+.wink-overlay {
+  --wink-1: #b9a3ff;
+  --wink-2: #ff9cc6;
+  --wink-3: #ffc98f;
+  --wink-tint: rgba(247, 243, 238, 0.6);
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  overflow: hidden;
+  background: var(--wink-tint);
+  pointer-events: none;
+}
+
+:root[data-theme="night"] .wink-overlay {
+  --wink-1: #e8e4ee;
+  --wink-2: var(--red);
+  --wink-3: var(--cyan);
+  --wink-tint: rgba(7, 6, 10, 0.65);
+}
+
+.wink-overlay > * {
+  position: absolute;
+}
+
+.wink-flyer {
+  top: 100%;
+  width: 72px;
+  height: 72px;
+}
+
+.wink-emoji {
+  top: 100%;
+  font-size: 56px;
+  line-height: 1;
+}
+
+.wink-moth {
+  filter: drop-shadow(-2px 0 var(--red)) drop-shadow(2px 0 var(--cyan));
+}
+
+.wink-moon {
+  top: 50%;
+  left: 50%;
+  width: 220px;
+  height: 220px;
+  margin: -110px 0 0 -110px;
+}
+
+.wink-star {
+  width: 32px;
+  height: 32px;
+}
+
+.wink-skip {
+  position: fixed;
+  z-index: 91;
+  top: calc(84px + var(--announce-h)); /* keeps its place below the header */
+  right: 20px;
+  background: var(--bg);
+}
+
+.wink-skip[hidden] {
+  display: none;
+}
+
+/* Day skin: pastel glass, rounded like the cards */
+:root:not([data-theme="night"]) .msn {
+  border-color: var(--card-edge);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 20px 60px -30px rgba(160, 120, 100, 0.35);
+}
+
+:root:not([data-theme="night"]) .msn-titlebar {
+  border: 0;
+  background: linear-gradient(90deg, #f9c9d4, #fbd9bd, #fbf1b8, #d3f3d2, #c6e6fb, #dcd0f7);
+}
+
+:root:not([data-theme="night"]) .msn-to,
+:root:not([data-theme="night"]) .msn-tools,
+:root:not([data-theme="night"]) .msn-status {
+  border-color: var(--line-soft);
+}
+
+:root:not([data-theme="night"]) .msn-log,
+:root:not([data-theme="night"]) .msn-compose {
+  border-color: var(--line-soft);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+:root:not([data-theme="night"]) .msn-action {
+  border-color: var(--line-soft);
+  border-radius: 999px;
+}
+
+:root:not([data-theme="night"]) .msn-pic-glyph {
+  border: 3px solid #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px -14px rgba(160, 120, 100, 0.6);
+  color: var(--title-ink);
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.95);
+  background:
+    radial-gradient(ellipse at 40% 30%, #fff 0%, transparent 55%),
+    linear-gradient(170deg, #f1e7fb, #fde9e0 55%, #e2f3f1);
+}
+
+:root:not([data-theme="night"]) .msn-pic-you .msn-pic-glyph {
+  background:
+    radial-gradient(ellipse at 40% 30%, #fff 0%, transparent 55%),
+    linear-gradient(200deg, #e3ecfb, #f7e8f1 50%, #fdf3dc);
+}
+
+/* Night skin: terminal chrome, red/cyan accents, static-noise pictures */
+:root[data-theme="night"] .msn-titlebar {
+  color: var(--ink-soft);
+}
+
+:root[data-theme="night"] .msn-app {
+  color: var(--red);
+}
+
+:root[data-theme="night"] .msn-dot {
+  background: var(--cyan);
+}
+
+:root[data-theme="night"] .msn-me .msn-says {
+  color: var(--red);
+}
+
+:root[data-theme="night"] .msn-line p::before {
+  color: var(--ink-soft);
+  content: "> ";
+  content: "> " / "";
+}
+
+:root[data-theme="night"] .msn-action {
+  color: var(--cyan);
+}
+
+:root[data-theme="night"] .msn-reply a {
+  color: var(--red);
+}
+
+:root[data-theme="night"] .msn-action:hover {
+  background: var(--cyan);
+  color: #000;
+}
+
+:root[data-theme="night"] .msn-pic-glyph {
+  background:
+    repeating-linear-gradient(45deg, #1a1920 0 1px, transparent 1px 7px),
+    #0b0a10;
+  color: var(--red);
+}
+
+:root[data-theme="night"] .msn-pic-you .msn-pic-glyph {
+  color: var(--ink-soft);
+}
+
+/* 7b. Cookie corner ======================================================= */
+/* A bitten cookie with a "0" badge, fixed bottom-left on every page with JS
+   (src/js/sections/cookie.js reveals it). A one-time peek and a short,
+   non-modal policy pop up above it. Never blocks anything: the corner itself
+   lets clicks through; only the cookie and the open cards take them. */
+.cookie-corner {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  left: calc(20px + env(safe-area-inset-left, 0px));
+  z-index: 20;
+  width: 56px;
+  height: 56px;
+  pointer-events: none;
+}
+
+.cookie-corner > *,
+.cookie-corner [role="status"] > * {
+  pointer-events: auto;
+}
+
+.cookie-jar {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 12px 32px -12px rgba(118, 103, 96, 0.45);
+  cursor: var(--cur-hover);
+}
+
+.cookie-jar[hidden],
+.cookie-card[hidden] {
+  display: none;
+}
+
+.cookie-jar svg {
+  width: 38px;
+  height: 38px;
+}
+
+.cookie-zero {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--bg);
+  font: 700 12px/22px var(--font-mono);
+  text-align: center;
+}
+
+.cookie-card {
+  position: absolute;
+  bottom: 76px;
+  left: 0;
+  width: min(340px, calc(100vw - 40px));
+  padding: 18px 20px;
+  border: 1px solid var(--card-edge);
+  border-radius: 20px;
+  background: var(--bg);
+  box-shadow: 0 20px 60px -24px rgba(118, 103, 96, 0.5);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  animation: cookie-peek 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  transform-origin: bottom left;
+}
+
+@keyframes cookie-peek {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+  }
+}
+
+.cookie-x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  font: 400 18px var(--font-mono);
+  cursor: var(--cur-hover);
+}
+
+.cookie-title {
+  margin: 0 36px 8px 0;
+  color: var(--title-ink, var(--ink));
+  font: 400 24px/1.1 var(--font-coquette);
+  letter-spacing: 0;
+  text-shadow: none;
+}
+
+.cookie-eyebrow {
+  margin: 0 36px 0 0;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cookie-policy .cookie-title {
+  margin-top: 8px;
+}
+
+.cookie-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.cookie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+.cookie-btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid rgba(120, 100, 90, 0.3);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: 700 var(--text-xs) var(--font-mono);
+  letter-spacing: 0.04em;
+  cursor: var(--cur-hover);
+}
+
+.cookie-btn:hover {
+  border-color: var(--accent);
+}
+
+.cookie-rows {
+  margin: 0 0 12px;
+}
+
+.cookie-rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: var(--text-xs);
+}
+
+.cookie-rows dd {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Night: square terminal cards, red buttons, gothic titles */
+:root[data-theme="night"] .cookie-jar,
+:root[data-theme="night"] .cookie-card,
+:root[data-theme="night"] .cookie-btn,
+:root[data-theme="night"] .cookie-x {
+  border-radius: 2px;
+}
+
+:root[data-theme="night"] .cookie-jar,
+:root[data-theme="night"] .cookie-card {
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+:root[data-theme="night"] .cookie-title {
+  color: var(--ink);
+  font: 400 28px/1 var(--font-gothic);
+}
+
+:root[data-theme="night"] .cookie-btn {
+  border-color: var(--red);
+  background: var(--bg);
+}
+
+/* View source button: same corner, same size as the cookie. src/js/fold-swap.js
+   swaps the two (data-fold on <html>): the cookie at the top of the page, the
+   </> once you scroll down. The one going away slides out the bottom of the
+   viewport, then the other slides up. With motion off they just swap. */
+.source-fab {
+  display: grid;
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  left: calc(20px + env(safe-area-inset-left, 0px));
+  z-index: 20;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 12px 32px -12px rgba(118, 103, 96, 0.45);
+  color: var(--ink);
+}
+
+.source-fab[hidden] {
+  display: none;
+}
+
+.source-fab svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.source-fab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.source-fab[aria-pressed="true"] {
+  border-color: var(--vs-label-bg, var(--accent));
+  background: var(--vs-label-bg, var(--accent));
+  color: var(--vs-label-ink, var(--bg));
+}
+
+:root[data-theme="night"] .source-fab {
+  border-radius: 2px;
+  box-shadow: none;
+  color: var(--cyan);
+}
+
+:root[data-theme="night"] .source-fab:hover {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  color: #000;
+}
+
+/* Tucked away: below the bottom edge (past the phone's button bar too), then hidden. */
+.cookie-corner,
+.source-fab {
+  --tuck: translateY(calc(100% + 120px + env(safe-area-inset-bottom, 0px)));
+  transition:
+    transform 0.5s var(--ease-out) 0.18s,
+    visibility 0s linear 0s;
+}
+
+:root[data-fold="below"] .cookie-corner,
+:root:not([data-fold="below"]) .source-fab {
+  visibility: hidden;
+  transform: var(--tuck);
+  transition:
+    transform 0.4s cubic-bezier(0.5, 0, 0.75, 0),
+    visibility 0s linear 0.4s;
+}
+
+@media (max-width: 700px) {
+  /* Phones: sit above the bottom button bar, and line up with the ☰ menu's icon
+     (both start at the page gutter). */
+  .cookie-corner,
+  .source-fab {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    left: var(--gutter);
+  }
+}
+
+/* 7c. Artsy: My Pictures folder ========================================== */
+/* A folder window of thumbnails (links to the full picture, so it works
+   without JS). src/js/sections/pictures.js adds select / open and a viewer
+   with Back, Previous, Next, Rotate and Slideshow. */
+.pics {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  -webkit-backdrop-filter: var(--panel-blur);
+  backdrop-filter: var(--panel-blur);
+}
+
+/* Sized like a desktop Finder window, not a sidebar widget: the grid scrolls
+   inside it, so the thumbnails keep their size on wide screens. */
+.pics {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(460px, 68vh, 700px);
+}
+
+.pics-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pics-app {
+  display: inline-grid;
+  width: 22px;
+  height: 18px;
+  color: var(--accent);
+}
+
+.pics-title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pics-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+.pics-hint-touch,
+.pics-hint-swipe {
+  display: none;
+}
+
+@media (hover: none) {
+  .pics-hint-mouse {
+    display: none;
+  }
+
+  .pics-hint-touch {
+    display: inline;
+  }
+}
+
+/* Folder list: a chip row above the grid on phones, a sidebar from 861px up */
+.pics-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.pics-folders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px 0;
+}
+
+.pics-folders[hidden] {
+  display: none;
+}
+
+.pics-folder {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid rgba(120, 100, 90, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 700 var(--text-xs) var(--font-mono);
+  letter-spacing: 0.02em;
+  cursor: var(--cur-hover);
+}
+
+.pics-folder[hidden] {
+  display: none;
+}
+
+.pics-folder:hover {
+  border-color: var(--accent);
+}
+
+.pics-folder[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+@media (min-width: 861px) {
+  .pics-body {
+    flex-direction: row;
+  }
+
+  .pics-folders {
+    flex: 0 0 210px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    padding: 20px 0 20px 20px;
+  }
+
+  .pics-folder {
+    border-radius: 12px;
+    text-align: left;
+  }
+}
+
+:root[data-theme="night"] .pics-folder {
+  border-color: var(--red);
+  border-radius: 2px;
+}
+
+:root[data-theme="night"] .pics-folder[aria-pressed="true"] {
+  background: var(--red);
+  color: #000;
+}
+
+.pics-caption .pics-caption-line {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink);
+}
+
+.pics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  align-content: start;
+  flex: 1;
+  gap: 18px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 20px;
+  overflow: auto;
+  list-style: none;
+}
+
+.pics-body[hidden],
+.pics-grid[hidden],
+.pics-viewer[hidden],
+[data-pics-count][hidden] {
+  display: none;
+}
+
+.pics-thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 14px;
+  color: var(--ink);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.pics-thumb:hover,
+.pics-thumb.is-selected {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.pics-thumb.is-selected {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.pics-img {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 5 / 3;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.pics-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Captions slide up on hover and keyboard focus, and stay on the selected picture */
+.pics-cap {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 1.4;
+  /* two lines on the tile; the viewer shows the whole caption */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.pics-thumb:hover .pics-cap,
+.pics-thumb:focus-visible .pics-cap,
+.pics-thumb.is-selected .pics-cap {
+  opacity: 1;
+  transform: none;
+}
+
+.pics-name {
+  overflow-wrap: anywhere;
+}
+
+/* Faded like a hidden system file. Only the picture fades, so the filename keeps its contrast. */
+.pics-cursed .pics-img {
+  opacity: 0.45;
+}
+
+.pics-cursed .pics-name {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.pics-cursed .pics-img {
+  border-style: dashed;
+}
+
+/* Viewer */
+.pics-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 20px 20px;
+  outline: none;
+}
+
+.pics-stage {
+  display: grid;
+  height: min(66vh, 620px);
+  place-items: center;
+  overflow: hidden;
+}
+
+.pics-stage img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(66vh, 620px);
+  border-radius: 12px;
+  transition: transform 0.4s ease;
+}
+
+.pics-caption {
+  margin: 0;
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+.pics-caption span {
+  color: var(--ink-soft);
+}
+
+.pics-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pics-btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid rgba(120, 100, 90, 0.3);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: 700 var(--text-xs) var(--font-mono);
+  letter-spacing: 0.04em;
+  cursor: var(--cur-hover);
+}
+
+.pics-btn:hover {
+  border-color: var(--accent);
+}
+
+.pics-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Day skin: pastel glass like the messenger */
+:root:not([data-theme="night"]) .pics {
+  border-color: var(--card-edge);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 20px 60px -30px rgba(160, 120, 100, 0.35);
+}
+
+:root:not([data-theme="night"]) .pics-titlebar {
+  border: 0;
+  background: linear-gradient(90deg, #f9c9d4, #fbd9bd, #fbf1b8, #d3f3d2, #c6e6fb, #dcd0f7);
+}
+
+:root:not([data-theme="night"]) .pics-status {
+  border-color: var(--line-soft);
+}
+
+/* Night skin: terminal squares, cyan captions */
+:root[data-theme="night"] .pics-app {
+  color: var(--red);
+}
+
+:root[data-theme="night"] .pics-title {
+  color: var(--ink-soft);
+}
+
+:root[data-theme="night"] .pics-thumb,
+:root[data-theme="night"] .pics-img,
+:root[data-theme="night"] .pics-stage img,
+:root[data-theme="night"] .pics-btn {
+  border-radius: 2px;
+}
+
+:root[data-theme="night"] .pics-thumb:hover,
+:root[data-theme="night"] .pics-thumb.is-selected {
+  background: var(--card);
+}
+
+:root[data-theme="night"] .pics-cap {
+  background: var(--bg);
+  color: var(--cyan);
+}
+
+:root[data-theme="night"] .pics-btn {
+  border-color: var(--red);
+  background: var(--bg);
+}
+
+:root[data-theme="night"] .pics-btn[aria-pressed="true"] {
+  background: var(--red);
+  color: #000;
+}
+
+@media (max-width: 860px) {
+  .pics-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .pics-stage,
+  .pics-stage img {
+    height: auto;
+    max-height: 50vh;
+  }
+}
+
+/* Phones: one picture at a time, swiped sideways. It is a plain scroll-snap
+   strip, so swiping works without JS; pictures.js adds Previous / Next and the
+   position. The whole picture shows (no crop), with its name, place and caption
+   underneath. The breakpoint matches PHONE in pictures.js and the <source>
+   media in index.html. */
+@media (max-width: 700px) {
+  .pics-hint-mouse,
+  .pics-hint-touch {
+    display: none;
+  }
+
+  .pics-hint-swipe {
+    display: inline;
+  }
+
+  .pics-grid {
+    display: flex;
+    flex: none;
+    gap: 12px;
+    padding: 16px;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .pics-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Narrower than the window, so the next picture peeks in */
+  .pics-grid > li:not([hidden]) {
+    flex: 0 0 90%;
+    min-width: 0;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .pics-thumb,
+  .pics-thumb:hover,
+  .pics-thumb.is-selected,
+  :root[data-theme="night"] .pics-thumb:hover {
+    gap: 4px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .pics-img {
+    display: contents;
+  }
+
+  .pics-img picture {
+    position: relative;
+    max-height: 56svh;
+    margin-bottom: 8px;
+    aspect-ratio: 3 / 4;
+  }
+
+  .pics-img img {
+    position: absolute;
+    inset: 0;
+    object-fit: contain;
+  }
+
+  .pics-name,
+  .pics-thumb::after {
+    order: 1;
+    font-size: var(--text-xs);
+  }
+
+  .pics-name {
+    font-weight: 700;
+  }
+
+  /* The place, which the viewer shows on larger screens */
+  .pics-thumb:not([data-where=""])::after {
+    content: attr(data-where);
+    color: var(--ink-soft);
+  }
+
+  .pics-cap,
+  :root[data-theme="night"] .pics-cap {
+    position: static;
+    display: block;
+    order: 2;
+    padding: 0;
+    background: none;
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 1;
+    transform: none;
+  }
+
+  .pics-cursed .pics-img picture {
+    opacity: 0.45;
+  }
+
+  .pics-flip:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding: 0 16px 16px;
+  }
+
+  .pics-flip-at {
+    margin: 0;
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+}
+
+/* 7c2. Artsy: LFG =========================================================== */
+/* Looking For Group: one party card per project (A's layout from the LFG canvas)
+   with arcade copy. Stage cards are glass by day and flat slabs by night.
+   Status is always in words; the level pips are decoration beside the word. */
+.lfg {
+  display: grid;
+  gap: 20px;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.lfg-head {
+  display: grid;
+  gap: 8px;
+}
+
+.lfg-kicker,
+.lfg-coin,
+.lfg-chip,
+.lfg-level,
+.lfg-state,
+.lfg-av,
+.lfg-select-title,
+.lfg-vs-players,
+.lfg-vs-count {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lfg-kicker {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+.lfg-title {
+  display: flex;
+  align-items: center;
+  gap: 0.12em;
+  margin: 0;
+  color: var(--title-ink);
+  font: 400 clamp(5.5rem, 22vw, 8rem) / 0.9 var(--font-coquette);
+}
+
+.lfg-fire {
+  font-size: 0.6em;
+}
+
+.lfg-tap {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: var(--cur-hover);
+}
+
+.lfg-tap:focus-visible,
+.lfg-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.lfg-intro {
+  max-width: 46ch;
+  margin: 0;
+  font: 400 16px/1.55 var(--font-display);
+}
+
+.lfg-coin {
+  margin: 4px 0 0;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.lfg-caret {
+  animation: lfg-blink 1.2s steps(2) infinite;
+}
+
+@keyframes lfg-blink {
+  50% {
+    color: transparent;
+  }
+}
+
+:root[data-motion="off"] .lfg-caret {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="on"]) .lfg-caret {
+    animation: none;
+  }
+}
+
+.lfg-stages {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lfg-stage {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--card-edge);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 20px 60px -30px rgba(160, 120, 100, 0.35);
+  -webkit-backdrop-filter: var(--panel-blur);
+  backdrop-filter: var(--panel-blur);
+}
+
+.lfg-stage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.lfg-stage-name {
+  margin: 0;
+  color: var(--title-ink);
+  font: 500 22px/28px var(--font-display);
+}
+
+.lfg-chip {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-size: var(--text-xs);
+}
+
+.lfg-level {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: var(--text-xs);
+}
+
+.lfg-pips {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.lfg-pips i {
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+.lfg-pips[data-level="1"] i:nth-child(-n + 1),
+.lfg-pips[data-level="2"] i:nth-child(-n + 2),
+.lfg-pips[data-level="3"] i:nth-child(-n + 3),
+.lfg-pips[data-level="4"] i:nth-child(-n + 4),
+.lfg-pips[data-level="5"] i {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.lfg-slots {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lfg-slot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lfg-av {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  border: 2px dashed var(--ink-soft);
+  border-radius: 50%;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  letter-spacing: 0;
+}
+
+.lfg-p1 .lfg-av {
+  border: 0;
+  background: #ff9cc6;
+  color: #2a0f1a;
+}
+
+.lfg-who {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.lfg-who b {
+  font: 500 16px/1.4 var(--font-display);
+}
+
+.lfg-who span {
+  color: var(--ink-soft);
+  font: var(--text-xs) / 1.4 var(--font-mono);
+}
+
+.lfg-state {
+  font-size: var(--text-xs);
+}
+
+.lfg-open {
+  color: var(--accent);
+}
+
+.lfg-meta {
+  margin: 0;
+  color: var(--ink-soft);
+  font: var(--text-xs) / 1.55 var(--font-mono);
+}
+
+.lfg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 700 14px/1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-decoration: none;
+  cursor: var(--cur-hover);
+}
+
+.lfg-start,
+.lfg-join {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  text-transform: uppercase;
+}
+
+.lfg-play {
+  display: grid;
+}
+
+.lfg-select,
+.lfg-vs {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.lfg-select-title {
+  margin: 0;
+  font-size: var(--text-xs);
+}
+
+.lfg-pick {
+  justify-content: flex-start;
+  border-color: var(--ink);
+  text-align: left;
+}
+
+.lfg-back {
+  border-color: transparent;
+  text-decoration: underline;
+}
+
+.lfg-vs p {
+  margin: 0;
+}
+
+.lfg-vs-players {
+  font-size: 15px;
+}
+
+.lfg-vs-role,
+.lfg-note {
+  color: var(--ink-soft);
+  font: var(--text-xs) / 1.55 var(--font-mono);
+}
+
+.lfg-vs-hype {
+  color: var(--title-ink);
+  font: 400 clamp(2.25rem, 10vw, 2.75rem) / 1 var(--font-coquette);
+}
+
+.lfg-vs-count {
+  font-size: 14px;
+}
+
+.lfg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lfg-foot {
+  margin: 0;
+  color: var(--ink-soft);
+  font: var(--text-xs) / 1.55 var(--font-mono);
+}
+
+/* Desktop: full width. The header becomes a marquee row (title left, pitch and
+   coin line right) and the stages sit two by two, each card stretched to its
+   row so the Press start buttons line up along the bottom. */
+@media (min-width: 861px) {
+  .lfg {
+    gap: 28px;
+  }
+
+  .lfg-head {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "kicker kicker"
+      "title intro"
+      "title coin";
+    column-gap: clamp(24px, 4vw, 56px);
+    align-items: end;
+  }
+
+  .lfg-kicker {
+    grid-area: kicker;
+  }
+
+  .lfg-title {
+    grid-area: title;
+    font-size: clamp(8rem, 13vw, 11rem);
+  }
+
+  .lfg-intro {
+    grid-area: intro;
+    font-size: 18px;
+  }
+
+  .lfg-coin {
+    grid-area: coin;
+    align-self: start;
+  }
+
+  .lfg-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .lfg-slots {
+    align-content: start;
+  }
+
+  .lfg-stage {
+    grid-template-rows: auto auto 1fr auto auto;
+    padding: 20px;
+  }
+
+  .lfg-stage-name {
+    font-size: 26px;
+    line-height: 32px;
+  }
+}
+
+/* Night: brutalist slabs, Pirata One with the red/cyan split. */
+:root[data-theme="night"] .lfg-title,
+:root[data-theme="night"] .lfg-vs-hype {
+  color: var(--ink);
+  font-family: var(--font-gothic);
+  text-shadow: 3px 0 var(--red), -3px 0 var(--cyan);
+}
+
+:root[data-theme="night"] .lfg-stage,
+:root[data-theme="night"] .lfg-select,
+:root[data-theme="night"] .lfg-vs,
+:root[data-theme="night"] .lfg-btn,
+:root[data-theme="night"] .lfg-av,
+:root[data-theme="night"] .lfg-pips i {
+  border-radius: 0;
+}
+
+:root[data-theme="night"] .lfg-vs-hype {
+  text-shadow: 2px 0 var(--red), -2px 0 var(--cyan);
+}
+
+:root[data-theme="night"] .lfg-stage {
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+:root[data-theme="night"] .lfg-stage-name {
+  color: var(--ink);
+}
+
+/* 7d. Fartsy: Dream Blunt Rotation ======================================= */
+/* A 3x3 table: chibimuere hosts the middle seat, eight guests sit around it
+   in passing order. src/js/sections/rotation.js moves the joint and fills
+   the speech bubble (smoke by day, a typed terminal line by night). */
+.rot {
+  --rot-gap: 12px;
+  --rot-cols: minmax(0, 420px) minmax(0, 1fr); /* shared by the header and the body so they line up */
+  --rot-col-gap: 28px;
+  --rot-tail: 14px; /* the bubble's speech tail; the controls get the same inset */
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Same two columns as .rot-body: title over the table, controls over the bubble. */
+.rot-head {
+  display: grid;
+  grid-template-columns: var(--rot-cols);
+  align-items: end;
+  gap: 16px var(--rot-col-gap);
+  margin-bottom: 24px;
+}
+
+.rot-title {
+  margin: 0;
+  font: 400 clamp(1.6rem, 3vw, 2rem) / 1.1 var(--font-coquette);
+  color: var(--title-ink, var(--ink));
+}
+
+.rot-intro {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+.rot-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-left: var(--rot-tail); /* left edge matches the bubble's box, not its tail */
+}
+
+.rot-controls[hidden],
+.rot-bubble[hidden],
+.rot-token[hidden] {
+  display: none;
+}
+
+.rot-btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid rgba(120, 100, 90, 0.3);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: 700 var(--text-xs) var(--font-mono);
+  letter-spacing: 0.04em;
+  cursor: var(--cur-hover);
+}
+
+.rot-btn:hover {
+  border-color: var(--accent);
+}
+
+.rot-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.rot-body {
+  display: grid;
+  grid-template-columns: var(--rot-cols);
+  gap: var(--rot-col-gap);
+  align-items: start;
+}
+
+.rot-table {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.rot-circle {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: var(--rot-gap);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Passing order runs clockwise from the top left; the middle is the host's. */
+.rot-circle > :nth-child(1) { grid-area: 1 / 1; }
+.rot-circle > :nth-child(2) { grid-area: 1 / 2; }
+.rot-circle > :nth-child(3) { grid-area: 1 / 3; }
+.rot-circle > :nth-child(4) { grid-area: 2 / 3; }
+.rot-circle > :nth-child(5) { grid-area: 3 / 3; }
+.rot-circle > :nth-child(6) { grid-area: 3 / 2; }
+.rot-circle > :nth-child(7) { grid-area: 3 / 1; }
+.rot-circle > :nth-child(8) { grid-area: 2 / 1; }
+
+.rot-seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--panel);
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+
+.rot-seat.is-holding {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* Easter egg: every seat is a button (added by rotation.js) that snatches the
+   joint out of turn. It covers the whole seat; the seat shows hover and focus. */
+.rot-seat {
+  position: relative;
+}
+
+.rot-grab {
+  position: absolute;
+  inset: -1px;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+}
+
+.rot-grab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.rot-seat:has(.rot-grab:hover):not(.is-holding) {
+  border-color: var(--accent);
+  border-style: dashed;
+}
+
+.rot-scold {
+  margin-top: 12px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rot-scold::before {
+  content: "🚨 ";
+  content: "🚨 " / "";
+}
+
+.rot-scold[hidden],
+.rot-broken[hidden] {
+  display: none;
+}
+
+.rot-broken {
+  width: fit-content;
+  margin: 14px 0 0;
+  padding: 4px 12px;
+  border: 1px dashed var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font: 700 var(--text-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.rot[data-broken] .rot-token {
+  filter: saturate(1.6);
+}
+
+:root[data-theme="night"] .rot-broken {
+  border-radius: 2px;
+  border-style: solid;
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+}
+
+:root[data-theme="night"] .rot-scold::before {
+  content: "!! ";
+  content: "!! " / "";
+}
+
+.rot-host {
+  position: absolute;
+  top: calc((100% - 2 * var(--rot-gap)) / 3 + var(--rot-gap));
+  left: calc((100% - 2 * var(--rot-gap)) / 3 + var(--rot-gap));
+  width: calc((100% - 2 * var(--rot-gap)) / 3);
+  height: calc((100% - 2 * var(--rot-gap)) / 3);
+  margin: 0;
+  border: 2px dashed var(--accent);
+}
+
+.rot-avatar {
+  display: grid;
+  width: clamp(36px, 8vw, 60px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: linear-gradient(160deg, #ece2ff, #ffe0ec 60%, #ffeedd);
+  font-size: clamp(1.1rem, 3vw, 1.7rem);
+  line-height: 1;
+}
+
+/* The host seat wears a photo: clipped to the seat's circle (square in night). */
+.rot-avatar-photo {
+  overflow: hidden;
+  background: #ffe600;
+}
+
+.rot-avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rot-name {
+  overflow-wrap: anywhere;
+}
+
+/* The joint: moved onto the holder's seat by rotation.js */
+.rot-token {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.rot-token svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--ink);
+}
+
+.rot-token circle {
+  fill: var(--accent);
+}
+
+.rot-token i {
+  position: absolute;
+  top: 4px;
+  left: 32px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  opacity: 0;
+  animation: rot-puff 2s ease-out infinite;
+}
+
+.rot-token i:nth-of-type(2) {
+  left: 30px;
+  animation-delay: 0.7s;
+}
+
+.rot-token i:nth-of-type(3) {
+  top: 2px;
+  left: 34px;
+  animation-delay: 1.4s;
+}
+
+@keyframes rot-puff {
+  0% {
+    opacity: 0.7;
+    transform: translate(0, 0) scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-6px, -30px) scale(1.8);
+  }
+}
+
+/* The speech bubble follows the holder's row */
+.rot-bubble {
+  position: relative;
+  max-width: 400px;
+  margin-left: var(--rot-tail);
+  padding: 22px 24px;
+  border: 1px solid #fff;
+  border-radius: 36px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 0 0 10px rgba(255, 255, 255, 0.35),
+    0 0 40px 18px rgba(255, 255, 255, 0.55);
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.rot-bubble::before {
+  position: absolute;
+  top: 34px;
+  left: -14px;
+  border: 14px solid transparent;
+  border-left: 0;
+  border-right-color: #fff;
+  content: "";
+}
+
+.rot-holder {
+  margin-bottom: 10px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rot-question {
+  color: var(--ink);
+  font: 400 clamp(1.15rem, 2.2vw, 1.5rem) / 1.25 var(--font-coquette);
+}
+
+.rot-tag {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 11px;
+}
+
+/* Night: square seats, a terminal bubble, gothic headings */
+:root[data-theme="night"] .rot-title {
+  color: var(--ink);
+  font-family: var(--font-gothic);
+}
+
+:root[data-theme="night"] .rot-seat,
+:root[data-theme="night"] .rot-avatar,
+:root[data-theme="night"] .rot-btn,
+:root[data-theme="night"] .rot-tag {
+  border-radius: 2px;
+}
+
+:root[data-theme="night"] .rot-avatar {
+  background: repeating-linear-gradient(135deg, #1a1620 0 1px, transparent 1px 12px), #0b0a10;
+}
+
+:root[data-theme="night"] .rot-host {
+  border-color: var(--cyan);
+}
+
+:root[data-theme="night"] .rot-btn {
+  border-color: var(--red);
+  background: var(--bg);
+}
+
+:root[data-theme="night"] .rot-btn[aria-pressed="true"] {
+  background: var(--red);
+  color: #000;
+}
+
+:root[data-theme="night"] .rot-bubble {
+  border-color: var(--cyan);
+  border-radius: 2px;
+  background: var(--bg);
+  box-shadow: none;
+}
+
+:root[data-theme="night"] .rot-bubble::before {
+  border-right-color: var(--cyan);
+}
+
+:root[data-theme="night"] .rot-question {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+}
+
+:root[data-theme="night"] .rot-question::before {
+  color: var(--red);
+  content: "> ";
+  content: "> " / "";
+}
+
+/* Desktop only: the bubble spans its whole column, out to the container's right edge,
+   and the question is set at headline scale. Phones keep the notification card below. */
+@media (min-width: 761px) {
+  .rot-bubble {
+    max-width: none;
+    padding: clamp(24px, 3vw, 40px) clamp(28px, 3.5vw, 48px);
+    border-radius: 48px;
+  }
+
+  .rot-bubble::before {
+    top: 48px;
+  }
+
+  .rot-holder {
+    margin-bottom: 14px;
+    font-size: 12px;
+  }
+
+  .rot-question {
+    font-size: clamp(2.25rem, 3.8vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .rot-tag {
+    margin-top: 20px;
+    font-size: 13px;
+  }
+
+  /* Night's mono face runs wider, so it gets a smaller headline size. */
+  :root[data-theme="night"] .rot-bubble {
+    border-radius: 2px;
+  }
+
+  :root[data-theme="night"] .rot-question {
+    font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+    letter-spacing: -0.03em;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Phones and small tablets: the bubble sits under the table and stops following rows. */
+  .rot {
+    --rot-cols: minmax(0, 1fr);
+    --rot-tail: 0px;
+  }
+
+  .rot-table {
+    width: min(100%, 420px);
+  }
+
+  .rot-bubble {
+    transform: none !important;
+  }
+
+  .rot-bubble::before {
+    display: none;
+  }
+
+  /* Mobile-app mode ------------------------------------------------------
+     Controls become a segmented dock (big thumb targets), seats become
+     home-screen app icons, and the bubble reads like a notification card.
+     Markup and tab order are unchanged; this is all presentation. */
+  .rot-head {
+    margin-bottom: 16px;
+  }
+
+  .rot-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #fff;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 6px 24px rgba(110, 63, 82, 0.12);
+  }
+
+  .rot-btn {
+    min-height: 52px;
+    padding: 0 12px;
+    border: 2px solid transparent;
+    border-radius: 18px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* Primary action: filled. Auto-pass stays a quiet tile until it's switched on. */
+  .rot-btn[data-rot-pass] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .rot-seat {
+    gap: 6px;
+    padding: 10px 6px 8px;
+    border-color: transparent;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.45);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .rot-seat.is-holding {
+    border-color: var(--accent);
+  }
+
+  /* App-icon squircle instead of a circle. */
+  .rot-avatar {
+    width: clamp(46px, 14vw, 58px);
+    border: 0;
+    border-radius: 24%;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 4px 10px rgba(110, 63, 82, 0.18);
+    font-size: clamp(1.4rem, 6.5vw, 1.8rem);
+  }
+
+  .rot-name {
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .rot-bubble {
+    max-width: none;
+    border-radius: 28px;
+    padding: 18px 20px;
+    box-shadow:
+      0 0 0 6px rgba(255, 255, 255, 0.35),
+      0 10px 30px rgba(110, 63, 82, 0.14);
+  }
+
+  /* Press feedback like a native tap, only for people who allow motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .rot-btn,
+    .rot-seat {
+      transition:
+        transform 0.15s ease-out,
+        border-color 0.4s,
+        box-shadow 0.4s;
+    }
+
+    .rot-btn:active,
+    .rot-seat:has(.rot-grab:active) {
+      transform: scale(0.95);
+    }
+  }
+
+  /* Night keeps its edges: a terminal dock rather than a glass one. */
+  :root[data-theme="night"] .rot-controls {
+    border-color: var(--line);
+    border-radius: 2px;
+    background: var(--bg);
+    box-shadow: none;
+  }
+
+  :root[data-theme="night"] .rot-btn[data-rot-pass] {
+    border-color: var(--red);
+    background: var(--red);
+    color: #000;
+  }
+
+  :root[data-theme="night"] .rot-btn[aria-pressed="true"] {
+    border-color: var(--cyan);
+    background: var(--cyan);
+    color: #000;
+  }
+
+  :root[data-theme="night"] .rot-seat {
+    border-color: var(--line);
+    border-radius: 2px;
+    background: var(--panel);
+  }
+
+  :root[data-theme="night"] .rot-seat.is-holding {
+    border-color: var(--red);
+  }
+
+  :root[data-theme="night"] .rot-avatar {
+    border-radius: 2px;
+    box-shadow: none;
+  }
+}
+
+/* 7e. Fartsy: Dream Collabs ship chart ==================================== */
+/* chibimuere sits at the centre; each collab is a node on a ring, joined by a
+   solid line when canon and a thin dashed one when fanon (so the difference
+   never relies on colour alone). Without JS, the list of collabs shows
+   instead; src/js/sections/collabs.js builds the chart from it. */
+.ship {
+  --canon: var(--accent);
+  --fanon: #6a55c7;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+:root[data-theme="night"] .ship {
+  --fanon: var(--cyan);
+}
+
+.ship-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ship-title {
+  margin: 0;
+  font: 400 clamp(1.6rem, 3vw, 2rem) / 1.1 var(--font-coquette);
+  color: var(--title-ink, var(--ink));
+}
+
+:root[data-theme="night"] .ship-title {
+  color: var(--ink);
+  font-family: var(--font-gothic);
+}
+
+.ship-legend {
+  display: flex;
+  gap: 14px;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.ship-legend span:first-child {
+  color: var(--canon);
+}
+
+.ship-legend span:last-child {
+  color: var(--fanon);
+}
+
+.ship-legend svg {
+  vertical-align: middle;
+}
+
+.ship-intro {
+  margin: 6px 0 24px;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+}
+
+.ship-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 300px);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.ship-chart[hidden],
+.ship-panel[hidden],
+.ship-list[hidden] {
+  display: none;
+}
+
+/* The list (no JS): one card per collab */
+.ship-list {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ship-item {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.ship-name {
+  margin: 0;
+  font: 400 1.5rem / 1.1 var(--font-coquette);
+}
+
+:root[data-theme="night"] .ship-name {
+  font-family: var(--font-gothic);
+}
+
+.ship-status {
+  margin: 6px 0;
+  color: var(--fanon);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ship-item[data-canon] .ship-status {
+  color: var(--canon);
+}
+
+.ship-tags,
+.ship-why {
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+
+.ship-cta,
+.ship-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid rgba(120, 100, 90, 0.3);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: 700 var(--text-xs) var(--font-mono);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.ship-link {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  padding: 0;
+}
+
+.ship-cta:hover {
+  border-color: var(--accent);
+}
+
+/* The chart (with JS) */
+.ship-chart {
+  position: relative;
+  /* An explicit width: every child is absolutely positioned, so the chart has no
+     content width of its own, and Safari derives 0 from the aspect-ratio when a
+     grid item stretches. Zero width bunched all the nodes into one corner. */
+  width: 100%;
+  min-width: 0;
+  align-self: start;
+  aspect-ratio: 584 / 440;
+}
+
+.ship-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ship-line {
+  fill: none;
+  stroke: var(--fanon);
+  stroke-width: 1;
+  stroke-dasharray: 6 7;
+  stroke-opacity: 0.6;
+  transition:
+    stroke-width 0.3s,
+    stroke-opacity 0.3s;
+}
+
+.ship-line.is-canon {
+  stroke: var(--canon);
+  stroke-width: 2.5;
+  stroke-dasharray: none;
+}
+
+.ship-line.is-on {
+  stroke-opacity: 1;
+  stroke-width: 2;
+}
+
+.ship-line.is-canon.is-on {
+  stroke-width: 4;
+}
+
+.ship-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 132px;
+  padding: 4px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--ink);
+  font: 400 12px / 1.2 var(--font-mono);
+  text-align: center;
+  cursor: var(--cur-hover);
+}
+
+.ship-glyph {
+  width: 22px;
+  height: 22px;
+  fill: var(--fanon);
+  transition: transform 0.3s;
+}
+
+.ship-node.is-canon .ship-glyph {
+  fill: var(--canon);
+}
+
+.ship-node:hover .ship-glyph {
+  transform: scale(1.2);
+}
+
+.ship-center {
+  min-width: 0;
+  pointer-events: none;
+  font-weight: 700;
+}
+
+.ship-center .ship-glyph {
+  width: 34px;
+  height: 34px;
+  fill: var(--canon);
+}
+
+.ship-label {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  overflow-wrap: break-word;
+}
+
+.ship-node[aria-pressed="true"] .ship-label {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:root[data-theme="night"] .ship-node[aria-pressed="true"] .ship-label {
+  color: #000;
+}
+
+.ship-burst {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  fill: var(--canon);
+  pointer-events: none;
+}
+
+.ship-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid var(--card-edge);
+  border-radius: 20px;
+  background: var(--panel);
+  -webkit-backdrop-filter: var(--panel-blur);
+  backdrop-filter: var(--panel-blur);
+}
+
+:root[data-theme="night"] .ship-panel {
+  border-color: var(--line);
+  border-radius: 2px;
+}
+
+.ship-panel-label {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ship-panel [data-ship-detail] {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 14px;
+}
+
+.ship-panel .ship-name {
+  font-size: 2.2rem;
+}
+
+.ship-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ship-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink);
+  font-size: 11px;
+}
+
+:root[data-theme="night"] .ship-chip {
+  border-radius: 2px;
+  background: var(--bg);
+}
+
+.ship-chip.is-status {
+  border-color: var(--fanon);
+  color: var(--fanon);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ship-chip.is-status.is-canon {
+  border-color: var(--canon);
+  color: var(--canon);
+}
+
+.ship-panel .ship-cta,
+.ship-panel .ship-link {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+:root[data-theme="night"] .ship-cta {
+  border-color: var(--red);
+  border-radius: 2px;
+  background: var(--bg);
+}
+
+@media (max-width: 860px) {
+  .ship-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ship-chart {
+    aspect-ratio: 5 / 6;
+  }
+
+  .ship-node {
+    max-width: 92px;
+    font-size: 11px;
+  }
+}
+
+/* 8. Brands marquee ======================================================== */
+
+.brands-intro {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.brands-intro p:last-child {
+  max-width: 38rem;
+  color: var(--ink-soft);
+}
+
+.brands {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.brands-window {
+  overflow: hidden;
+  padding: 1.25rem 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.brands-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: brands-marquee 64s linear infinite;
+}
+
+.brands:hover .brands-track {
+  animation-play-state: paused;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 1.5rem;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand-logo::after {
+  color: #e3a6bb;
+  content: "✦";
+  content: "✦" / "";
+  font-size: 0.9rem;
+  letter-spacing: 0;
+}
+
+/* Every brand uses the .brand-logo type above (the COMPLEX CANADA look). The
+   "style" key in content.json is no longer used for type. */
+
+:root[data-theme="night"] .brands {
+  background: var(--card);
+}
+
+:root[data-theme="night"] .brand-logo::after {
+  color: var(--red);
+  content: "†";
+  content: "†" / "";
+}
+
+@keyframes brands-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Motion paused: the drift stops (see "Motion off" at the end of this file), so
+   the window becomes a strip you scroll sideways: swipe, trackpad, scrollbar or
+   arrow keys. The looped copy is dropped (one list, nothing repeats) and the
+   edge fade is removed so the first and last brand are never half hidden.
+   src/js/brands-strip.js adds the tab stop. Two selectors, same as "Motion
+   off": the visitor's choice, or the OS setting when they haven't chosen. */
+:root[data-motion="off"] .brands-window {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-soft) transparent;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+:root[data-motion="off"] .brands-track > [aria-hidden="true"] {
+  display: none;
+}
+
+:root[data-motion="off"] .brand-logo {
+  scroll-snap-align: start;
+}
+
+:root[data-motion="off"] .brands-window:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="on"]) .brands-window {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-soft) transparent;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  :root:not([data-motion="on"]) .brands-track > [aria-hidden="true"] {
+    display: none;
+  }
+
+  :root:not([data-motion="on"]) .brand-logo {
+    scroll-snap-align: start;
+  }
+
+  :root:not([data-motion="on"]) .brands-window:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+/* Resume call to action under the marquee */
+.brands-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.brands-cta p {
+  max-width: 34rem;
+  color: var(--ink-soft);
+}
+
+/* 9. Portfolio cards ======================================================= */
+
+.portfolio-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.portfolio-heading h2 {
+  margin-bottom: 0;
+}
+
+.portfolio-heading .side-note {
+  text-align: right;
+}
+
+/* Fixed column counts (not auto-fit) so day (gapped) and night (ruled, no gap)
+   always lay the six cards out the same way: 3 → 2 → 1. */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.card {
+  position: relative; /* anchors the stretched .card-link */
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 14px 14px 22px;
+  border: 1px solid var(--card-edge);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 20px 60px -30px rgba(160, 120, 100, 0.35);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition:
+    transform 0.5s var(--ease-out),
+    box-shadow 0.5s;
+}
+
+.card:is(:hover, .is-lit) {
+  box-shadow: 0 30px 70px -25px rgba(190, 150, 200, 0.5);
+  transform: translateY(-6px);
+}
+
+/* The thumb has a fixed shape so every card in a row lines up, whatever the copy length. */
+.thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 30% 20%, #fff 0%, transparent 55%),
+    linear-gradient(160deg, #fbe3d8, #f3e6f5 45%, #dde9f8 75%, #e6f5ea);
+}
+
+.card:nth-child(6n + 2) .thumb {
+  background:
+    radial-gradient(ellipse at 70% 30%, #fff 0%, transparent 55%),
+    linear-gradient(200deg, #e3ecfb, #f7e8f1 50%, #fdf3dc);
+}
+
+.card:nth-child(6n + 3) .thumb {
+  background:
+    radial-gradient(ellipse at 50% 80%, #fff 0%, transparent 55%),
+    linear-gradient(170deg, #f1e7fb, #fde9e0 55%, #e2f3f1);
+}
+
+.card:nth-child(6n + 4) .thumb {
+  background:
+    radial-gradient(ellipse at 75% 75%, #fff 0%, transparent 55%),
+    linear-gradient(140deg, #e6f5ea, #fbf1d6 50%, #f9e1e8);
+}
+
+.card:nth-child(6n + 5) .thumb {
+  background:
+    radial-gradient(ellipse at 25% 70%, #fff 0%, transparent 55%),
+    linear-gradient(210deg, #fde9e0, #eee6fb 50%, #dcecf8);
+}
+
+.card:nth-child(6n) .thumb {
+  background:
+    radial-gradient(ellipse at 60% 15%, #fff 0%, transparent 55%),
+    linear-gradient(180deg, #dcecf8, #f3e6f5 50%, #fbe3d8);
+}
+
+.thumb-glyph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: clamp(3rem, 7vw, 4.5rem);
+  line-height: 1;
+  text-shadow:
+    0 0 24px rgba(255, 255, 255, 0.95),
+    0 0 60px rgba(255, 215, 230, 0.9);
+}
+
+.card-meta {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 8px;
+}
+
+.card-type {
+  margin-bottom: 6px;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.card h3 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.card-meta p:last-child {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+}
+
+/* A card whose title is a link: the whole card is clickable (stretched link),
+   but only the title is announced as the link. */
+.card-link {
+  text-decoration: none;
+}
+
+.card-link::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+}
+
+.card-arrow {
+  display: inline-block;
+  margin-left: 0.2em;
+  font-size: 0.7em;
+  vertical-align: 0.3em;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.card:is(:hover, .is-lit) .card-arrow {
+  transform: translate(3px, -3px);
+}
+
+@supports selector(:has(*)) {
+  .card-link:focus-visible {
+    outline: none;
+  }
+
+  .card:has(.card-link:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+  }
+}
+
+/* Optional Substack write-up link. The title link stretches over the whole
+   card, so this one sits above it to stay clickable. */
+.card-writeup {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--accent);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Night: ruled grid, NO_SIGNAL placeholders, red hover */
+:root[data-theme="night"] .portfolio-grid {
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+:root[data-theme="night"] .card {
+  gap: 0;
+  margin: -1px 0 0 -1px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: none;
+}
+
+:root[data-theme="night"] .card .thumb {
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(45deg, #1a1920 0 1px, transparent 1px 7px),
+    #0b0a10;
+}
+
+:root[data-theme="night"] .thumb-glyph {
+  display: none;
+}
+
+:root[data-theme="night"] .thumb::after {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  content: "NO_SIGNAL";
+  content: "NO_SIGNAL" / "";
+  font-size: var(--text-xs);
+  letter-spacing: 0.3em;
+}
+
+:root[data-theme="night"] .card-meta {
+  padding: 16px;
+}
+
+:root[data-theme="night"] .card:is(:hover, .is-lit) {
+  background: var(--red);
+  color: #000;
+  transform: none;
+}
+
+:root[data-theme="night"] .card:is(:hover, .is-lit) .thumb {
+  background:
+    repeating-linear-gradient(45deg, #000 0 1px, transparent 1px 7px),
+    var(--red);
+}
+
+:root[data-theme="night"] .card:is(:hover, .is-lit) .thumb::after,
+:root[data-theme="night"] .card:is(:hover, .is-lit) .card-type,
+:root[data-theme="night"] .card:is(:hover, .is-lit) .card-meta p,
+:root[data-theme="night"] .card:is(:hover, .is-lit) .card-writeup,
+:root[data-theme="night"] .card:is(:hover, .is-lit) .case-made {
+  color: #000;
+}
+
+:root[data-theme="night"] .card:is(:hover, .is-lit) .case-cta {
+  border-color: #000;
+  color: #000;
+}
+
+:root[data-theme="night"] .card h3 {
+  font-family: var(--font-gothic);
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* 10. Contact, buttons, footer ============================================= */
+
+/* Layout only: the portal's looks load with its section module (grimoire.css).
+   Its box is sized here so nothing shifts when they arrive. */
+.grimoire-inner {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.grimoire-text {
+  justify-self: start;
+}
+
+.grimoire-body {
+  max-width: 34ch;
+  margin: 0 0 1.5rem;
+  color: var(--ink-soft);
+}
+
+.grimoire-inner h2 em {
+  color: var(--title-ink);
+}
+
+:root[data-theme="night"] .grimoire-inner h2 em {
+  color: var(--red);
+}
+
+.grimoire-m {
+  color: var(--accent);
+}
+
+:root[data-theme="night"] .grimoire-m {
+  color: var(--cyan);
+}
+
+.grimoire-portal {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 28rem);
+  aspect-ratio: 1;
+}
+
+@media (min-width: 861px) {
+  .grimoire-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    align-items: center;
+  }
+}
+
+.contact-inner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.contact-inner h2 {
+  margin: 0;
+  font-size: clamp(4rem, 14vw, 11rem);
+  line-height: 0.9;
+  text-shadow:
+    0 0 40px rgba(255, 255, 255, 0.9),
+    0 0 90px rgba(255, 240, 225, 0.8);
+}
+
+.contact-inner .button {
+  margin-top: 2rem;
+}
+
+.contact-lead {
+  margin-bottom: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+
+.contact-aside {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-inner .social-links .button {
+  margin-top: 0;
+}
+
+/* Logo-only buttons; the name is visually hidden text inside each link. */
+.button.social-link {
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+}
+
+.social-link svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+:root[data-theme="night"] .contact-inner h2 {
+  font-size: clamp(4.5rem, 16vw, 12rem);
+  color: var(--red);
+}
+
+:root[data-theme="night"] .contact-inner h2::after {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.08em;
+  margin-left: 0.08em;
+  background: var(--cyan);
+  animation: blink 1s steps(1) infinite;
+  content: "";
+  vertical-align: baseline;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 12px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 12px; /* a touch under --text-xs */
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s,
+    color 0.3s;
+}
+
+.button:hover {
+  background: #fff;
+  box-shadow:
+    0 0 0 1px #fff,
+    0 0 0 2px rgba(230, 190, 220, 0.6),
+    0 6px 24px -6px rgba(170, 200, 240, 0.7);
+}
+
+/* Arrow glyphs, not the label text. */
+.button > span[aria-hidden="true"] {
+  font-size: 1.1em;
+  letter-spacing: 0;
+}
+
+:root[data-theme="night"] .button {
+  border-color: var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--cyan);
+}
+
+:root[data-theme="night"] .button:hover {
+  background: var(--cyan);
+  box-shadow: none;
+  color: #000;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  color: var(--ink-soft);
+  font-size: 12px; /* a touch under --text-xs */
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Bantay in Baybayin, on its own row. Drawn in the theme's ink, 1rem tall by M.K.'s call. */
+.footer-bantay {
+  width: 3.75rem; /* the art is 600x160 */
+  height: 1rem;
+  /* The side margins centre it and claim the row; the top one lifts "pause motion" clear of the corner button on phones. */
+  margin: 1.5rem calc(50% - 1.875rem) 0;
+  color: var(--ink);
+}
+
+.motion-toggle {
+  min-height: 44px; /* comfortable tap target */
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.motion-toggle::after {
+  margin-left: 0.6em;
+  content: "[ ]";
+  letter-spacing: 0;
+}
+
+.motion-toggle[aria-pressed="true"]::after {
+  color: var(--accent);
+  content: "[x]";
+}
+
+.motion-toggle:hover {
+  color: var(--ink);
+}
+
+:root[data-theme="night"] .site-footer {
+  background: rgba(7, 6, 10, 0.85);
+}
+
+/* 11. Resume page ========================================================== */
+
+.page-heading {
+  padding: clamp(8rem, 16vw, 11rem) 0 clamp(3rem, 8vw, 6rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-heading h1,
+.error-page h1 {
+  max-width: 14ch;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 200;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-shadow: 0 0 40px rgba(255, 255, 255, 0.9);
+}
+
+:root[data-theme="night"] .page-heading h1,
+:root[data-theme="night"] .error-page h1 {
+  font-family: var(--font-gothic);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+
+.lede {
+  max-width: 34rem;
+  color: var(--ink-soft);
+}
+
+.resume-section {
+  padding-block: clamp(3rem, 8vw, 6rem);
+  border-top: 1px solid var(--line);
+}
+
+.resume-grid {
+  display: grid;
+  grid-template-columns: 0.35fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.resume-section h2 {
+  margin-bottom: 0.5rem;
+}
+
+/* The line under each resume heading ("Work, slowly collected.") */
+.resume-sub {
+  margin-bottom: 2rem;
+  color: var(--ink-soft);
+  font-family: var(--font-coquette);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+}
+
+.resume-list,
+.resume-detail-list {
+  max-width: 44rem;
+  margin-top: 2rem;
+}
+
+.resume-entry {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 2rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.resume-entry h3 {
+  margin-bottom: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.resume-entry p,
+.resume-detail-list p {
+  color: var(--ink-soft);
+}
+
+.resume-detail-list p {
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.resume-detail-list strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.resume-year {
+  color: var(--accent) !important;
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.resume-print-contact {
+  display: none;
+}
+
+/* The resume page keeps its closing call-to-action as a split row. */
+.resume-page .contact-inner {
+  justify-items: start;
+  text-align: left;
+}
+
+.resume-page .contact-inner h2 {
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  line-height: 1;
+}
+
+/* 11b. Resume stickers ===================================================== */
+/* Die-cut stickers in place of the section numbers (a cute day set, a gothy night
+   set; the artwork is public/stickers/*.svg, drawn by scripts/stickers.mjs). The
+   holographic foil is a rainbow gradient layer clipped to the sticker's silhouette
+   with a mask. src/js/sections/stickers.js animates it as the page scrolls by
+   setting --shine (0 to 100); without it, or with motion off, it sits still. */
+.sticker {
+  --sticker-img: var(--sticker-day);
+  --shine: 50;
+  --tilt: -6deg;
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: clamp(88px, 11vw, 132px);
+  aspect-ratio: 1;
+  background: var(--sticker-img) center / contain no-repeat;
+  filter: drop-shadow(0 6px 10px rgba(110, 63, 82, 0.3));
+  transform: rotate(var(--tilt));
+  pointer-events: none;
+}
+
+:root[data-theme="night"] .sticker {
+  --sticker-img: var(--sticker-night);
+  filter: drop-shadow(0 6px 12px rgba(255, 42, 79, 0.28));
+}
+
+.sticker::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  -webkit-mask: var(--sticker-img) center / contain no-repeat;
+  mask: var(--sticker-img) center / contain no-repeat;
+  background: linear-gradient(115deg, #ffb3e6, #b3f0ff, #fff3a8, #c9ffd9, #d9b3ff, #ffb3e6, #b3f0ff);
+  background-position: calc(var(--shine) * 1%) 50%;
+  background-size: 260% 260%;
+  mix-blend-mode: overlay;
+  opacity: 0.85;
+}
+
+:root[data-theme="night"] .sticker::before {
+  background-image: linear-gradient(115deg, #ff2a4f, #7a2cff, #19e3f0, #ff2a4f, #7a2cff, #19e3f0, #ff2a4f);
+  mix-blend-mode: screen;
+  opacity: 0.4;
+}
+
+/* Colored sparkles: star shapes scattered around the sticker (day: yellow & pink) */
+/* Sparkles: four-point stars drawn as a small SVG (6 per sticker, same spots as before).
+   Day: gold and cyan (no magenta, which reads as red in day). Night: cyan and red. */
+.sticker::after {
+  position: absolute;
+  inset: -20px;
+  content: "";
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E<path d=%27M15.00 10.00 L17.38 14.62 L22.00 17.00 L17.38 19.38 L15.00 24.00 L12.62 19.38 L8.00 17.00 L12.62 14.62Z%27 fill=%27%23ffd700%27/><path d=%27M85.00 15.50 L87.21 19.79 L91.50 22.00 L87.21 24.21 L85.00 28.50 L82.79 24.21 L78.50 22.00 L82.79 19.79Z%27 fill=%27%2338d6ea%27/><path d=%27M91.00 57.00 L93.38 61.62 L98.00 64.00 L93.38 66.38 L91.00 71.00 L88.62 66.38 L84.00 64.00 L88.62 61.62Z%27 fill=%27%23ffd700%27/><path d=%27M11.00 73.50 L13.21 77.79 L17.50 80.00 L13.21 82.21 L11.00 86.50 L8.79 82.21 L4.50 80.00 L8.79 77.79Z%27 fill=%27%2338d6ea%27/><path d=%27M79.00 80.00 L81.04 83.96 L85.00 86.00 L81.04 88.04 L79.00 92.00 L76.96 88.04 L73.00 86.00 L76.96 83.96Z%27 fill=%27%23ffd700%27/><path d=%27M88.00 6.00 L90.04 9.96 L94.00 12.00 L90.04 14.04 L88.00 18.00 L85.96 14.04 L82.00 12.00 L85.96 9.96Z%27 fill=%27%2338d6ea%27/>%3C/svg%3E");
+  background-size: 100% 100%;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+:root[data-theme="night"] .sticker::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E<path d=%27M15.00 10.00 L17.38 14.62 L22.00 17.00 L17.38 19.38 L15.00 24.00 L12.62 19.38 L8.00 17.00 L12.62 14.62Z%27 fill=%27%2300d9ff%27/><path d=%27M85.00 15.50 L87.21 19.79 L91.50 22.00 L87.21 24.21 L85.00 28.50 L82.79 24.21 L78.50 22.00 L82.79 19.79Z%27 fill=%27%23ff2a4f%27/><path d=%27M91.00 57.00 L93.38 61.62 L98.00 64.00 L93.38 66.38 L91.00 71.00 L88.62 66.38 L84.00 64.00 L88.62 61.62Z%27 fill=%27%2300d9ff%27/><path d=%27M11.00 73.50 L13.21 77.79 L17.50 80.00 L13.21 82.21 L11.00 86.50 L8.79 82.21 L4.50 80.00 L8.79 77.79Z%27 fill=%27%23ff2a4f%27/><path d=%27M79.00 80.00 L81.04 83.96 L85.00 86.00 L81.04 88.04 L79.00 92.00 L76.96 88.04 L73.00 86.00 L76.96 83.96Z%27 fill=%27%2300d9ff%27/><path d=%27M88.00 6.00 L90.04 9.96 L94.00 12.00 L90.04 14.04 L88.00 18.00 L85.96 14.04 L82.00 12.00 L85.96 9.96Z%27 fill=%27%23ff2a4f%27/>%3C/svg%3E");
+}
+
+
+.sticker[data-sticker="cursor"] {
+  --sticker-day: url("/stickers/cursor-day.svg");
+  --sticker-night: url("/stickers/cursor-night.svg");
+  --tilt: -8deg;
+}
+
+.sticker[data-sticker="browser"] {
+  --sticker-day: url("/stickers/browser-day.svg");
+  --sticker-night: url("/stickers/browser-night.svg");
+  --tilt: 5deg;
+}
+
+.sticker[data-sticker="brackets"] {
+  --sticker-day: url("/stickers/brackets-day.svg");
+  --sticker-night: url("/stickers/brackets-night.svg");
+  --tilt: -4deg;
+}
+
+.sticker[data-sticker="floppy"] {
+  --sticker-day: url("/stickers/floppy-day.svg");
+  --sticker-night: url("/stickers/floppy-night.svg");
+  --tilt: 7deg;
+}
+
+.sticker[data-sticker="butterfly"] {
+  --sticker-day: url("/stickers/butterfly-day.svg");
+  --sticker-night: url("/stickers/butterfly-night.svg");
+  --tilt: -6deg;
+}
+
+.sticker[data-sticker="prompt"] {
+  --sticker-day: url("/stickers/prompt-day.svg");
+  --sticker-night: url("/stickers/prompt-night.svg");
+  --tilt: 9deg;
+}
+
+.sticker[data-sticker="brew"] {
+  --sticker-day: url("/stickers/brew-day.svg");
+  --sticker-night: url("/stickers/brew-night.svg");
+  --tilt: 8deg;
+}
+
+/* Where they sit: in the numbers' old column, beside the title, and in the closing band */
+.resume-grid > .sticker {
+  align-self: start;
+  justify-self: start;
+}
+
+.page-heading .shell {
+  position: relative;
+}
+
+/* Resume hero: the lede with the Print CV button beside it (stacked on phones). */
+.lede-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.lede-row .lede {
+  margin: 0;
+}
+
+.print-cv {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+.print-cv-link {
+  min-height: 44px;
+  color: var(--ink);
+}
+
+.print-cv-link svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.print-cv-hint {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+@media (min-width: 48rem) {
+  .lede-row {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .lede-row .lede {
+    flex: 0 1 34rem;
+  }
+
+  .print-cv {
+    flex: none;
+  }
+}
+
+.sticker-heading {
+  position: absolute;
+  top: 0;
+  right: clamp(0px, 4vw, 3rem);
+  width: clamp(104px, 15vw, 180px);
+}
+
+@media (max-width: 700px) {
+  .sticker-heading {
+    position: static;
+    margin: 0 0 1rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .sticker::before,
+  .sticker::after {
+    display: none;
+  }
+}
+
+/* 12. 404 page ============================================================= */
+
+.error-page {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  width: min(45rem, 100% - var(--gutter) * 2);
+  min-height: 100vh;
+  margin: 0 auto;
+}
+
+.error-page .lede {
+  margin-bottom: 2rem;
+}
+
+/* 13. Butterfly / moth ===================================================== */
+/* Position is set from JS (transform only, so it stays on the compositor). */
+
+.fly {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Glow = one static gradient behind the wings, instead of drop-shadow filters re-rasterizing every flap. */
+.fly::before {
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 244, 232, 0.9) 0%, rgba(255, 225, 210, 0.35) 35%, transparent 70%);
+  content: "";
+}
+
+:root[data-theme="night"] .fly::before {
+  background: radial-gradient(circle, rgba(25, 227, 240, 0.18) 0%, transparent 60%);
+}
+
+.fly svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.wing {
+  transform-box: fill-box;
+  animation: flap 0.35s ease-in-out infinite alternate;
+}
+
+.wl {
+  transform-origin: right center;
+}
+
+.wr {
+  transform-origin: left center;
+}
+
+.fly path {
+  fill: rgba(255, 255, 255, 0.95);
+  transition: fill 0.6s;
+}
+
+:root[data-theme="night"] .fly path {
+  fill: #5d5a66;
+}
+
+:root[data-theme="night"] .wing {
+  animation-duration: 0.12s;
+}
+
+@keyframes flap {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.25);
+  }
+}
+
+/* 14. Custom cursors ======================================================= */
+/* The SVG cursors are built once in src/js/cursors.js and handed to CSS through
+   --cur-day, --cur-day-hover, --cur-night, --cur-night-hover (see the tokens).
+   Native cursors: zero lag, zero per-frame cost. */
+
+/* 15. Theme transitions ==================================================== */
+
+#flash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.to-day #flash {
+  animation: bloom 1.1s ease-out;
+}
+
+@keyframes bloom {
+  0% {
+    opacity: 0;
+    background: radial-gradient(circle at 50% 40%, #fff, #fff8ef 40%, #fde7dc);
+  }
+  35% {
+    opacity: 1;
+    background: radial-gradient(circle at 50% 40%, #fff, #fff8ef 40%, #fde7dc);
+  }
+  100% {
+    opacity: 0;
+    background: radial-gradient(circle at 50% 40%, #fff, #fff8ef 40%, #fde7dc);
+  }
+}
+
+.to-night #flash {
+  animation: crt 0.7s steps(1);
+}
+
+@keyframes crt {
+  0% {
+    opacity: 1;
+    background: #fff;
+  }
+  10% {
+    opacity: 1;
+    background: repeating-linear-gradient(0deg, #ff2a4f 0 3px, #000 3px 9px);
+  }
+  25% {
+    opacity: 1;
+    background: #000;
+  }
+  40% {
+    opacity: 1;
+    background: repeating-linear-gradient(0deg, #19e3f0 0 2px, transparent 2px 14px);
+  }
+  55% {
+    opacity: 0.8;
+    background: #000;
+  }
+  70% {
+    opacity: 0;
+  }
+  85% {
+    opacity: 0.5;
+    background: linear-gradient(transparent 48%, #fff 49% 51%, transparent 52%);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.to-night main {
+  animation: jitter 0.5s steps(2);
+}
+
+@keyframes jitter {
+  0% {
+    filter: hue-rotate(90deg);
+    transform: translate(8px, 0);
+  }
+  30% {
+    transform: translate(-10px, 2px);
+  }
+  60% {
+    transform: translate(4px, -2px);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* 15b. View source ======================================================== */
+/* The </> button (or the backtick key) outlines landmarks, sections and headings
+   and labels each with its tag. Labels live in two overlay layers drawn by
+   src/js/view-source.js, so no element's own position or pseudo-elements change. */
+:root {
+  --vs-line: var(--accent);
+  --vs-label-bg: var(--title-ink);
+  --vs-label-ink: #fff8f3;
+}
+
+:root[data-theme="night"] {
+  --vs-line: var(--cyan);
+  --vs-label-bg: var(--cyan);
+  --vs-label-ink: #000;
+}
+
+:root[data-view-source="on"] [data-vs-tagged] {
+  outline: 1px dashed var(--vs-line);
+  outline-offset: 3px;
+}
+
+:root[data-theme="night"][data-view-source="on"] [data-vs-tagged] {
+  outline-style: solid;
+}
+
+.vs-layer,
+.vs-layer-fixed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 8; /* over main (5), under the fixed header (10) */
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.vs-layer-fixed {
+  position: fixed;
+  z-index: 12; /* over the header and the phone's bottom bar */
+}
+
+.vs-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: calc(100vw - 8px);
+  overflow: hidden;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--vs-label-bg);
+  color: var(--vs-label-ink);
+  font: 400 11px/1.6 var(--font-mono);
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vs-label-close {
+  opacity: 0.85;
+}
+
+:root[data-theme="night"] .vs-label {
+  border-radius: 0;
+}
+
+.vs-toast {
+  position: fixed;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  z-index: 21; /* over the cookie corner */
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--vs-label-bg);
+  color: var(--vs-label-ink);
+  font: 400 var(--text-xs) / 1.4 var(--font-mono);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+:root[data-theme="night"] .vs-toast {
+  border-radius: 0;
+}
+
+.vs-toast-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .vs-toast-key {
+    display: none;
+  }
+
+  .vs-toast-touch {
+    display: inline;
+  }
+}
+
+@media (max-width: 700px) {
+  /* clear of the phone's bottom bar */
+  .vs-toast {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (forced-colors: active) {
+  :root[data-view-source="on"] [data-vs-tagged] {
+    outline-color: CanvasText;
+  }
+
+  .vs-label,
+  .vs-toast {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+/* 16. Responsive, motion, low-power, print ================================= */
+
+@media (max-width: 860px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Messenger: one column; each display picture shrinks to a chip above its box */
+  .msn-body {
+    grid-template-areas:
+      "them"
+      "log"
+      "you"
+      "compose";
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .msn-pic {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .msn-pic-glyph,
+  .msn-pic-you .msn-pic-glyph,
+  .msn-pic-them .msn-pic-glyph {
+    width: 48px;
+    height: auto;
+    margin: 0;
+    font-size: 1.5rem;
+    aspect-ratio: 1;
+  }
+
+  .msn-pic figcaption {
+    margin: 0;
+    text-align: left;
+  }
+}
+
+/* The folded menu drops down from the header, so the header has to sit above the
+   floating view-source / cookie buttons (z 20) or they cover its links. The
+   view-source labels stay above the header. */
+@media (max-width: 1140px) {
+  .site-header {
+    z-index: 25;
+  }
+
+  .vs-layer-fixed {
+    z-index: 26;
+  }
+}
+
+/* Below ~1140px the full nav (six links + pause + theme) no longer fits on one
+   line: fold the links into the ☰ menu, which drops down from the top bar. */
+@media (max-width: 1140px) {
+  .menu-toggle {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: var(--gutter);
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 12rem;
+    /* Short screens (landscape phones, 400% zoom): the menu hangs off a fixed
+       bar, so page scroll can't reach its far links. Let it scroll itself. */
+    max-height: calc(100vh - 5rem - env(safe-area-inset-top, 0px));
+    max-height: calc(100dvh - 5rem - env(safe-area-inset-top, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px;
+    border: 1px solid var(--card-edge);
+    border-radius: 14px;
+    background: rgba(247, 243, 238, 0.9);
+    box-shadow: 0 20px 60px -30px rgba(160, 120, 100, 0.45);
+  }
+
+  .menu-open .site-nav {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding: 10px 14px;
+  }
+
+  :root[data-theme="night"] .site-nav {
+    top: 100%;
+    right: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0;
+    background: rgba(7, 6, 10, 0.96);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  :root[data-theme="night"] .site-nav a {
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  :root[data-theme="night"] .site-nav a:last-child {
+    border-bottom: 0;
+  }
+
+  :root[data-theme="night"] .menu-toggle {
+    width: auto;
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  /* Phones: the wordmark stays at the top and scrolls away with the page; the
+     buttons move to a bar fixed along the bottom, in easy thumb reach, and the
+     menu opens upward from it. */
+  html {
+    scroll-padding-top: 1rem;
+    scroll-padding-bottom: 5.5rem; /* keeps focused things clear of the bottom bar */
+  }
+
+  body {
+    padding-bottom: 4.5rem; /* so the bar never covers the end of the footer */
+  }
+
+  .site-header {
+    position: absolute;
+    padding-block: 14px;
+  }
+
+  /* No fixed top bar to frost on phones. (A backdrop-filter here would also
+     trap the fixed bottom bar inside the header.) */
+  :root:not([data-theme="night"]) .site-header.is-scrolled {
+    padding-block: 14px;
+    border-bottom-color: transparent;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .header-actions {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+    background: rgba(247, 243, 238, 0.8);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .hero {
+    padding-bottom: 96px; /* clear of the bottom bar */
+  }
+
+  .menu-toggle {
+    margin: 0 auto 0 0; /* menu on the left, motion + theme on the right */
+  }
+
+  .theme-toggle {
+    padding-inline: 12px;
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+  }
+
+  .site-nav {
+    top: auto;
+    right: auto;
+    bottom: calc(100% + 8px);
+    left: var(--gutter);
+    max-height: calc(100vh - 6rem - env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - 6rem - env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -20px 60px -30px rgba(160, 120, 100, 0.45);
+  }
+
+  :root[data-theme="night"] .header-actions {
+    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    background: rgba(7, 6, 10, 0.92);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  :root[data-theme="night"] .site-nav {
+    top: auto;
+    right: auto;
+    bottom: 100%;
+    left: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+    transform: translate(0, -1px);
+  }
+
+  :root[data-theme="night"] .wordmark,
+  :root[data-theme="night"] .theme-toggle,
+  :root[data-theme="night"] .menu-toggle,
+  :root[data-theme="night"] .motion-icon {
+    padding: 14px 12px;
+  }
+
+  :root[data-theme="night"] .menu-toggle {
+    width: auto;
+    margin-right: auto;
+    padding-inline: 16px;
+    border-right: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  :root[data-theme="night"] .motion-icon {
+    padding-inline: 16px;
+  }
+
+  .n-lede {
+    grid-template-columns: 1fr;
+  }
+
+  .msn-to {
+    padding-inline: 12px;
+  }
+
+  .msn-body {
+    padding: 10px;
+  }
+
+  .msn-log {
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .msn-line p {
+    margin-left: 0;
+  }
+
+  :root:not([data-theme="night"]) .n-wrap {
+    padding: 10px;
+    border-radius: 14px;
+  }
+
+  :root:not([data-theme="night"]) .n-title {
+    border-radius: 14px;
+  }
+
+  :root:not([data-theme="night"]) .hero-lede,
+  :root:not([data-theme="night"]) .n-meta div + div {
+    padding-left: 8px;
+  }
+
+  .n-lede .tag {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .n-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .n-meta div {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .n-meta div:last-child {
+    border-bottom: 0;
+  }
+
+  .n-row > span:nth-child(2) {
+    display: none;
+  }
+
+  .portfolio-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .portfolio-heading .side-note {
+    text-align: left;
+  }
+
+  .resume-grid,
+  .resume-entry {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+
+/* Phones: project cards become the same swipeable row as the case studies. */
+@media (max-width: 720px) {
+  .portfolio-grid {
+    display: flex;
+    gap: 20px;
+    padding: 4px 2px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .portfolio-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .portfolio-grid:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+  }
+
+  .portfolio-grid > .card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+}
+
+/* Nine 44px stars do not fit one phone row, so they sit as five over four. */
+.projects .case-pager {
+  flex-wrap: wrap;
+  gap: 0;
+  max-width: 220px;
+  margin-inline: auto;
+}
+
+@media (min-width: 721px) {
+  .projects .case-pager {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .wordmark {
+    font-size: 17px;
+  }
+
+  :root[data-theme="night"] .wordmark {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .theme-toggle,
+  :root[data-theme="night"] .theme-toggle {
+    padding-inline: 10px;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* Touch screens have no cursor for the butterfly to follow, so it wanders on
+   its own: tuck it behind the content (main is z-index 5) so it never covers text. */
+@media (hover: none) {
+  .fly {
+    z-index: 4;
+  }
+}
+
+/* Touch screens: a tap leaves :hover stuck on, so don't let the toggles stay lit. */
+@media (hover: none) {
+  .theme-toggle:hover,
+  .menu-toggle:hover,
+  .motion-icon:hover {
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: none;
+  }
+
+  :root[data-theme="night"] .theme-toggle:hover,
+  :root[data-theme="night"] .menu-toggle:hover,
+  :root[data-theme="night"] .motion-icon:hover {
+    background: transparent;
+    color: var(--cyan);
+  }
+
+  :root[data-theme="night"] .motion-icon[aria-pressed="true"]:hover {
+    color: var(--red);
+  }
+}
+
+/* Motion off: the footer "pause motion" toggle sets data-motion="off". Without a
+   choice (no data-motion), the OS "reduce motion" setting decides. */
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+:root[data-motion="off"] {
+  scroll-behavior: auto;
+}
+
+.is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused; }
+
+:root[data-motion="off"] .fly {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="on"]) *,
+  :root:not([data-motion="on"]) *::before,
+  :root:not([data-motion="on"]) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  :root:not([data-motion="on"]) {
+    scroll-behavior: auto;
+  }
+
+  :root:not([data-motion="on"]) .fly {
+    display: none;
+  }
+}
+
+/* Set by src/js/effects.js on ≤4 cores / ≤4GB RAM / Save-Data: skip the blur
+   work that would otherwise re-composite over the animated canvas every frame. */
+.low-power .card,
+.low-power .msn,
+.low-power .pics,
+.low-power .lfg-stage,
+.low-power .panel,
+.low-power .site-header,
+.low-power .theme-toggle,
+.low-power .menu-toggle,
+.low-power .motion-icon,
+.low-power .header-actions,
+.low-power .site-nav {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+:root.low-power:not([data-theme="night"]) .card,
+:root.low-power:not([data-theme="night"]) .msn,
+:root.low-power:not([data-theme="night"]) .pics,
+:root.low-power:not([data-theme="night"]) .lfg-stage,
+:root.low-power:not([data-theme="night"]) .panel {
+  background: rgba(255, 255, 255, 0.68);
+}
+
+/* Touch */
+
+/* Tap / click sparkle: echoes the day hover cursor's sparkle (and the night
+   cursor's red flip). Added by src/js/touch.js on links and buttons. */
+.tap-spark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 55;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  /* The glow sits on the wrapper: a filter on the clipped star itself would be clipped away. */
+  filter: drop-shadow(0 0 1px #b98aa3) drop-shadow(0 0 6px rgba(233, 185, 201, 0.9));
+  pointer-events: none;
+  animation: tap-spark 0.6s var(--ease-out) forwards;
+}
+
+.tap-spark::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #f7b8c8, #f6e89a 35%, #a9d8f5 65%, #cbb8f2);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  content: "";
+}
+
+:root[data-theme="night"] .tap-spark::before {
+  display: none;
+}
+
+:root[data-theme="night"] .tap-spark {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: var(--red);
+  box-shadow:
+    -3px 0 var(--cyan),
+    3px 0 var(--red);
+  filter: none;
+  animation: tap-pixel 0.4s steps(3) forwards;
+}
+
+@keyframes tap-spark {
+  from {
+    opacity: 1;
+    transform: scale(0.2) rotate(0deg);
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.3) rotate(45deg);
+  }
+}
+
+@keyframes tap-pixel {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.5);
+  }
+}
+
+/* Forced colours (Windows High Contrast) */
+/* The OS swaps every colour for its own palette and drops background images,
+   so anything painted with a gradient or a translucent fill needs a fallback. */
+@media (forced-colors: active) {
+  /* The night title is transparent text filled by a background gradient: with the
+     gradient gone the title would vanish, so paint it in the system text colour. */
+  :root[data-theme="night"] .glitch {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  :root[data-theme="night"] .glitch::before,
+  :root[data-theme="night"] .glitch::after,
+  .fx-layers,
+  .tap-spark {
+    display: none;
+  }
+
+  /* Glass panels lose their frosted fill: keep a solid edge so they still read as panels. */
+  .panel,
+  .msn,
+  .pics,
+  .lfg-stage,
+  .card,
+  .site-nav,
+  .site-header.is-scrolled {
+    border-color: CanvasText;
+  }
+
+  /* Hovered / spotlit cards lose the red flip: outline them instead. */
+  .card:is(:hover, .is-lit) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  /* Small shapes drawn with a background colour (blinking cursor, online dot). */
+  .cursor,
+  .msn-dot {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
+
+@media print {
+  .seams,
+  .vs-layer,
+  .vs-layer-fixed,
+  .vs-toast {
+    display: none !important;
+  }
+
+  @page {
+    margin: 1cm;
+  }
+
+  .fx-layers,
+  .announcement-bar,
+  .site-header,
+  .site-footer,
+  .cookie-corner,
+  .wink-overlay,
+  .skip-link {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff;
+    color: #111;
+  }
+
+  body.resume-page {
+    --ink: #111;
+    --ink-soft: #444;
+    --line: rgba(17, 17, 17, 0.35);
+    --accent: #63243b;
+    padding: 0;
+    font-size: 9.5pt;
+  }
+
+  :root[data-theme] .resume-page .resume-entry h3 {
+    font-size: 1.05rem;
+  }
+
+  /* Ways of working, the playful section and the education asides stay on screen
+     only: paper gets the facts, without repeating the summary. */
+  .resume-page .contact-band,
+  .resume-page .print-cv,
+  .resume-page .resume-aside,
+  .resume-page .resume-practice,
+  .resume-page .resume-offclock {
+    display: none;
+  }
+
+  .resume-page .page-heading {
+    padding: 0 0 1rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  :root[data-theme] .resume-page .page-heading h1 {
+    max-width: none;
+    margin-bottom: 0.4rem;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    text-shadow: none;
+  }
+
+  .resume-page .resume-print-contact {
+    display: block;
+    font-weight: 700;
+  }
+
+  /* Sections flow across pages; only a single entry or detail is kept whole. */
+  .resume-page .resume-section {
+    padding: 0.35rem 0;
+    border-top: 0;
+  }
+
+  .resume-page .resume-detail-list p {
+    padding: 0.35rem 0;
+    break-inside: avoid;
+  }
+
+  .resume-page .resume-year {
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  /* Paper: body text stays at 9.5pt or larger; Education runs in two columns to save a page. */
+  .resume-page .resume-entry p,
+  .resume-page .resume-detail-list p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .resume-page #education-title + .resume-sub + .resume-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
+  }
+
+  .resume-page #education-title + .resume-sub + .resume-list .resume-entry {
+    grid-template-columns: 6rem 1fr;
+    gap: 0.5rem;
+  }
+
+  .resume-page h2 {
+    break-after: avoid;
+  }
+
+  /* Paper keeps the plain section names; the playful sub-lines are screen-only. */
+  .resume-page .resume-sub {
+    display: none;
+  }
+
+  .resume-page .sticker {
+    display: none;
+  }
+
+  /* A one-row grid can't split across pages, so each section is a plain block on
+     paper. */
+  .resume-page .resume-grid {
+    display: block;
+  }
+
+  :root[data-theme] .resume-page h2 {
+    margin-bottom: 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    text-shadow: none;
+  }
+
+  .resume-page .resume-list,
+  .resume-page .resume-detail-list {
+    margin-top: 0.4rem;
+  }
+
+  .resume-page .resume-entry {
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.15rem 0;
+    break-inside: avoid;
+  }
+}
+
+/* 9b. Case studies ========================================================= */
+
+.cases-section {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.cases-heading h2 {
+  margin-bottom: 0.5rem;
+}
+
+.cases-intro {
+  max-width: 40rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  color: var(--ink-soft);
+}
+
+/* Phones: a swipeable row, one card at a time with the next one peeking.
+   Wider screens switch to a plain grid (2 columns, then 3) and the stars go. */
+.cases-track {
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 4px 2px 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.cases-track::-webkit-scrollbar {
+  display: none;
+}
+
+.cases-track:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.case-slide {
+  display: flex;
+  flex: 0 0 84%;
+  scroll-snap-align: start;
+}
+
+.case-card {
+  flex: 1;
+}
+
+/* Case cards reuse the project card look (.card, .card-meta, .thumb); only the links row is their own. */
+.case-card .card-meta > div {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-self: stretch;
+}
+
+.case-card .card-meta p:not(.card-type) {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+}
+
+/* Role line sits under the title (Studio Munge layout), so it gets top spacing, not bottom. */
+.case-card .card-type {
+  margin: 12px 0 0;
+}
+
+.case-star:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.case-pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 18px;
+}
+
+.case-star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  cursor: var(--cur-hover);
+}
+
+.case-star svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  opacity: 0.45;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.3s;
+}
+
+.case-star[aria-current="true"] {
+  color: var(--accent);
+}
+
+.case-star[aria-current="true"] svg {
+  opacity: 1;
+  transform: scale(1.3);
+}
+
+@media (min-width: 721px) {
+  .cases-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .case-slide {
+    flex: none;
+  }
+
+  .case-pager {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cases-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-star svg {
+    transition: none;
+  }
+}
+
+/* 7z. Windows ============================================================ */
+/* Every retro window (Conversation, My Pictures, the case study
+   Properties windows) has working controls top left: close, minimize (to the
+   dock beside the </> and cookie buttons) and maximize (a joke). The buttons
+   stay hidden until src/js/windows.js wires them, so they're never fake. */
+.win-dots {
+  display: inline-flex;
+  gap: 2px;
+  margin: -4px 2px -4px -6px;
+}
+
+.win-dots[hidden] {
+  display: none;
+}
+
+/* 26px targets (WCAG 2.2 AA asks for 24px); the dot itself stays small. */
+.win-dots button {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  cursor: var(--cur-hover);
+}
+
+.win-dots button > span {
+  display: grid;
+  width: 13px;
+  height: 13px;
+  place-items: center;
+  border: 1px solid var(--ink-soft);
+  border-radius: 50%;
+  background: var(--bg);
+  color: transparent;
+  font: 700 10px/1 var(--font-mono);
+}
+
+.win-dots button:first-child > span {
+  border-color: var(--accent);
+}
+
+.win-dots:is(:hover, :focus-within) button > span {
+  color: var(--ink);
+}
+
+.win-dots button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 0;
+}
+
+/* No hover on touch, so the × – + always show, and the targets grow to 44px. */
+@media (hover: none) {
+  .win-dots button > span {
+    color: var(--ink);
+  }
+}
+
+@media (pointer: coarse) {
+  .win-dots {
+    gap: 0;
+    margin: -12px 0 -12px -12px;
+  }
+
+  .win-dots button {
+    width: 40px;
+    height: 44px;
+  }
+}
+
+:root[data-theme="night"] .win-dots button > span {
+  border-color: var(--red);
+  border-radius: 0;
+  background: transparent;
+}
+
+:root[data-theme="night"] .win-dots:is(:hover, :focus-within) button > span {
+  color: var(--red);
+}
+
+@media (hover: none) {
+  :root[data-theme="night"] .win-dots button > span {
+    color: var(--red);
+  }
+}
+
+/* A closed or minimized page window leaves a note in its place. */
+.is-win-hidden {
+  display: none !important;
+}
+
+.win-stub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 24px 0;
+  padding: 14px 16px;
+  border: 1px dashed var(--line);
+  color: var(--ink-soft);
+  font: 12px/1.4 var(--font-mono);
+}
+
+.win-stub button,
+.cw-btn,
+.case-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 12px/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: var(--cur-hover);
+}
+
+:root[data-theme="night"] :is(.win-stub button, .cw-btn, .case-cta) {
+  border-color: var(--red);
+  border-radius: 0;
+  color: var(--red);
+}
+
+:is(.win-stub button, .cw-btn, .case-cta):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* The dock: minimized windows wait here as tabs. */
+.win-dock {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  left: calc(84px + env(safe-area-inset-left, 0px));
+  right: 12px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.win-dock[hidden] {
+  display: none;
+}
+
+.win-dock li {
+  pointer-events: auto;
+}
+
+.win-dock button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 220px;
+  min-height: 44px;
+  padding: 0 14px 0 10px;
+  border: 1px solid var(--line);
+  border-top: 3px solid #fbd9bd;
+  border-radius: 12px 12px 4px 4px;
+  background: var(--bg);
+  box-shadow: 0 10px 30px -14px rgba(120, 80, 70, 0.55);
+  color: var(--ink);
+  font: 12px/1.2 var(--font-mono);
+  cursor: var(--cur-hover);
+}
+
+.win-dock button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.win-dock span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.win-dock svg,
+.case-cta svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+.win-dock svg {
+  color: var(--accent);
+}
+
+:root[data-theme="night"] .win-dock button {
+  border-color: var(--red);
+  border-radius: 0;
+  background: #07060a;
+  box-shadow: none;
+  color: var(--ink-soft);
+}
+
+:root[data-theme="night"] .win-dock svg {
+  color: var(--red);
+}
+
+@media (max-width: 700px) {
+  .win-dock {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    left: calc(var(--gutter) + 64px);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-top: 4px;
+    scrollbar-width: none;
+  }
+
+  .win-dock li {
+    flex: none;
+  }
+
+  .win-dock button {
+    max-width: 150px;
+  }
+}
+
+/* Dialog windows: the case study Properties windows and the maximize joke. */
+dialog.cw {
+  width: min(calc(100% - 24px), 760px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--card-edge);
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: 0 30px 80px -30px rgba(120, 80, 70, 0.5);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+
+dialog.cw::backdrop {
+  background: rgba(60, 40, 36, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+:root[data-theme="night"] dialog.cw {
+  border-color: var(--red);
+  border-radius: 0;
+  background: #07060a;
+  box-shadow: none;
+}
+
+:root[data-theme="night"] dialog.cw::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+html:has(dialog.cw[open]) {
+  overflow: hidden;
+}
+
+.cw-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: linear-gradient(90deg, #f9c9d4, #fbd9bd, #fbf1b8, #d3f3d2, #c6e6fb, #dcd0f7);
+  color: var(--ink);
+  font: 12px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+:root[data-theme="night"] .cw-bar {
+  border-bottom: 1px solid var(--line);
+  background: #07060a;
+  color: var(--ink-soft);
+}
+
+.cw-title {
+  flex: 1;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cw-body {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+
+.cw-file {
+  display: grid;
+  gap: 16px;
+}
+
+/* Order inside the window: title, picture, then the blurb. */
+.cw-file > .cw-name {
+  grid-area: 1 / 1;
+}
+
+.cw-file > .cw-shot {
+  grid-area: 2 / 1;
+}
+
+.cw-file > .cw-blurb {
+  grid-area: 3 / 1;
+}
+
+.cw-shot {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  place-items: center;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--line);
+}
+
+.cw-shot.is-pending {
+  background: repeating-linear-gradient(135deg, var(--line-soft) 0 10px, transparent 10px 20px);
+  color: var(--ink-soft);
+  font: 11px/1.4 var(--font-mono);
+  text-align: center;
+}
+
+.cw-name {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-theme="night"] .cw-name {
+  font-family: var(--font-gothic);
+}
+
+.cw-blurb {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.cw-rows {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.cw-rows div {
+  display: grid;
+  grid-template-columns: 6.5em 1fr;
+  gap: 14px;
+}
+
+.cw-rows dt {
+  color: var(--ink-soft);
+  font: 12px/1.9 var(--font-mono);
+}
+
+.cw-rows dd {
+  margin: 0;
+}
+
+.cw-mono {
+  font-family: var(--font-mono);
+}
+
+.cw-disclaimer {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  color: var(--ink-soft);
+  font: 12px/1.5 var(--font-mono);
+}
+
+.cw-foot {
+  display: grid;
+  gap: 14px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.cw-foot .cw-btn {
+  justify-self: start;
+}
+
+.cw-legend {
+  margin: 0 0 6px;
+  color: var(--ink-soft);
+  font: 12px/1.4 var(--font-mono);
+}
+
+.cw-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Icon links: a ribbon for awards, a newspaper for write-ups, a building for
+   the agency. Phones show the label beside the icon; wider screens show it as
+   a tooltip on hover or keyboard focus. */
+.cw-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  font: 11px/1.2 var(--font-mono);
+  text-decoration: none;
+  cursor: var(--cur-hover);
+}
+
+.cw-icon:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.cw-glyph {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--glyph) center / contain no-repeat;
+  mask: var(--glyph) center / contain no-repeat;
+}
+
+.cw-icon[data-kind="award"] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='5'/%3E%3Cpath d='M9 13.5 7.5 21 12 18.5 16.5 21 15 13.5'/%3E%3C/svg%3E");
+}
+
+.cw-icon[data-kind="press"] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M4 5h13v14H6a2 2 0 0 1-2-2z'/%3E%3Cpath d='M17 9h3v8a2 2 0 0 1-2 2'/%3E%3Cpath d='M7 9h7M7 12.5h7M7 16h4'/%3E%3C/svg%3E");
+}
+
+.cw-icon[data-kind="agency"] {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M4 20V8l8-4 8 4v12'/%3E%3Cpath d='M9 20v-5h6v5M8 10.5h.01M12 10.5h.01M16 10.5h.01'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="night"] .cw-icon {
+  border-radius: 0;
+  color: var(--cyan);
+}
+
+@media (min-width: 720px) {
+  .cw-file {
+    grid-template-columns: minmax(0, 360px);
+    align-items: start;
+  }
+
+  .cw-foot {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .cw-foot .cw-btn {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+}
+
+/* Tooltip labels only where there's a real hover; touch tablets keep the
+   label beside the icon. */
+@media (min-width: 720px) and (hover: hover) {
+  .cw-icon {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .cw-tip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    z-index: 2;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--bg);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cw-icon:is(:hover, :focus-visible) .cw-tip {
+    opacity: 1;
+  }
+
+  :root[data-theme="night"] .cw-tip {
+    border-radius: 0;
+    background: var(--cyan);
+    color: #07060a;
+  }
+}
+
+/* The maximize joke */
+dialog.win-joke {
+  width: min(calc(100% - 24px), 360px);
+}
+
+.win-joke p {
+  margin: 0;
+  padding: 24px 18px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+:root[data-theme="night"] .win-joke p {
+  font-family: var(--font-gothic);
+}
+
+/* Case cards: role, where it was made, the teaser, then one button. */
+.case-card .card-meta p.case-made {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+}
+
+.case-card .card-meta > div > p:last-of-type {
+  margin-bottom: 16px;
+}
+
+.case-cta {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.case-cta[hidden] {
+  display: none;
+}
+
+/* Night's NO_SIGNAL is only for cards without a preview image. */
+:root[data-theme="night"] .thumb.has-shot::after {
+  content: none;
+}
+
+.thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Preview images sit under a holographic glaze, the same foil as the resume stickers
+   (stickers.js moves --shine as the page scrolls). Hovering the card, or tabbing to its
+   link, wipes the glaze off and shows the clear picture. Touch has no hover, so there
+   the pictures are always clear. */
+@media (hover: hover) and (pointer: fine) {
+  .thumb[data-glaze] {
+    --shine: 50;
+    --wipe: linear-gradient(115deg, #000 44%, transparent 56%) 0% 0 / 300% 100% no-repeat;
+    isolation: isolate;
+  }
+
+  .thumb[data-glaze]::before,
+  :root .thumb[data-glaze]::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    content: "";
+    -webkit-mask: var(--wipe);
+    mask: var(--wipe);
+    transition:
+      -webkit-mask-position 0.8s cubic-bezier(0.45, 0, 0.2, 1),
+      mask-position 0.8s cubic-bezier(0.45, 0, 0.2, 1);
+    pointer-events: none;
+  }
+
+  /* The frost: softens the picture and washes it out. */
+  .thumb[data-glaze]::before {
+    background: rgba(255, 250, 252, 0.42);
+    -webkit-backdrop-filter: blur(2.5px) saturate(0.7);
+    backdrop-filter: blur(2.5px) saturate(0.7);
+  }
+
+  /* The foil. --shine runs -30 to 130; scaled to 0-100% so the gradient's seam never shows. */
+  :root .thumb[data-glaze]::after {
+    background: linear-gradient(115deg, #ffb3e6, #b3f0ff, #fff3a8, #c9ffd9, #d9b3ff, #ffb3e6, #b3f0ff)
+      calc((var(--shine) + 30) * 0.625%) 50% / 260% 260%;
+    mix-blend-mode: hard-light;
+    opacity: 0.55;
+  }
+
+  :root[data-theme="night"] .thumb[data-glaze]::before {
+    background:
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 3px),
+      rgba(8, 6, 14, 0.38);
+    -webkit-backdrop-filter: blur(1.5px) grayscale(0.85);
+    backdrop-filter: blur(1.5px) grayscale(0.85);
+  }
+
+  :root[data-theme="night"] .thumb[data-glaze]::after {
+    content: "";
+    background-image: linear-gradient(115deg, #ff2a4f, #7a2cff, #19e3f0, #ff2a4f, #7a2cff, #19e3f0, #ff2a4f);
+    mix-blend-mode: screen;
+    opacity: 0.4;
+  }
+
+  /* Night wipes in steps, like a bad signal locking on. */
+  :root[data-theme="night"] .thumb[data-glaze]::before,
+  :root[data-theme="night"] .thumb[data-glaze]::after {
+    transition-duration: 0.45s;
+    transition-timing-function: steps(7);
+  }
+
+  :root .card:is(:hover, :focus-within) .thumb[data-glaze]::before,
+  :root .card:is(:hover, :focus-within) .thumb[data-glaze]::after {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+
+  /* Motion off: the picture still clears, it just doesn't sweep. */
+  :root[data-motion="off"] .thumb[data-glaze]::before,
+  :root[data-motion="off"] .thumb[data-glaze]::after {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="on"]) .thumb[data-glaze]::before,
+  :root:not([data-motion="on"]) .thumb[data-glaze]::after {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .thumb[data-glaze]::before,
+  :root .thumb[data-glaze]::after {
+    display: none;
+  }
+}
+
+/* Grouped nav: Work and Artsy Fartsy are <details> dropdowns. Their summaries
+   take the same pill look as the plain links. */
+.nav-group {
+  position: relative;
+}
+
+.nav-group > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-group > summary::after {
+  content: "▾";
+  font-size: 0.75em;
+  margin-left: 0.2em;
+  opacity: 0.7;
+}
+
+.nav-group > summary:hover {
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 4px 18px -6px rgba(200, 160, 190, 0.45);
+}
+
+/* Night: the summary takes the same bar-cell look as the plain links. */
+:root[data-theme="night"] .nav-group > summary {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+}
+
+:root[data-theme="night"] .nav-group > summary:hover {
+  background: var(--red);
+  box-shadow: none;
+  color: #000;
+}
+
+/* The open highlight marks a desktop dropdown; folded groups are always open. */
+@media (min-width: 1141px) {
+  :root[data-theme="night"] .nav-group[open] > summary {
+    background: var(--red);
+    box-shadow: none;
+    color: #000;
+  }
+}
+
+:root[data-theme="night"] .nav-menu {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #07060a;
+  box-shadow: none;
+}
+
+:root[data-theme="night"] .nav-menu a {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+}
+
+.nav-group > summary:focus-visible,
+.nav-external:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+.nav-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  min-width: 13rem;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--card-edge);
+  border-radius: 14px;
+  background: rgba(247, 243, 238, 0.96);
+  box-shadow: 0 20px 60px -30px rgba(160, 120, 100, 0.45);
+}
+
+.nav-group[open] > .nav-menu {
+  display: block;
+}
+
+.nav-menu a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: inherit;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+.nav-menu a:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.nav-external::after {
+  content: " ↗";
+  font-size: 0.85em;
+}
+
+/* Folded menu (below 1140px): the top level lists first. A group's arrow opens
+   its children in a panel beside the menu (positioned by nav.js), and the
+   last item in that panel is the parent section itself. */
+@media (max-width: 1140px) {
+  .nav-group > summary {
+    display: flex;
+    padding: 10px 14px;
+    background: none;
+    box-shadow: none;
+  }
+
+  .nav-group > summary::after {
+    display: inline-block;
+    content: "›";
+  }
+
+  .nav-group[open] > summary::after {
+    transform: rotate(90deg);
+  }
+
+  /* The open panel covers the menu box, sliding in over the top-level list. */
+  .nav-group {
+    position: static;
+  }
+
+  .nav-menu {
+    inset: 0;
+    min-width: 0;
+    padding: 8px;
+    overflow-y: auto;
+    border-radius: 14px;
+    background: #f7f3ee;
+  }
+
+  .nav-group[open] > .nav-menu {
+    display: block;
+  }
+
+  .nav-menu a {
+    padding: 10px 14px;
+  }
+
+  .nav-menu li:last-child {
+    border-top: 1px solid var(--line);
+  }
+}
+

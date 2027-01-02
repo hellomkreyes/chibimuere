@@ -58,6 +58,8 @@ test("the latest message waits offscreen, then slides in when the window scrolls
     localStorage.setItem("chibi-motion", "on");
   });
   await page.goto("/");
+  // The home page's lower stylesheet (below.css) loads after first paint, so wait for it before the window is read.
+  await page.waitForFunction(() => [...document.styleSheets].some((sheet) => sheet.href?.includes("below")));
   await expect(page.locator("[data-msn]")).toHaveAttribute("data-section-ready", "");
   // Section code loads a screen early; the message stays tucked away until the window is in view.
   await expect(latestLine(page)).toHaveCSS("opacity", "0");

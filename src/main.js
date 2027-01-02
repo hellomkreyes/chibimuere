@@ -35,3 +35,16 @@ initPrintCv();
 initCases();
 initWindows();
 initAnnouncement();
+
+// Sections 6 onward of the stylesheet (below.css) load after first paint, so the header and hero are not held up.
+// Pages that link full.css up front (resume, 404) already have every rule, so this skips them.
+if (!document.querySelector('link[href*="full.css"]')) {
+  const loadBelow = () =>
+    import("./styles/below.css").then(() => {
+      // Sections measured before the rules arrived (ScrollTrigger, SplitText) need a refresh.
+      requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+    });
+  const afterLoad = () => (window.requestIdleCallback ? requestIdleCallback(loadBelow, { timeout: 1500 }) : setTimeout(loadBelow, 200));
+  if (document.readyState === "complete") afterLoad();
+  else window.addEventListener("load", afterLoad, { once: true });
+}
