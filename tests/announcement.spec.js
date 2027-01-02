@@ -120,6 +120,12 @@ test("with motion paused, one still centred message is left", async ({
   page,
 }) => {
   await open(page, "/", "day", "off");
+  // The home page's lower stylesheet loads after first paint, so wait for the paused setting and that sheet first.
+  await page.waitForFunction(
+    () =>
+      document.documentElement.dataset.motion === "off" &&
+      [...document.styleSheets].some((sheet) => sheet.href?.includes("below")),
+  );
   const bar = page.locator(".announcement-bar");
   expect(
     await page
