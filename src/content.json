@@ -429,17 +429,6 @@
           "show": true
         },
         {
-          "title": "The Tech Witch&apos;s README",
-          "type": "Beginner&apos;s Manual",
-          "year": "2026",
-          "glyph": "✦",
-          "description": "A beginner&apos;s manual to tech witchcraft, laid out like a README.",
-          "link": "/readme/",
-          "shot": "/projects/readme.webp",
-          "writeup": "",
-          "show": true
-        },
-        {
           "title": "Seven Moons",
           "type": "3D Folklore",
           "year": "2026",
@@ -470,17 +459,6 @@
           "description": "A GSAP study in haunted websites and cursed tapes.",
           "link": "https://tv.chibimuere.com/",
           "shot": "/projects/kaidenpa.webp",
-          "writeup": "",
-          "show": true
-        },
-        {
-          "title": "Your phone is a lasagna",
-          "type": "Explainer",
-          "year": "2026",
-          "glyph": "✦",
-          "description": "Scroll to cut a phone open, layer by layer. Three ways, from “I'm 5” to nerdy.",
-          "link": "/lasagna/",
-          "shot": "/projects/lasagna.webp",
           "writeup": "",
           "show": true
         },
