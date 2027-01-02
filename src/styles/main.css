@@ -5426,6 +5426,8 @@ h2 em {
   scroll-behavior: auto;
 }
 
+.is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused; }
+
 :root[data-motion="off"] .fly {
   display: none;
 }
