@@ -63,4 +63,6 @@ export function initMotion() {
     if (!root.dataset.motion) sync();
   });
   syncButtons(motionEnabled());
+  // Lazy: keeps the first visit under budget; the pause can wait a moment.
+  import("./offscreen-loops.js").then((m) => m.pauseOffscreenLoops());
 }
