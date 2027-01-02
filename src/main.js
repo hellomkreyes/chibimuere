@@ -37,8 +37,8 @@ initWindows();
 initAnnouncement();
 
 // Sections 6 onward of the stylesheet (below.css) load after first paint, so the header and hero are not held up.
-// Pages that link below.css up front (resume, 404) already have it, so this skips them.
-if (!document.querySelector('link[href*="below.css"]')) {
+// Pages that link full.css up front (resume, 404) already have every rule, so this skips them.
+if (!document.querySelector('link[href*="full.css"]')) {
   const loadBelow = () =>
     import("./styles/below.css").then(() => {
       // Sections measured before the rules arrived (ScrollTrigger, SplitText) need a refresh.
