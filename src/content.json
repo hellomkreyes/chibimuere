@@ -429,17 +429,6 @@
           "show": true
         },
         {
-          "title": "The Tech Witch&apos;s README",
-          "type": "Beginner&apos;s Manual",
-          "year": "2026",
-          "glyph": "✦",
-          "description": "A beginner&apos;s manual to tech witchcraft, laid out like a README.",
-          "link": "/readme/",
-          "shot": "/projects/readme.webp",
-          "writeup": "",
-          "show": true
-        },
-        {
           "title": "Seven Moons",
           "type": "3D Folklore",
           "year": "2026",
@@ -474,49 +463,41 @@
           "show": true
         },
         {
-          "title": "Your phone is a lasagna",
-          "type": "Explainer",
+          "title": "Sacred Geometry",
+          "type": "Living Geometry",
           "year": "2026",
-          "glyph": "✦",
-          "description": "Scroll to cut a phone open, layer by layer. Three ways, from “I'm 5” to nerdy.",
-          "link": "/lasagna/",
-          "shot": "/projects/lasagna.webp",
-          "writeup": "",
-          "show": true
-        },
-        {
-          "title": "The Soft Launch",
-          "type": "Vibe Coding",
-          "year": "2026",
-          "glyph": "✦",
-          "description": "A study in first impressions: the first chibimuere.com, my first vibe-coded stab.",
-          "link": "scaffold.html",
-          "shot": "/projects/soft-launch.webp",
-          "writeup": "",
-          "show": true
-        },
-        {
-          "title": "Hexley.exe",
-          "type": "Resident Tech Witch",
-          "year": "2026",
-          "glyph": "✦",
-          "description": "A friendly spoop for web makers. Strange, accessible interfaces.",
-          "link": "https://github.com/hellomkreyes/Hexley.exe",
+          "description": "Eleven sacred shapes in living light, each one breathing its own music.",
+          "link": "https://grim.chibimuere.com/sacred-geometry/",
           "newTab": true,
-          "shot": "/projects/hexley.webp",
-          "writeup": "",
+          "shot": "/projects/sacred-geometry.webp",
           "show": true
         },
         {
-          "title": "Give with Intention",
-          "type": "Pledge Tool",
+          "title": "Ceromancy",
+          "type": "Candle Reading",
           "year": "2026",
-          "glyph": "✦",
-          "description": "Use AI to save time? Pledge some of what you pay, then find GTA volunteer spots.",
-          "link": "https://hellomkreyes.github.io/its-giving/",
+          "description": "Read a candle's flame, wick and wax. Then guess who's talking.",
+          "link": "https://grim.chibimuere.com/ceromancy/",
           "newTab": true,
-          "shot": "/projects/give.webp",
-          "writeup": "",
+          "shot": "/projects/ceromancy.webp",
+          "show": true
+        },
+        {
+          "title": "Rediscovering the Babaylan",
+          "type": "3D Grimoire",
+          "year": "2026",
+          "description": "The Spanish got a lot of it wrong. A 3D grimoire with a map.",
+          "link": "/babaylan/",
+          "shot": "/projects/babaylan.webp",
+          "show": true
+        },
+        {
+          "title": "What feeling consumes you",
+          "type": "Quiet Page",
+          "year": "2026",
+          "description": "A quiet page for a heavy moment, with a lotus that breathes with you.",
+          "link": "/exhale/",
+          "shot": "/projects/exhale.webp",
           "show": true
         },
         {
