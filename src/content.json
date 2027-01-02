@@ -407,14 +407,13 @@
       "pagerLabel": "Choose a project",
       "projects": [
         {
-          "title": "Seven Moons",
-          "type": "3D Folklore",
-          "year": "2026",
+          "title": "En Lune",
+          "type": "Fashion Quiz",
+          "year": "2027",
           "glyph": "✦",
-          "description": "Bakunawa ate the moons. Bang pots to the beat and get them back.",
-          "link": "/seven-moons/",
-          "shot": "/projects/seven-moons.webp",
-          "writeup": "",
+          "description": "Paint 22 looks. Guess the house.",
+          "link": "/sketchbook/",
+          "shot": "/projects/en-lune.webp",
           "show": true
         },
         {
@@ -436,6 +435,17 @@
           "description": "A beginner&apos;s manual to tech witchcraft, laid out like a software README.",
           "link": "/readme/",
           "shot": "/projects/readme.webp",
+          "writeup": "",
+          "show": true
+        },
+        {
+          "title": "Seven Moons",
+          "type": "3D Folklore",
+          "year": "2026",
+          "glyph": "✦",
+          "description": "Bakunawa ate the moons. Bang pots to the beat and get them back.",
+          "link": "/seven-moons/",
+          "shot": "/projects/seven-moons.webp",
           "writeup": "",
           "show": true
         },

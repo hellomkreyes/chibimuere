@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonlit fashion sketchbook</title>
+<meta name="claude:search" content="An illustrated guide to the couture, art and pop culture references behind Sailor Moon, drawn as brush-and-ink fashion posters with one flat colour each. Plates paint themselves in; guess the fashion house, then pop open fact bubbles about the clothes and the manga's author, in the spirit of pop-up music videos. Covers Dior, Chanel, Mugler, Versace, Lacroix, Saint Laurent and Mucha.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,800;1,6..96,500&family=Caveat:wght@500;700&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fdfdfb;--ink:#12100f;--soft:#55525a;--line:#d8d6d0;--red:#b01e3a;--focus:#31418f;
+--disp:"Bodoni Moda",Didot,Georgia,serif;--hand:"Caveat","Bradley Hand",cursive;--body:"Karla",system-ui,sans-serif;color-scheme:light}
+/* layout: title, one open plate beside its notes, a wall of small posters */
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
+main,header,footer{max-width:1120px;margin:0 auto;padding:0 20px}
+header{padding-top:32px}
+h1{font:800 clamp(2.6rem,9vw,5.6rem)/.95 var(--disp);margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1 em{font-weight:500}
+h2{font:800 2rem/1.1 var(--disp);margin:72px 0 6px}
+header .intro>p:first-child,.lead{max-width:60ch;margin:14px 0}
+.count{font:700 1.5rem var(--hand);color:var(--red)}
+button{font:700 .95rem var(--body);color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:9px 14px;cursor:pointer;min-height:44px}
+button:hover:not(:disabled){background:#eeedf0}
+button[aria-pressed="true"],button[aria-pressed="true"]:hover{background:var(--ink);color:var(--paper)}
+button:disabled{cursor:default;color:var(--soft);border-color:var(--line)}
+button:focus-visible,a:focus-visible,h3:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+a{color:var(--focus)}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}h2:focus{outline:none}
+.spread{margin-top:20px;scroll-margin-top:12px}
+#stage{position:relative;aspect-ratio:2/3}
+#stage>svg{display:block;width:100%;height:100%}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.spot{transition:fill .6s}
+.intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center}
+.pin{position:absolute;width:32px;height:32px;min-height:0;margin:-16px 0 0 -16px;padding:0;border-radius:50%;background:var(--red);color:#fff;border:2px solid #fff;font:700 .9rem/1 var(--body);display:grid;place-items:center;z-index:1}
+.pin:hover:not(:disabled){background:#8c1630}
+.pin[aria-pressed="true"],.pin[aria-pressed="true"]:hover{background:var(--ink);color:#fff}
+.pin svg{width:16px;height:16px;fill:currentColor}
+.bubble{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;margin:0;padding:14px 18px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);outline:3px solid var(--paper);border-radius:16px;font-size:1rem;line-height:1.42;text-align:left}
+.bubble svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bubble.nk{background:var(--ink);color:var(--paper)}.bubble.nk svg{fill:#f2c230;stroke:none}
+#stage .bubble.pic{grid-template-columns:112px minmax(0,1fr);align-items:center;padding:10px 14px 10px 10px}
+.bubble.pic img{display:block;width:112px;height:auto;border-radius:8px}.bubble small{display:block;margin-top:8px;font-size:.8rem;line-height:1.3;color:var(--soft)}
+details li small{font-size:.8rem;color:var(--soft)}
+.bubble.still{transform:rotate(1.4deg)}
+#stage .bubble{position:absolute;z-index:2;transform:rotate(-1.2deg);transform-origin:var(--tail) -20px;animation:pop .42s cubic-bezier(.3,1.9,.5,1)}
+#stage .bubble.up{transform-origin:var(--tail) calc(100% + 20px)}#stage .bubble.nk{transform:rotate(1.2deg)}
+#stage .bubble::before{content:"";position:absolute;left:calc(var(--tail) - 12px);top:-13px;width:18px;height:18px;background:inherit;border:solid var(--ink);border-width:3px 0 0 3px;transform:rotate(45deg) skew(12deg,12deg)}
+#stage .bubble.up::before{top:auto;bottom:-13px;border-width:0 3px 3px 0}
+#stage .bubble.flat::before{display:none}
+@keyframes bob{50%{transform:translateY(6px)}}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-5deg)}}
+.popbar{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:12px 0 0}.popbar[hidden]{display:none}
+.popbar button{background:var(--red);border-color:var(--red);color:#fff}.popbar button:hover:not(:disabled){background:#8c1630}
+.popbar span{font:500 1.35rem var(--hand);color:var(--soft)}
+.real{float:right;width:min(42%,230px);margin:0 0 10px 18px}.real img{display:block;width:100%;height:auto;border:2px solid var(--ink)}
+.real figcaption{font-size:.85rem;line-height:1.35;margin-top:6px}#notes::after{content:"";display:block;clear:both}
+#creditlist li{margin-bottom:6px;overflow-wrap:anywhere}
+.art-link{display:block;margin-bottom:8px;font-weight:700}
+details{margin:12px 0}summary{cursor:pointer;font-weight:700;min-height:32px}
+summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px;min-height:44px}
+h3{font:800 clamp(1.9rem,4vw,2.8rem)/1.05 var(--disp);margin:0 0 4px;text-wrap:balance}
+.who{font:500 1.45rem/1.2 var(--hand);color:var(--soft);margin:0 0 18px}
+.quiz{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.quiz .yes{background:#1f6b45;border-color:#1f6b45;color:#fff}.quiz .no{text-decoration:line-through;color:var(--red);border-color:var(--red)}
+.answer{font:italic 500 1.6rem/1.25 var(--disp);margin:18px 0 8px}
+.stamp{display:inline-block;font:700 .9rem var(--body);border:2px solid currentColor;padding:3px 9px;transform:rotate(-2deg);color:var(--red)}
+.stamp.published{color:var(--focus)}.stamp.fan{color:var(--soft);border-style:dashed}
+details ol{padding-left:22px;margin:8px 0}details li{margin:6px 0}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:22px;flex-wrap:wrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 20px}
+.thumb{border:0;padding:0 0 8px;text-align:left;display:block;line-height:1.2;background:none}
+.thumb:hover:not(:disabled){background:none}
+.thumb img{display:block;width:100%;aspect-ratio:2/3;transition:transform .35s}
+.thumb:hover img{transform:translateY(-6px) rotate(-.6deg)}
+.thumb span{display:block;font:700 1.15rem/1.15 var(--disp);margin-top:8px}
+.thumb small{font:500 1.15rem var(--hand);color:var(--soft)}
+.thumb.seen small{color:var(--red)}
+.thumb[aria-current="true"] span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+footer{padding-top:48px;padding-bottom:56px;color:var(--soft);font-size:.92rem}
+footer p{max-width:75ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:760px){.intro{grid-template-columns:1fr;gap:18px}.bubble{font-size:.95rem;padding:12px 14px}.scene{grid-template-columns:1fr;gap:20px}.wall{grid-template-columns:1fr 1fr;gap:24px 14px}}
+/* each plate is one pinned scene. Scrolling paints it, pops the clues, then asks the question */
+.bar{display:none}.easel{display:block}
+@media (max-width:760px) and (orientation:portrait) and (min-height:440px), (min-width:761px) and (min-height:520px){
+html{scroll-snap-type:y proximity}
+.popbar,.tools,.nav{display:none!important}
+.more{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;height:26px}
+#moons{display:flex;gap:7px;align-items:center}#moons svg{width:17px;height:17px;fill:none;stroke:#8a8790;stroke-width:1.5;transition:transform .3s}
+#moons .lit{stroke:var(--ink)}#moons .lit path{fill:#f2c230;stroke:none}#moons .now{transform:scale(1.4);margin:0 3px}
+#more{font:700 1.3rem/1 var(--hand)}#more i{display:inline-block;font-style:normal;margin-left:6px;animation:bob .9s ease-in-out 5}
+.bar button{min-height:48px;padding:8px 12px}.bar #go{background:var(--red);border-color:var(--red);color:#fff}
+.sheet.done #ask{display:none}.sheet .answer{margin:2px 0 8px;font-size:1.45rem}.sheet .verdict{font:700 1.4rem/1.1 var(--hand);color:var(--red);margin:0}
+.sheet .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px}
+.snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always}
+.bar #moons{min-height:17px}
+}
+@media (max-width:760px) and (orientation:portrait) and (min-height:440px){
+.spread{display:block;position:relative;margin:20px -20px 0;--step:62svh;scroll-margin-top:0}
+.scene{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);padding:14px 20px 0;gap:0;align-items:stretch;background:var(--paper)}
+.scene>.art,.scene>.words{display:contents}
+.title,.easel,.sheet,.bar{grid-column:1}
+.title{grid-row:1;position:relative;z-index:1}.title h3{font-size:clamp(1.5rem,7vw,2rem)}.title .who{font-size:1.25rem;margin:0 0 8px}
+.easel{grid-row:2;min-height:0;container-type:size;display:grid;justify-items:center;align-items:start}
+#stage{width:min(100cqw,66.6cqh)}
+.bar{grid-row:3;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:8px;margin:0 -20px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:2px solid var(--ink);z-index:4}
+.sheet{grid-row:2;align-self:end;max-height:100%;overflow:auto;margin:0 -20px;padding:16px 20px;background:var(--paper);border-top:3px solid var(--ink);z-index:3;transform:translateY(105%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1),visibility 0s .45s}
+.sheet.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+}
+@media (min-width:761px) and (min-height:520px){
+.spread{display:block;position:relative;margin-top:12px;scroll-margin-top:0}
+.scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;grid-template-rows:minmax(0,1fr);align-items:stretch;padding:12px 0;background:var(--paper)}
+.art,.words{min-height:0;min-width:0;height:100%}
+.easel{height:100%;container-type:size;display:grid;justify-items:center;align-items:center}
+#stage{width:min(100cqw,66.6cqh)}
+.words{display:flex;flex-direction:column;padding-top:min(8vh,64px)}
+.bar{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:8px;max-width:480px;padding:10px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.sheet{flex:1;min-height:0;overflow:auto;padding:16px 4px;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.sheet.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s}
+}
+
+/* ---- En Lune: the magazine skin ---- */
+body{overflow-x:clip}
+:root{--a:#e0559a;--on:#12100f;--tint:#f6c9df}
+header{max-width:none;padding:0}
+.cover,.howto{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;scroll-snap-align:start}
+.cover{background:#f4efe7}
+.cover .blk{position:absolute}.cover .check{position:absolute;right:16%;top:34%;width:24%;height:34%;background:repeating-conic-gradient(#12100f 0 25%,#f4efe7 0 50%) 0 0/64px 64px}
+.cover img{position:absolute;height:auto;pointer-events:none}
+.c1{left:2%;bottom:-4%;height:78%!important;z-index:1}.c2{right:15%;top:2%;height:80%!important;z-index:1}
+.cover h1{position:absolute;left:24%;top:30%;z-index:3;margin:0;font:600 min(21vw,28vh)/.76 var(--disp);font-variation-settings:"opsz" 28;letter-spacing:-.04em;text-shadow:0 0 14px #f4efe7,0 0 5px #f4efe7}
+.cover h1 span{display:block}
+.cover .issue{position:absolute;left:24%;top:calc(30% + min(33vw,44vh));z-index:3;margin:0;font:700 .85rem var(--body);letter-spacing:.2em;text-transform:uppercase;background:#f4efe7;padding:4px 10px}
+.cover .num{position:absolute;left:4%;top:4%;margin:0;font:500 clamp(3rem,13vh,8rem)/1 var(--disp)}
+.cover .num small{display:block;font:700 .75rem var(--body);letter-spacing:.16em;text-transform:uppercase}
+.cover .line{position:absolute;right:2%;top:6%;width:12%;min-width:130px;margin:0;font:italic 500 1.35rem/1.25 var(--disp)}
+.cta{position:absolute;right:4%;bottom:5%;z-index:4;background:var(--ink);color:#fff;border:2px solid var(--ink);padding:12px 24px;min-height:48px}
+button.cta:hover:not(:disabled){background:#3a3436}
+.howto{height:auto;min-height:100vh;min-height:100svh;background:#e9e4dc;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:18px 32px;align-content:center;padding:32px max(20px,calc(50vw - 560px))}
+.howto h2{grid-column:1/-1;justify-self:center;margin:0 0 8px;display:flex;transform:rotate(-4deg)}
+.howto h2 span{display:inline-block;width:clamp(28px,4.4vw,56px);text-align:center;font:800 clamp(1.5rem,4vw,3.2rem)/1.7 var(--disp);background:#55515a;color:#fff;transform:skewY(-12deg)}
+.howto h2 span:nth-child(odd){background:var(--ink);transform:skewY(12deg)}.howto h2 span.sp{background:none;width:14px}
+.card{position:relative;background:#fff;padding:16px 20px;box-shadow:0 6px 18px rgba(0,0,0,.14);transform:rotate(-2deg)}
+.card:nth-of-type(even){transform:rotate(1.6deg)}
+.card::before{content:"";position:absolute;top:-11px;left:38%;width:76px;height:22px;background:rgba(217,196,140,.75)}
+.card b{display:block;font:800 1.35rem/1.15 var(--disp)}.card i{font:italic 500 2.6rem/1 var(--disp);color:#a3285f}.card p{margin:4px 0 0;font-size:.95rem;line-height:1.4}
+.card.c-1{grid-column:1;grid-row:2}.card.c-2{grid-column:1;grid-row:3}.card.c-3{grid-column:3;grid-row:2}.card.c-4{grid-column:3;grid-row:3}
+.howto>img{grid-column:2;grid-row:2/4;justify-self:center;align-self:end;height:min(58vh,540px);width:auto;max-width:100%;object-fit:contain}
+.howto .foot{grid-column:1/-1;display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap}
+.howto .foot p{margin:0;max-width:62ch;font-size:.95rem}.howto .cta{position:static}
+@media (min-width:761px) and (min-height:520px){.spread{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}.scene{padding-left:max(20px,calc(50vw - 540px));padding-right:max(20px,calc(50vw - 540px))}}
+.done .easel{background:none}
+.folio{margin:0 0 2px;font:700 .75rem var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.title h3{font:italic 500 clamp(2.2rem,4.6vw,4.2rem)/.98 var(--disp);font-variation-settings:"opsz" 40}
+.title h3::after{content:"";display:block;width:96px;height:10px;background:var(--a);margin:8px 0 6px}
+.quiz{display:block;counter-reset:q}
+.quiz button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-top:1px solid var(--ink);background:none;text-align:left;padding:8px 2px;min-height:50px;font:italic 500 1.7rem/1.1 var(--disp)}
+.quiz button::after{content:"→";font:400 1rem var(--body)}
+.quiz button:hover:not(:disabled){background:var(--tint)}
+.quiz button[data-o=""]{width:auto;display:inline-flex;border:1px solid var(--ink);margin-top:10px;padding:8px 20px;font:700 .95rem var(--body)}
+.quiz button[data-o=""]::after{content:""}
+.quiz .yes{background:#1f6b45;color:#fff;padding:8px 10px}.quiz .no{color:#8c1630}
+.pin,.pin:hover:not(:disabled){background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 3px var(--a)}
+.pin[aria-pressed="true"],.pin[aria-pressed="true"]:hover{background:var(--a);color:var(--on)}
+.popbar button,.popbar button:hover:not(:disabled),.bar #go,.bar #go:hover:not(:disabled){background:var(--a);border-color:var(--a);color:var(--on)}
+.scene,.easel{transition:background-color .6s}
+#stage>svg,#stage canvas{mix-blend-mode:multiply}
+.done .scene,.done .easel{background-color:var(--tint)}
+.done .who,.done .folio{color:var(--ink)}
+.finale{margin:56px calc(50% - 50vw) 0;padding:48px max(20px,calc(50vw - 560px)) 56px;color:#fff;background:radial-gradient(ellipse 60% 55% at 50% 0,#6d5f55,#100c0d 70%) #100c0d}
+.finale h2{margin:0;font:italic 500 clamp(3rem,9vw,6rem)/.95 var(--disp)}
+.finale .count{color:#f2c230}
+.finale button:not(.thumb){background:none;color:#fff;border-color:#fff}
+.finale button[aria-pressed="true"]:not(.thumb){background:#fff;color:var(--ink)}
+.finale .thumb,.finale .thumb small{color:#fff}
+.finale .thumb.seen small{color:#f2c230}
+.finale .thumb img{aspect-ratio:2/3;object-fit:contain;object-position:bottom;border-bottom:6px solid var(--a);background:radial-gradient(ellipse 55% 40% at 50% 60%,rgba(255,244,225,.42),transparent 70%)}
+.finale .thumb:not(.seen) img{filter:brightness(0) invert(.36)}
+.finale button:focus-visible,.finale h2:focus-visible{outline-color:#f2c230}
+@media(max-width:760px){
+.c1{left:-30%;height:44%!important;bottom:-3%}.c2{right:-8%;top:3%;height:50%!important}
+.cover .check{right:0;top:38%;width:38%;height:20%;background-size:48px 48px}
+.cover h1{left:auto;right:5%;top:52%;font-size:min(27vw,16vh);text-align:left}
+.cover .issue{left:auto;right:4%;top:calc(52% + min(43vw,27vh));max-width:64%;font-size:.7rem}
+.cover .line{display:none}.cover .num{font-size:3rem}
+.howto{display:flex;flex-direction:column;gap:14px;padding:28px 20px;justify-content:center}
+.howto>img{display:none}.howto h2{align-self:center}.card{padding:10px 16px}.card i{float:left;margin-right:12px;font-size:2.2rem}.card p{font-size:.88rem}.card b{font-size:1.15rem}
+.howto .foot{flex-direction:column;gap:12px}.howto .foot p{font-size:.85rem}
+.quiz button{font-size:1.35rem;min-height:46px}
+.title h3::after{display:none}
+}
+@media (max-width:760px) and (orientation:portrait) and (min-height:440px){
+.done .sheet,.done .bar{background:var(--tint)}
+.title h3{font-size:clamp(1.6rem,8vw,2.2rem)}.folio{display:none}
+}
+
+/* ---- the polish: straight lines, hairlines, small caps, no handwriting ---- */
+:root{--hand:"Bodoni Moda",Didot,Georgia,serif}
+button{font:700 .74rem var(--body);letter-spacing:.14em;text-transform:uppercase;border-width:1px}
+.howto{display:grid;grid-template:none;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:72px;align-items:center;background:#f4efe7}
+.howto>img{display:block;grid-area:auto;justify-self:end;align-self:end;height:min(86svh,720px);margin-bottom:-32px}
+.guide{max-width:460px}.kicker{margin:0;font:700 .72rem var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.howto h2{display:block;justify-self:start;align-self:flex-start;text-align:left;transform:none;margin:4px 0 20px;font:italic 500 clamp(2.6rem,5vw,4rem)/1 var(--disp)}
+.howto ol{list-style:none;margin:0 0 24px;padding:0}
+.howto li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:12px 0;border-top:1px solid var(--line)}.howto li:last-child{border-bottom:1px solid var(--line)}
+.howto li i{grid-row:1/3;font:italic 500 1.25rem/1.3 var(--disp)}.howto li b{font:700 .76rem/1.9 var(--body);letter-spacing:.18em;text-transform:uppercase}.howto li span{font-size:.95rem;color:var(--soft)}
+.howto .cta{position:static;width:100%}
+.more-about{margin:12px 0 0;text-align:center}.more-about p{text-align:left;font-size:.9rem}
+summary{font:700 .74rem var(--body);letter-spacing:.14em;text-transform:uppercase;min-height:44px;line-height:44px}
+footer{padding-top:32px}footer>details{margin:0;border-top:1px solid var(--line)}footer>details:last-child{border-bottom:1px solid var(--line)}
+footer summary{display:flex;justify-content:space-between;list-style:none;color:var(--ink)}footer summary::-webkit-details-marker{display:none}
+footer summary::after{content:"+";font:300 1.3rem/44px var(--body)}footer details[open]>summary::after{content:"–"}
+footer dt{font-weight:700;color:var(--ink)}footer dd{margin:0 0 10px}
+.cta{font-size:.74rem}
+.who,.thumb small,#more,.count,.popbar span{font-style:italic;font-weight:500}.who{font-size:1.15rem}#more{font-size:1.05rem}.count{font-size:1.2rem}
+.sheet .verdict{font:italic 500 1.1rem var(--disp)}
+#stage .bubble,#stage .bubble.nk,.bubble.still{transform:none;border-width:1px;outline:0;border-radius:2px;box-shadow:0 10px 30px rgba(18,16,15,.18);font-size:.95rem}
+#stage .bubble::before{border-width:1px 0 0 1px}#stage .bubble.up::before{border-width:0 1px 1px 0}
+.bubble b{letter-spacing:.04em}.bubble.pic img{border-radius:0}
+.stamp{transform:none;border-width:1px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+.thumb:hover img{transform:translateY(-6px)}.thumb{letter-spacing:0;text-transform:none}
+.bar{border-width:1px!important}
+@media(max-width:760px){
+.howto{display:flex;flex-direction:column;justify-content:center;gap:0;padding:24px 28px}.howto>img{display:none}
+.guide{width:100%}.howto h2{font-size:2.6rem;margin-bottom:14px}.howto li{padding:9px 0}.howto ol{margin-bottom:18px}
+}
+
+.pick{height:100vh;height:100svh;min-height:540px;display:flex;flex-direction:column;align-items:center;padding:32px 20px 24px;scroll-snap-align:start;background:var(--paper)}
+.pick h2{margin:4px 0 24px;font:italic 500 clamp(2.2rem,4.6vw,3.6rem)/1.05 var(--disp);text-align:center}
+.sets{flex:1;min-height:0;width:100%;max-width:1080px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+button.set{display:flex;flex-direction:column;min-height:0;padding:0;border:1px solid var(--line);background:#f4efe7;text-transform:none;letter-spacing:0;text-align:left}
+button.set:hover:not(:disabled){background:#efe8dd;border-color:var(--ink)}
+.set img{flex:1;min-height:0;width:100%;object-fit:contain;object-position:bottom;padding-top:16px;border-bottom:8px solid var(--c);transition:transform .5s}
+.set:hover img{transform:scale(1.03)}
+.set .t{display:block;padding:14px 18px 16px;background:var(--paper)}
+.set b{display:block;font:italic 500 1.7rem/1.1 var(--disp)}.set .t>span{display:block;font:400 .9rem/1.4 var(--body);color:var(--soft);margin:4px 0 8px}
+.set small{display:block;font:700 .7rem var(--body);letter-spacing:.18em;text-transform:uppercase}
+@media(max-width:760px){
+.pick{padding:24px 16px 16px}.pick h2{font-size:2rem;margin-bottom:16px}
+.sets{grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:12px}
+button.set{flex-direction:row-reverse;overflow:hidden}
+.set img{flex:none;width:34%;height:100%;padding:8px 0 0;border-bottom:0;border-left:8px solid var(--c);background:#f4efe7}
+.set .t{flex:1;align-self:center;padding:8px 14px;background:none}.set b{font-size:1.35rem}.set .t>span{font-size:.82rem}
+}
+@media (max-width:760px) and (orientation:portrait) and (min-height:440px){.folio{display:block;font-size:.65rem;margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#again{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="cover">
+    <div class="blk" style="left:3%;bottom:0;width:32%;height:56%;background:#e0559a"></div>
+    <div class="blk" style="right:17%;top:0;width:34%;height:66%;background:#a9a6d6"></div>
+    <div class="check"></div>
+    <img class="c2" src="art/cut-neo-queen.webp" alt="">
+    <img class="c1" src="art/cut-koan.webp" alt="">
+    <p class="num">22<small>looks, decoded</small></p>
+    <p class="line">The sailor suit was only the beginning.</p>
+    <h1 aria-label="En Lune: who dressed the Moon?"><span aria-hidden="true">EN</span><span aria-hidden="true">LUNE</span></h1>
+    <p class="issue">The Winter Solstice Collection</p>
+    <button class="cta" id="openissue">Open the issue</button>
+  </div>
+  <section class="howto" id="how" aria-labelledby="howh">
+    <img src="art/cut-pluto-chains.webp" alt="">
+    <div class="guide"><p class="kicker">Before you begin</p><h2 id="howh" tabindex="-1">How to play</h2>
+    <ol><li><i aria-hidden="true">I</i><b>Scroll</b><span>The look paints itself.</span></li><li><i aria-hidden="true">II</i><b>Tap the dots</b><span>Each opens a clue.</span></li><li><i aria-hidden="true">III</i><b>Guess</b><span>Name the fashion house.</span></li><li><i aria-hidden="true">IV</i><b>Reveal</b><span>The story and its source.</span></li></ol>
+    <button class="cta" id="start">Choose a quiz</button>
+    <details class="more-about"><summary>About this issue</summary><p>Naoko Takeuchi loved fashion, and her manga can read like a sketchbook. Three quizzes trace what may have caught Naoko’s eye.</p></details></div>
+  </section>
+  <section class="pick" id="pick" aria-labelledby="pickh">
+    <p class="kicker">Three short quizzes</p><h2 id="pickh" tabindex="-1">Choose your collection</h2>
+    <div class="sets" id="sets"></div>
+  </section>
+</header>
+<main>
+  <section class="spread" id="track" aria-label="Open look"><div class="scene">
+    <div class="art">
+      <div class="easel"><div id="stage"></div></div>
+      <div class="popbar" id="popbar" hidden><button id="popnext">Next clue</button><span id="popn"></span></div>
+      <div class="tools"><button id="swap" aria-pressed="false">Runway colour</button><button id="again">Paint again</button></div>
+    </div>
+    <div class="words">
+      <div class="title"><p class="folio" id="folio"></p><h3 id="name" tabindex="-1"></h3>
+      <p class="who" id="who"></p></div>
+      <div class="sheet" id="sheet"><div id="ask"></div>
+      <div id="notes"></div></div>
+      <div class="nav"><button id="prev">← Previous look</button><button id="next">Next look →</button></div>
+      <div class="bar"><div class="more"><span id="moons" role="img"></span><span id="more" aria-hidden="true"></span></div><button id="back" aria-label="Previous look">←</button><button id="go"></button><button id="all">All looks</button></div>
+      <p class="sr" aria-live="polite" id="live"></p>
+    </div></div>
+  </section>
+  <section class="finale" aria-labelledby="walltop">
+    <h2 id="walltop" tabindex="-1">The finale</h2>
+    <p class="lead">Solve a look to bring it into the light.</p>
+    <div class="count" id="count" aria-live="polite"></div>
+        <div class="filters" id="filters"></div>
+    <div class="wall" id="wall"></div>
+  </section>
+</main>
+<footer>
+  <details><summary>What the labels mean</summary><dl><dt>Creator’s note</dt><dd>A publication quotes Naoko Takeuchi.</dd><dt>Published match</dt><dd>A publication pairs the two.</dd><dt>Fan spotting</dt><dd>A side-by-side comparison only.</dd></dl></details>
+  <details id="credits"><summary>Picture sources</summary><p>Shown small for comparison. Rights stay with their owners. CBR names no scanner or photographer.</p><ol id="creditlist"></ol></details>
+  <details><summary>About the art and the author</summary><p>The plates are AI-assisted illustrations of anonymous figures; the colours are our interpretation. The Mucha prints are public domain. An unofficial fan study of Sailor Moon, which belongs to Naoko Takeuchi and its rights holders.</p>
+  <p>On Naoko: <a href="https://en.wikipedia.org/wiki/Naoko_Takeuchi" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://www.omc.obta.al.uw.edu.pl/myth-survey/item/1401" target="_blank" rel="noopener">Our Mythical Childhood</a> · <a href="https://www.encyclopedia.com/arts/culture-magazines/takeuchi-naoko" target="_blank" rel="noopener">Encyclopedia.com</a> · <a href="https://www.cbr.com/naoko-takeuchi-sailor-moon-creator-fun-facts-trivia/" target="_blank" rel="noopener">CBR</a> · <a href="https://jezebel.com/the-haute-couture-history-of-sailor-moon-1844488914" target="_blank" rel="noopener">Jezebel</a><br>On manga and fashion drawing: <a href="https://artsandculture.google.com/story/dQWBMjmmu_FlIw" target="_blank" rel="noopener">Google Arts &amp; Culture</a>. The sketchbook reading is our own.</p></details>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="paint.js"></script>
+<script>
+// c: [series colour, runway colour]; pins are in the drawing's 1024 x 1536 space, one per note
+const LOOKS=[
+ {
+  "id": "serenity",
+  "n": "The column gown",
+  "who": "Princess Serenity",
+  "h": "Dior, Spring/Summer 1992",
+  "q": [
+   "Dior",
+   "Givenchy",
+   "Valentino"
+  ],
+  "t": "published",
+  "url": "https://www.cbr.com/sailor-moon-inspired-real-fashion/",
+  "notes": [
+   "Empire waist set high, like a Greek column.",
+   "Gold moulding across the bust. Jezebel describes an egg-and-dart pattern borrowed from classical architecture.",
+   "The skirt falls in long pleats. Naoko's version adds a second skirt and a long back bow."
+  ],
+  "c": [
+   "#8c9be0",
+   "#d9b04f"
+  ],
+  "pins": [
+   [
+    620,
+    540
+   ],
+   [
+    625,
+    370
+   ],
+   [
+    200,
+    1420
+   ]
+  ],
+  "alt": "A woman in profile with bowed head, in a white pleated empire-waist gown with a long train.",
+  "naoko": "Sailor Moon began in December 1991. This Dior collection is Spring/Summer 1992. If the match is right, Naoko was drawing clothes that were brand new."
+ },
+ {
+  "id": "neo-queen",
+  "n": "The angel of gold",
+  "who": "Neo-Queen Serenity",
+  "h": "Roberto Capucci, 'Angelo d'oro'",
+  "q": [
+   "Roberto Capucci",
+   "Issey Miyake",
+   "Pierre Cardin"
+  ],
+  "t": "published",
+  "url": "https://jezebel.com/the-haute-couture-history-of-sailor-moon-1844488914",
+  "notes": [
+   "A huge back bow that opens like wings.",
+   "Rippled, sculpted pleats. Capucci built dresses like architecture.",
+   "The dress was shown at the Met's 2018 'Heavenly Bodies' exhibition."
+  ],
+  "c": [
+   "#a9a6d6",
+   "#dd9f2a"
+  ],
+  "pins": [
+   [
+    860,
+    330
+   ],
+   [
+    420,
+    1100
+   ],
+   [
+    510,
+    435
+   ]
+  ],
+  "alt": "A woman seen from behind in a vast pleated gown whose back bow opens like wings.",
+  "naoko": "Naoko's degree is in chemistry, and she was a licensed pharmacist. Fashion was the thing she loved."
+ },
+ {
+  "id": "pluto-chains",
+  "n": "Chains on black",
+  "who": "Sailor Pluto, art book illustration",
+  "h": "Chanel, 1992",
+  "q": [
+   "Moschino",
+   "Chanel",
+   "Versace"
+  ],
+  "t": "creator",
+  "url": "https://jezebel.com/the-haute-couture-history-of-sailor-moon-1844488914",
+  "notes": [
+   "A fitted black sheath that lets the gold do the talking.",
+   "Draped chains hang from shoulder to shoulder, with jewelled brooches where they meet.",
+   "More swags at the hip. Publications agree it is Chanel 1992, but not on the season."
+  ],
+  "c": [
+   "#1f8a6a",
+   "#cfa23a"
+  ],
+  "pins": [
+   [
+    640,
+    570
+   ],
+   [
+    520,
+    640
+   ],
+   [
+    420,
+    1080
+   ]
+  ],
+  "alt": "A woman with long wavy hair raises a champagne flute, her black velvet dress draped in swags of chain.",
+  "naoko": "Naoko wrote beside her drawing: “Setsuna-sama's clothes are something supermodel Naomi Campbell wore. I love supermodels.”"
+ },
+ {
+  "id": "setsuna-black",
+  "n": "The little black couture dress",
+  "who": "Setsuna Meioh, manga",
+  "h": "Gianni Versace couture, Spring/Summer 1995",
+  "q": [
+   "Alaïa",
+   "Gianni Versace",
+   "Dolce & Gabbana"
+  ],
+  "t": "fan",
+  "notes": [
+   "Two thin straps, each with its own metal hardware.",
+   "A shaped neckline that dips between two points.",
+   "Long black opera gloves and a knee-length pencil line."
+  ],
+  "c": [
+   "#b3203f",
+   "#d98a2b"
+  ],
+  "pins": [
+   [
+    515,
+    325
+   ],
+   [
+    470,
+    480
+   ],
+   [
+    230,
+    540
+   ]
+  ],
+  "alt": "A woman seen from behind looks over her shoulder in a black strapped dress and long gloves, holding a clutch.",
+  "naoko": "Naoko kept Setsuna in serious, grown-up clothes. Three of these 22 plates are hers."
+ },
+ {
+  "id": "setsuna-suit",
+  "n": "The lavender suit",
+  "who": "Setsuna Meioh, anime",
+  "h": "Chanel, early 1990s",
+  "q": [
+   "Chanel",
+   "Lanvin",
+   "Escada"
+  ],
+  "t": "fan",
+  "notes": [
+   "A boxy cropped jacket with a matching skirt.",
+   "A big bow at the throat. Red on screen, black with a flower on the runway.",
+   "A chain slung at the hip, which reads as Chanel."
+  ],
+  "c": [
+   "#b79be0",
+   null
+  ],
+  "pins": [
+   [
+    690,
+    420
+   ],
+   [
+    500,
+    300
+   ],
+   [
+    470,
+    590
+   ]
+  ],
+  "alt": "A woman strides down a runway in a lavender skirt suit with a black bow and a swinging chain belt.",
+  "naoko": "Setsuna has the clearest paper trail of anyone here: a note by Naoko herself in the third art book."
+ },
+ {
+  "id": "uranus",
+  "n": "Poet sleeves and velvet",
+  "who": "Haruka Tenoh",
+  "h": "Versace, Autumn/Winter 1993",
+  "q": [
+   "Versace",
+   "Ralph Lauren",
+   "Romeo Gigli"
+  ],
+  "t": "published",
+  "url": "https://www.cbr.com/sailor-moon-complete-guide-high-fashion-character-style/",
+  "notes": [
+   "Loose white sleeves with wide, trailing cuffs.",
+   "A black crushed-velvet bodice and short skirt.",
+   "Lace at the hem and bust turns menswear softness into evening wear."
+  ],
+  "c": [
+   "#f2c230",
+   "#5a6fc0"
+  ],
+  "pins": [
+   [
+    170,
+    640
+   ],
+   [
+    560,
+    640
+   ],
+   [
+    560,
+    1090
+   ]
+  ],
+  "alt": "A short-haired figure buttons a cuff, in a billowing white blouse under a black velvet corset and mini skirt.",
+  "naoko": "CBR calls Versace one of Naoko's favourite designers. We haven't found her saying so herself."
+ },
+ {
+  "id": "neptune",
+  "n": "The plunging black column",
+  "who": "Michiru Kaioh",
+  "h": "Versace, Spring/Summer 1993",
+  "q": [
+   "Versace",
+   "Calvin Klein",
+   "Hervé Léger"
+  ],
+  "t": "published",
+  "url": "https://www.cbr.com/sailor-moon-complete-guide-high-fashion-character-style/",
+  "notes": [
+   "One clean black line from shoulder to hem.",
+   "A dramatic neckline does all the decorating.",
+   "Paired in the publication with Uranus: two halves of one Versace wardrobe."
+  ],
+  "c": [
+   "#2fa39b",
+   "#c9a44a"
+  ],
+  "pins": [
+   [
+    520,
+    1000
+   ],
+   [
+    590,
+    420
+   ],
+   [
+    640,
+    560
+   ]
+  ],
+  "alt": "A woman arches back in profile in a long black gown with a plunging neckline.",
+  "naoko": "Naoko drew Neptune and Uranus as a pair. CBR matches them both to Versace in 1993."
+ },
+ {
+  "id": "saturn",
+  "n": "The cut-out top",
+  "who": "Hotaru Tomoe, art book illustration",
+  "h": "Thierry Mugler, Autumn/Winter 1992",
+  "q": [
+   "Comme des Garçons",
+   "Thierry Mugler",
+   "Jil Sander"
+  ],
+  "t": "published",
+  "url": "https://www.cbr.com/sailor-moon-inspired-real-fashion/",
+  "notes": [
+   "High neck and short puffed sleeves.",
+   "Rows of leaf-shaped cut-outs run down the front like a spine.",
+   "A small black bow on each shoulder. The 90s anime uses a simpler long-sleeved version."
+  ],
+  "c": [
+   "#7a4fb5",
+   "#9fb04a"
+  ],
+  "pins": [
+   [
+    520,
+    420
+   ],
+   [
+    520,
+    720
+   ],
+   [
+    200,
+    590
+   ]
+  ],
+  "alt": "A woman with a black bob crosses her wrists over a high-necked black top with leaf-shaped cut-outs.",
+  "naoko": "This one stayed on paper. CBR says Naoko's colour art has the cut-outs, while the 90s anime made the top plainer."
+ },
+ {
+  "id": "koan",
+  "n": "The feather tutu",
+  "who": "Koan, Black Moon clan",
+  "h": "Thierry Mugler couture, Autumn/Winter 1992",
+  "q": [
+   "Alexander McQueen",
+   "Thierry Mugler",
+   "Lacroix"
+  ],
+  "t": "published",
+  "url": "https://jezebel.com/the-haute-couture-history-of-sailor-moon-1844488914",
+  "notes": [
+   "A sheer striped catsuit with vein-like stitching.",
+   "An enormous layered feather tutu.",
+   "Two pointed buns like cat ears, and a jewel on the forehead. Black and grey on the runway, pink on screen."
+  ],
+  "c": [
+   "#e0559a",
+   "#8a7fb5"
+  ],
+  "pins": [
+   [
+    600,
+    380
+   ],
+   [
+    230,
+    660
+   ],
+   [
+    665,
+    60
+   ]
+  ],
+  "alt": "A woman with horned hair flings out one arm in a striped catsuit and a huge black feather tutu.",
+  "naoko": "Naoko worked as a shrine maiden in college, CBR reports. Koan's rival, Sailor Mars, is one too."
+ },
+ {
+  "id": "berthier",
+  "n": "The ice mermaid",
+  "who": "Berthier, Black Moon clan",
+  "h": "Thierry Mugler, Autumn/Winter 1992",
+  "q": [
+   "Thierry Mugler",
+   "Bob Mackie",
+   "Azzaro"
+  ],
+  "t": "published",
+  "url": "https://jezebel.com/the-haute-couture-history-of-sailor-moon-1844488914",
+  "notes": [
+   "A shimmering pale blue gown that hugs the body, then explodes.",
+   "Matching opera gloves past the elbow.",
+   "The fishtail. Berthier wears the same idea cut short into a bodysuit."
+  ],
+  "c": [
+   "#6fbfe3",
+   null
+  ],
+  "pins": [
+   [
+    620,
+    700
+   ],
+   [
+    440,
+    560
+   ],
+   [
+    260,
+    1250
+   ]
+  ],
+  "alt": "A woman raises one arm in a shimmering mermaid gown that bursts into a ruffled fishtail, her braid whipping behind her.",
+  "naoko": "Seven of these 22 plates lead to Thierry Mugler. If Naoko had a type, this was it."
+ },
+ {
+  "id": "shitennou",
+  "n": "The officers' coats",
+  "who": "The Shitennou (Four Kings)",
+  "h": "Thierry Mugler, Autumn/Winter 1986",
+  "q": [
+   "Yohji Yamamoto",
+   "Thierry Mugler",
+   "Armani"
+  ],
+  "t": "published",
+  "url": "https://www.cbr.com/sailor-moon-complete-guide-high-fashion-character-style/",
+  "notes": [
+   "Severe wool tailoring, cut like a military uniform.",
+   "Very structured, very wide shoulders.",
+   "Buttons march up near one corner of the chest instead of the centre."
+  ],
+  "c": [
+   "#6d86a8",
+   "#8c8c94"
+  ],
+  "pins": [
+   [
+    430,
+    900
+   ],
+   [
+    290,
+    230
+   ],
+   [
+    620,
+    250
+   ]
+  ],
+  "alt": "A long-haired man in a severe black officer style coat with very wide sharp shoulders adjusts his collar.",
+  "naoko": "This Mugler look is dated 1986. That same year Naoko's story Love Call ran in Nakayoshi Deluxe."
+ },
+ {
+  "id": "beryl",
+  "n": "The keyhole gown",
+  "who": "Queen Beryl",
+  "h": "Thierry Mugler, 1992",
+  "q": [
+   "Thierry Mugler",
+   "Jean Paul Gaultier",
+   "Balmain"
+  ],
+  "t": "published",
+  "url": "https://www.cbr.com/sailor-moon-complete-guide-high-fashion-character-style/",
+  "notes": [
+   "A slim gown shading from black into deep amethyst.",
+   "A keyhole opening cut into the bodice.",
+   "Horn-like points rise from the neckline."
+  ],
+  "c": [
+   "#8e3fa8",
+   null
+  ],
+  "pins": [
+   [
+    560,
+    1330
+   ],
+   [
+    545,
+    360
+   ],
+   [
+    355,
+    90
+   ]
+  ],
+  "alt": "A woman with waves of long hair in a slim black gown whose neckline rises into horns and whose hem dissolves into colour.",
+  "naoko": "Naoko dressed her villains as well as her heroes. Beryl, Koan, Berthier, Calaveras, Black Lady and Galaxia all get couture here."
+ },
+ {
+  "id": "calaveras",
+  "n": "The golden corset",
+  "who": "Calaveras, Black Moon clan",
+  "h": "Christian Lacroix, Autumn/Winter 1992",
+  "q": [
+   "Vivienne Westwood",
+   "Christian Lacroix",
+   "Gaultier"
+  ],
+  "t": "published",
+  "url": "https://www.cbr.com/sailor-moon-inspired-real-fashion/",
+  "notes": [
+   "A boned corset like a piece of armour.",
+   "A heavy statement necklace.",
+   "A giant bow sits behind the head. The runway skirt trails; the anime one is short."
+  ],
+  "c": [
+   "#e4502b",
+   "#b98a2e"
+  ],
+  "pins": [
+   [
+    520,
+    480
+   ],
+   [
+    520,
+    300
+   ],
+   [
+    380,
+    110
+   ]
+  ],
+  "alt": "A woman with hands on hips in a ribbed corset, bead collar and floral skirt, a giant bow behind her head.",
+  "naoko": "One biography says Naoko worked as a pharmacist at Keio Hospital. Picture going from pill bottles to this corset."
+ },
+ {
+  "id": "black-lady",
+  "n": "The perfume ad",
+  "who": "Black Lady, Chibiusa grown dark",
+  "h": "Yves Saint Laurent fragrance campaign with Kate Moss",
+  "q": [
+   "Guerlain",
+   "Yves Saint Laurent",
+   "Dior"
+  ],
+  "t": "published",
+  "url": "https://www.cbr.com/sailor-moon-inspired-real-fashion/",
+  "notes": [
+   "Wine red and midnight, with a side slit.",
+   "Layered long necklaces.",
+   "The ad's bare bust becomes straps over a sheer long-sleeved top. Publications date the ad 1991 or 1994."
+  ],
+  "c": [
+   "#8e1b3a",
+   "#4b3a86"
+  ],
+  "pins": [
+   [
+    690,
+    1000
+   ],
+   [
+    390,
+    480
+   ],
+   [
+    210,
+    610
+   ]
+  ],
+  "alt": "A woman reclines on draped fabric in a black slit gown with sheer sleeves and long beads.",
+  "naoko": "CBR says Naoko restaged the whole advert with Black Lady as the model, not only the dress."
+ },
+ {
+  "id": "galaxia",
+  "n": "The metal bodice",
+  "who": "Sailor Galaxia",
+  "h": "Thierry Mugler gold corsetry",
+  "q": [
+   "Paco Rabanne",
+   "Thierry Mugler",
+   "Versace"
+  ],
+  "t": "published",
+  "url": "https://jezebel.com/the-haute-couture-history-of-sailor-moon-1844488914",
+  "notes": [
+   "A sculpted gold breastplate.",
+   "Gold cuffs climb the forearms.",
+   "Tall gold boots finish the armour. Jezebel notes Mugler's gold corset first appeared in 1995 and returned for Beyoncé's 2009 tour."
+  ],
+  "c": [
+   "#e0a21e",
+   null
+  ],
+  "pins": [
+   [
+    500,
+    440
+   ],
+   [
+    650,
+    480
+   ],
+   [
+    330,
+    1000
+   ]
+  ],
+  "alt": "A woman stands with legs planted wide in sculpted metal armour, gauntlets and thigh-high boots, hair streaming.",
+  "naoko": "Jezebel dates Mugler's gold corset to 1995. Naoko's series was still running then."
+ },
+ {
+  "id": "papillon",
+  "n": "Butterfly wings",
+  "who": "Sailor Heavy Metal Papillon, manga",
+  "h": "Thierry Mugler couture, Spring/Summer 1997",
+  "q": [
+   "Alexander McQueen",
+   "Thierry Mugler",
+   "Galliano"
+  ],
+  "t": "published",
+  "url": "https://jezebel.com/the-haute-couture-history-of-sailor-moon-1844488914",
+  "notes": [
+   "Outsized wings in loud colour.",
+   "The dress stays slim so the wings can shout.",
+   "Jezebel also reads a nod to Kafka's Metamorphosis."
+  ],
+  "c": [
+   "#f0822b",
+   "#3c8f86"
+  ],
+  "pins": [
+   [
+    190,
+    420
+   ],
+   [
+    560,
+    560
+   ],
+   [
+    800,
+    900
+   ]
+  ],
+  "alt": "A woman on tiptoe spreads enormous butterfly wings that grow from her black column gown.",
+  "naoko": "Naoko's series ended in February 1997, and this couture is Spring/Summer 1997. The timing is tight, so hold this match loosely."
+ },
+ {
+  "id": "venus",
+  "n": "The chain-belt set",
+  "who": "Minako Aino",
+  "h": "Chanel, early 1990s",
+  "q": [
+   "Chanel",
+   "Moschino",
+   "Fendi"
+  ],
+  "t": "published",
+  "url": "https://www.cbr.com/sailor-moon-complete-guide-high-fashion-character-style/",
+  "notes": [
+   "A cropped top and short fitted skirt.",
+   "A chain worn around the waist.",
+   "The chain doubles as a wink at her Venus Chain attack."
+  ],
+  "c": [
+   "#f5a04a",
+   "#e7a0b4"
+  ],
+  "pins": [
+   [
+    560,
+    320
+   ],
+   [
+    540,
+    540
+   ],
+   [
+    640,
+    640
+   ]
+  ],
+  "alt": "A laughing woman with big wavy hair pushes up her sunglasses, in a cropped black jacket, short skirt and chain belt.",
+  "naoko": "Naoko drew Minako first. Codename: Sailor V came out in 1991, before Sailor Moon."
+ },
+ {
+  "id": "reverie",
+  "n": "The dreaming gown",
+  "who": "Usagi in a captive queen's gown",
+  "h": "Alphonse Mucha, 'Reverie'",
+  "q": [
+   "Gustav Klimt",
+   "Alphonse Mucha",
+   "Aubrey Beardsley"
+  ],
+  "t": "published",
+  "url": "https://jezebel.com/the-haute-couture-history-of-sailor-moon-1844488914",
+  "notes": [
+   "Off the shoulder, flowing and heavy with fabric.",
+   "An embroidered bodice.",
+   "A circle of flowers behind the head is pure Art Nouveau."
+  ],
+  "c": [
+   "#e08c9c",
+   "#c9a25c"
+  ],
+  "pins": [
+   [
+    290,
+    560
+   ],
+   [
+    480,
+    660
+   ],
+   [
+    620,
+    110
+   ]
+  ],
+  "alt": "A dreaming woman sits with a book on her lap, chin on her hand, a circle of flowers behind her head.",
+  "naoko": "Naoko looked past the runway too. Jezebel links several of her drawings to Mucha."
+ },
+ {
+  "id": "mucha",
+  "n": "The star portrait",
+  "who": "Sailor Moon, close-up art",
+  "h": "Art Nouveau posters by Alphonse Mucha",
+  "q": [
+   "Alphonse Mucha",
+   "Erté",
+   "Toulouse-Lautrec"
+  ],
+  "t": "creator",
+  "url": "https://jezebel.com/the-haute-couture-history-of-sailor-moon-1844488914",
+  "notes": [
+   "Bare shoulder and thin drapery, straight off a poster.",
+   "Hair becomes the ornament, in thick outlined curls.",
+   "A ring frames the head. Jezebel sets Naoko's drawing beside 'Étoile du Matin'; that exact pairing is theirs."
+  ],
+  "c": [
+   "#8db48a",
+   "#6f86b0"
+  ],
+  "pins": [
+   [
+    890,
+    1310
+   ],
+   [
+    200,
+    830
+   ],
+   [
+    510,
+    80
+   ]
+  ],
+  "alt": "Close portrait of a woman shading her eyes as she looks up, hair in ornamental curls, a ring of stars behind her.",
+  "naoko": "Naoko said she wanted to do a picture “in the style of the Czech artist”, and drew it on green paper, Jezebel reports."
+ },
+ {
+  "id": "kaguya",
+  "n": "The glass dancer",
+  "who": "Snow Kaguya, manga",
+  "h": "An Art Deco glass ornament called 'Salome'",
+  "q": [
+   "A Lalique perfume bottle",
+   "A 'Salome' Art Deco ornament",
+   "A music box ballerina"
+  ],
+  "t": "creator",
+  "url": "https://jezebel.com/the-haute-couture-history-of-sailor-moon-1844488914",
+  "notes": [
+   "She balances on a stepped base, like something from a mantelpiece.",
+   "A lifted, frozen dancer's line.",
+   "The veil fans out like moulded glass: pale, cool and see-through."
+  ],
+  "c": [
+   "#7cc7cf",
+   "#c5b27a"
+  ],
+  "pins": [
+   [
+    545,
+    1450
+   ],
+   [
+    560,
+    900
+   ],
+   [
+    840,
+    420
+   ]
+  ],
+  "alt": "A dancer in the style of an Art Deco figurine balances on one foot, arms holding a fan of pleated veil.",
+  "naoko": "In manga volume 11, Naoko's own margin note says she used an ornament called “Salome” as her model, Jezebel reports."
+ },
+ {
+  "id": "wedding",
+  "n": "The lawn wedding",
+  "who": "Usagi and Mamoru, wedding illustration",
+  "h": "A black-and-white Hollywood studio still of a bride, groom resting beside her",
+  "q": [
+   "A Hollywood film still",
+   "A royal wedding photo",
+   "A Vogue cover"
+  ],
+  "t": "fan",
+  "notes": [
+   "A wide, cloud-like skirt that fills half the picture.",
+   "Lace off the shoulders and a choker with a pendant.",
+   "The groom rests against her. The still looks like a Bette Davis picture, but we have not verified the film."
+  ],
+  "c": [
+   "#f0a3b5",
+   "#a9a9a9"
+  ],
+  "pins": [
+   [
+    300,
+    800
+   ],
+   [
+    400,
+    370
+   ],
+   [
+    640,
+    790
+   ]
+  ],
+  "alt": "A bride in a cloud of tulle sits on a lawn while her groom rests his head against her skirt.",
+  "naoko": "If this match is right, Naoko was borrowing from old films as well as fashion."
+ },
+ {
+  "id": "skull-cane",
+  "n": "The skull cane",
+  "who": "Mamoru with Neo-Queen Serenity, illustration",
+  "h": "Robert Mapplethorpe, 'Self Portrait' (1988)",
+  "q": [
+   "Helmut Newton",
+   "Robert Mapplethorpe",
+   "Richard Avedon"
+  ],
+  "t": "fan",
+  "url": "https://www.mapplethorpe.org/",
+  "notes": [
+   "A fist grips a cane topped with a skull.",
+   "Black clothing melts into darkness.",
+   "The photograph's stare becomes a prince in evening dress."
+  ],
+  "c": [
+   "#3d478f",
+   "#8b8b8b"
+  ],
+  "pins": [
+   [
+    480,
+    460
+   ],
+   [
+    330,
+    980
+   ],
+   [
+    680,
+    180
+   ]
+  ],
+  "alt": "A man in evening dress thrusts a gloved fist toward us, gripping a cane topped with a small skull.",
+  "naoko": "If this match is right, Naoko was looking at art photography as well as runways."
+ }
+];
+const STAMP={creator:"Creator's note",published:"Published match",fan:"Fan spotting"};
+// CBR pages that show the Sailor Moon picture itself (checked Jan 1 2027)
+const CBR=["https://www.cbr.com/sailor-moon-inspired-real-fashion/","https://www.cbr.com/sailor-moon-complete-guide-high-fashion-character-style/"];
+const ART={serenity:0,koan:0,calaveras:0,saturn:0,"black-lady":0,beryl:0,"pluto-chains":0,"setsuna-black":1,uranus:1,neptune:1,shitennou:1};
+// pictures shown in the answer step: [file, alt, credit, source page, width, height]. MK's scans go here too
+const REAL={
+ reverie:["mucha-reverie","Mucha's poster: a dreaming woman in an off-the-shoulder gown with a book on her lap, a ring of flowers behind her head.","Alphonse Mucha, <i>Reverie</i>, 1897. Public domain, via Wikimedia Commons","https://commons.wikimedia.org/wiki/File:Reverie_1897.jpg"],
+ mucha:["mucha-morning-star","Mucha's print: a woman raises one hand to her forehead as she looks out, dark drapery held to her chest, rays of light behind her.","Alphonse Mucha, <i>Étoile du Matin</i>, 1902 (detail). Public domain, via Wikimedia Commons","https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_Stars-Etoile_du_Matin_(Morning_star),_1902.jpg"]};
+// tiny pictures for the "In Sailor Moon" pop-up: [caption, alt, "a" anime or "m" Naoko's own art]
+const SM={
+ serenity:["Princess Serenity in Sailor Moon Crystal.","Princess Serenity in a white gown with a gold moulded bodice.","c"],
+ "neo-queen":["Neo-Queen Serenity in Sailor Moon Crystal.","Neo-Queen Serenity in a white gown with wing-like back panels and a scrolled bodice.","c"],
+ "pluto-chains":["Sailor Pluto in Naoko's own art.","A green-haired woman in a dark gown draped with gold chains, holding a glass.","m"],
+ "setsuna-black":["Setsuna in the manga.","Black and white manga panel of Setsuna in a strapped black dress.","m"],
+ "setsuna-suit":["Setsuna in the 1990s anime.","Setsuna in a lavender jacket with a big red bow at the throat.","a"],
+ uranus:["Haruka in Naoko's own art.","Haruka with short pale hair in a loose white blouse with lace trim.","m"],
+ neptune:["Michiru in Naoko's own art.","Michiru with long sea-green waves in a plunging black dress.","m"],
+ saturn:["Hotaru in Naoko's own art.","Hotaru with a dark bob in a black high-necked top with leaf-shaped cut-outs.","m"],
+ koan:["Koan in the 1990s anime.","Koan with cat-ear hair in a pink striped catsuit and a dark feather tutu.","a"],
+ shitennou:["The Four Kings in Sailor Moon Crystal.","The four Shitennou in profile in high-collared pale uniforms.","c"],
+ beryl:["Queen Beryl in Sailor Moon Crystal.","Queen Beryl with arms spread, red hair streaming, in a purple keyhole gown.","c"],
+ calaveras:["Calaveras, drawn for the 1990s anime.","Calaveras in a gold corset and red skirt with a giant gold bow behind her head.","a"],
+ "black-lady":["Black Lady in Naoko's own art.","Black Lady with long pink hair, seated in a wine-red gown with sheer sleeves.","m"],
+ wedding:["Usagi and Mamoru in Naoko's own art.","Usagi in a cloud of white lace with Mamoru resting against her skirt.","m"],
+ "skull-cane":["Mamoru and Neo-Queen Serenity in Naoko's own art.","Mamoru in evening dress gripping a skull-topped cane beside Neo-Queen Serenity.","m"]};
+// which CBR article and which file each picture was cropped from
+const CB="https://static0.cbrimages.com/wordpress/wp-content/uploads/";
+const FROM={serenity:[0,"2021/05/656498306f3de71d060e6efa5c311971-1.jpg"],"neo-queen":[1,"2024/10/neo-queen-serenity-in-sailor-moon-s-body.jpg"],"pluto-chains":[0,"2021/03/Sailor-Pluto-Black-Dress.jpg"],
+ "setsuna-black":[1,"2024/11/sailor-pluto-wearing-versace-in-the-sailor-moon-manga-1.jpg"],uranus:[1,"2024/11/naoko-takeuchi-s-illustration-of-sailor-neptune-and-sailor-uranus-in-versace-in-sailor-moon-1.jpg"],neptune:[1,"2024/11/naoko-takeuchi-s-illustration-of-sailor-neptune-and-sailor-uranus-in-versace-in-sailor-moon-1.jpg"],
+ saturn:[0,"2021/05/Artbook-3-s05-2.jpg"],koan:[0,"2021/05/9113d65f99a420ad637fffd802fa8316.jpg"],shitennou:[1,"2024/08/the-four-shtiennou-jadeite-nephrite-zoisite-and-kunzite-in-sailor-moon-crystal-1-1.jpg"],
+ beryl:[0,"2021/05/marcusgohmarcusgoh-sailormooncrystals01e12-2.jpg"],calaveras:[0,"2021/05/Ayakashi.Calaveras.full-.2991817.jpg"],"black-lady":[0,"2021/05/4c6bdb2f564a1d8b3140784c5a597cc5.jpg"]};
+const CBT=["Sailor Moon: 7 Outfits That Were Inspired By Real Fashion Brands","A Complete Guide to High Fashion & Character Style in Sailor Moon"];
+const COPY={m:"© Naoko Takeuchi",a:"© Naoko Takeuchi / PNP, Toei Animation",c:"© Naoko Takeuchi / PNP, Kodansha, Toei Animation"};
+const real=k=>{const a=REAL[k.id];return a?`<figure class="real"><img src="art/${a[0]}.jpg" alt="${a[1]}"><figcaption><a href="${a[3]}" target="_blank" rel="noopener">${a[2]} ↗</a></figcaption></figure>`:""};
+const RIGHT={kaguya:"A 'Salome' Art Deco ornament",wedding:"A Hollywood film still"};
+// every look sits in exactly one quiz
+const SETS=[
+ {id:"houses",n:"The Great Houses",d:"Chanel, Dior, Versace and friends",img:"setsuna-suit",ids:["serenity","pluto-chains","setsuna-black","setsuna-suit","uranus","neptune","black-lady","venus"]},
+ {id:"couture",n:"Couture Drama",d:"The showpieces: wings, feathers, gold",img:"koan",ids:["neo-queen","saturn","koan","berthier","shitennou","beryl","calaveras","galaxia","papillon"]},
+ {id:"art",n:"The Gallery",d:"Fine art, posters, photographs and film",img:"mucha",ids:["reverie","mucha","kaguya","wedding","skull-cane"]}];
+const setOf=k=>SETS.find(s=>s.ids.includes(k.id));
+const $=id=>document.getElementById(id),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let seen=new Set(),picks={},cur=0,filter="all",turn=0;
+try{const s=JSON.parse(localStorage.getItem("moon-sketch")||"{}");seen=new Set(s.seen||[]);picks=s.picks||{}}catch(e){}
+const toPick=()=>{$("pick").scrollIntoView({behavior:calm?"auto":"smooth"});$("pickh").focus({preventScroll:true})};
+const beside=d=>{const s=setOf(LOOKS[cur]),id=s.ids[s.ids.indexOf(LOOKS[cur].id)+d];return id?LOOKS.findIndex(k=>k.id===id):-1};
+const turnTo=d=>{const i=beside(d);if(i<0)return toPick();show(i);if(pinned.matches){goTo(0);$("name").focus({preventScroll:true})}};
+const save=()=>{try{localStorage.setItem("moon-sketch",JSON.stringify({seen:[...seen],picks}))}catch(e){}};
+const isRight=(k,o)=>o===RIGHT[k.id]||k.h.toLowerCase().includes(o.toLowerCase());
+
+const cache={};
+const load=id=>cache[id]??=fetch(`plates/${id}.svg`).then(r=>{if(!r.ok)throw r.status;return r.text()}).catch(e=>{delete cache[id];throw e});
+let n=0;
+async function place(box,id,alt){
+  const t=(await load(id)).replaceAll("brush",`brush-${++n}`);   // unique mask id per copy
+  box.innerHTML=t;const s=box.querySelector("svg");s.setAttribute("role","img");s.setAttribute("aria-label",alt);return s;
+}
+// The finished drawing is the resting state; ".all" uncovers everything whenever no brush is moving
+function paint(svg){
+  if(pinned.matches&&svg?.closest('#stage'))return scrub(svg);
+  if(P){if(calm||!window.gsap){P.t=1;return}gsap.killTweensOf(P);P.t=0;gsap.to(P,{t:1,duration:5,ease:"power1.inOut"});return}
+  if(calm||!window.gsap||!svg)return;
+  svg.tl?.progress(1).kill();
+  const q=s=>svg.querySelectorAll(s),tl=svg.tl=gsap.timeline(),br=q(".br");
+  tl.set(q(".all"),{opacity:0}).set(br,{strokeDasharray:"1 1.1",strokeDashoffset:1.05})
+    .fromTo(q(".spot"),{opacity:0},{opacity:1,duration:.45,ease:"power2.out"});
+  br.forEach((b,i)=>tl.to(b,{strokeDashoffset:0,duration:i?.8:1.6,ease:i===br.length-1?"power3.out":"power1.inOut"},"-=.25"));
+  tl.to(q(".all"),{opacity:1,duration:.3});
+}
+const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2a10 10 0 1 0 7 15A9 9 0 0 1 15 2Z"/></svg>';
+const FRAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 3h20v18H2zM5 6v12h14V6zM6 17l5-7 3 4 2-2 3 5z"/></svg>';
+const HANGER='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8L21.5 17a1.3 1.3 0 0 1-.8 2.3H3.3A1.3 1.3 0 0 1 2.5 17L12 10.5"/></svg>';
+// four pop-ups per plate: three about the clothes, then one about Naoko
+const pops=k=>[...k.notes.map((t,i)=>({t,at:k.pins[i]})),...(SM[k.id]?[{t:`<b>In Sailor Moon</b><br>${SM[k.id][0]}<small>${COPY[SM[k.id][2]]}</small>`,at:[960,1470],pic:k.id}]:[]),{t:k.naoko,at:[64,1470],nk:true}];
+const plain=t=>t.replace(/<[^>]+>/g," ");
+let open=-1;
+/* ---- scroll story: the scroll position picks the step ---- */
+const pinned=matchMedia("(max-width:760px) and (orientation:portrait) and (min-height:440px), (min-width:761px) and (min-height:520px)"),wide_=matchMedia("(min-width:761px) and (min-height:520px)");
+// a clue that names the answer waits until after the question
+const tells=(k,t)=>{const a=k.q.find(o=>isRight(k,o)).toLowerCase().match(/[a-zà-ÿ]{5,}/g)||[];return a.some(w=>t.toLowerCase().includes(w))};
+const story=k=>{const all=pops(k).map((p,i)=>({p:i,late:p.nk||p.pic||tells(k,p.t)}));
+  return ["paint",...all.filter(x=>!x.late).map(x=>x.p),"quiz",...(seen.has(k.id)?all.filter(x=>x.late).map(x=>x.p):[])]};
+let at=-1,ink=null,stepPx=1;
+function tl4(svg,o){const q=s=>svg.querySelectorAll(s),tl=gsap.timeline(o),br=q(".br");
+  tl.set(q(".all"),{opacity:0},0).set(br,{strokeDasharray:"1 1.1",strokeDashoffset:1.05},0);
+  br.forEach((b,i)=>tl.to(b,{strokeDashoffset:0,duration:i?.8:1.6,ease:"none"}));
+  return tl.to(q(".all"),{opacity:1,duration:.2})}
+function scrub(svg){
+  if(calm||!window.gsap){ink=null;if(P)P.t=1}
+  else if(P){const b=P;ink={get progress(){return b.t},set progress(x){b.t=x}};ink.progress=.22}
+  else{ink=tl4(svg,{paused:true});ink.progress(.22)}
+  at=-1;read()}
+function track(){              // one snap point per step; the scene stays pinned until the last one
+  const t=$("track"),bar=t.querySelector(".bar"),sheet=$("sheet");
+  // desktop puts the controls under the title, phones at the bottom: keep the tab order matching
+  if(wide_.matches!==(bar.nextElementSibling===sheet))wide_.matches?sheet.before(bar):sheet.after(bar);
+  t.querySelectorAll(".snap").forEach(x=>x.remove());at=-1;
+  if(!pinned.matches){t.style.height="";$("sheet").inert=false;return}   // never shrink it while reading: the page would jump
+  const n=story(LOOKS[cur]).length,v=t.querySelector(".scene").offsetHeight;stepPx=Math.round(v*.62);
+  t.style.height=v+stepPx*(n-1)+Math.round(v*.3)+"px";
+  for(let i=0;i<n;i++)t.insertAdjacentHTML("beforeend",`<i class="snap" style="top:${i*stepPx}px"></i>`);
+  read();
+}
+// the moon waxes one phase per step and is full at the end of the plate
+const phase=(f,c)=>`<svg viewBox="0 0 16 16" class="${c}"><path d="M8 1A7 7 0 0 1 8 15A${(7*Math.abs(1-2*f)).toFixed(2)} 7 0 0 ${f>.5?1:0} 8 1Z" ${c?"":'stroke="none"'}/><circle cx="8" cy="8" r="7"/></svg>`;
+function moons(i,quiz){
+  const k=LOOKS[cur],n=pops(k).length+2,last=seen.has(k.id)&&i===n-1;
+  $("moons").innerHTML=Array.from({length:n},(_,j)=>phase((j+1)/n,j>i?"":j===i?"lit now":"lit")).join("");
+  $("moons").setAttribute("aria-label",`Step ${i+1} of ${n}`);
+  $("more").innerHTML=last?"Full moon!":quiz&&!seen.has(k.id)?"Pick one to go on":`${i?"More below":calm?"Scroll for clues":"Scroll to paint"}<i>↓</i>`;
+}
+const goTo=(i,smooth)=>scrollTo({top:$("track").getBoundingClientRect().top+scrollY+i*stepPx,behavior:smooth&&!calm?"smooth":"instant"});
+let say=false;
+function read(){
+  if(!pinned.matches)return;
+  const k=LOOKS[cur],st=story(k),p=-$("track").getBoundingClientRect().top/stepPx,i=Math.max(0,Math.min(st.length-1,Math.round(p)));
+  if(ink)gsap.to(ink,{progress:seen.has(k.id)&&p>1?1:.22+.78*Math.max(0,Math.min(1,p/.6)),duration:.35,ease:"power2.out",overwrite:true});
+  if(i===at)return;at=i;
+  const s=st[i],nx=st[i+1],quiz=s==="quiz";
+  moons(i,quiz);$("sheet").classList.toggle("on",quiz);$("sheet").inert=!quiz;
+  $("go").textContent=nx===undefined?(quiz?"Show me the answer":beside(1)<0?"Choose another quiz":"Next look →"):nx==="quiz"?"Guess the look":i>=st.indexOf("quiz")?"Next fact":i===0?"Show first clue":"Next clue";
+  if($("stage").querySelector(".pin")){open=-1;pop(typeof s==="number"?s:-1)}
+  if(say){$("live").textContent=quiz?(seen.has(k.id)?k.h:"Where does this look come from?"):typeof s==="number"?plain(pops(k)[s].t):"";say=false}
+}
+let tick=0;addEventListener("scroll",()=>{tick||=requestAnimationFrame(()=>{tick=0;read()})},{passive:true});
+pinned.addEventListener("change",()=>{ink=null;track();text();stage()});
+$("go").onclick=()=>{const n=story(LOOKS[cur]).length;if(at<n-1){say=true;goTo(at+1,true)}else if(!seen.has(LOOKS[cur].id))answer("");else turnTo(1)};
+$("back").onclick=()=>turnTo(-1);
+$("all").onclick=()=>{$("walltop").scrollIntoView({behavior:"instant"});$("walltop").focus({preventScroll:true})};
+function pins(){
+  const k=LOOKS[cur];document.querySelectorAll(".pin,#stage .bubble").forEach(p=>p.remove());open=-1;$("popbar").hidden=!seen.has(k.id);
+  const all=pinned.matches?story(k):null;
+  if(!(all||seen.has(k.id))||!$("stage").querySelector("svg"))return;
+  pops(k).forEach((p,i)=>(!all||all.includes(i))&&$("stage").insertAdjacentHTML("beforeend",`<button class="pin" data-p="${i}" aria-pressed="false" aria-label="${p.nk?"Fact about Naoko":p.pic?"Picture from Sailor Moon":`Clue ${i+1}`}" style="left:${p.at[0]/10.24}%;top:${p.at[1]/15.36}%">${p.nk?MOON:p.pic?FRAME:i+1}</button>`));
+  if(all){at=-1;read()}else pop(0);
+}
+function pop(i,speak){
+  const ps=pops(LOOKS[cur]),st=$("stage");st.querySelector(".bubble")?.remove();
+  open=i===open&&speak?-1:i;                       // pressing an open pin closes it
+  st.querySelectorAll(".pin").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.p===open));
+  const c=$("popn");if(c)c.textContent=open<0?"":`${open+1} of ${ps.length}`;
+  if(open<0)return;
+  const p=ps[open],W=st.clientWidth,H=st.clientHeight,x=p.at[0]/1024*W,y=p.at[1]/1536*H,ez=$("stage").parentNode,E=pinned.matches?ez.clientWidth:W,g=(E-W)/2,w=Math.min(300,pinned.matches?E:W*.82),l=Math.max(-g,Math.min(W+g-w,x-w/2)),up=y>H*.52;
+  const el=document.createElement("div");el.className="bubble"+(up?" up":"")+(p.nk?" nk":p.pic?" pic":"");
+  el.style.cssText=`width:${w}px;left:${l}px;${up?`bottom:${H-y+28}px`:`top:${y+28}px`};--tail:${Math.max(26,Math.min(w-26,x-l))}px`;
+  el.innerHTML=(p.pic?`<img src="art/sm-${p.pic}.jpg" alt="${SM[p.pic][1]}">`:p.nk?MOON:HANGER)+`<span>${p.t}</span>`;st.append(el);
+  if(pinned.matches){                               // keep it between the title and the buttons, even on a small phone
+    const h=el.offsetHeight,t=up?y-28-h:y+28,c=Math.max(0,Math.min(ez.clientHeight-h-4,t));
+    if(Math.abs(c-t)>1){el.style.bottom="";el.style.top=c+"px";el.classList.add("flat")}
+  }
+  if(speak)$("live").textContent=plain(p.t);
+}
+$("stage").onclick=e=>{const b=e.target.closest(".pin");if(!b)return;if(pinned.matches){say=true;goTo(story(LOOKS[cur]).indexOf(+b.dataset.p),true)}else pop(+b.dataset.p,true)};
+let wide=innerWidth;
+addEventListener("resize",()=>{if(pinned.matches){if(innerWidth!==wide||Math.abs($("track").querySelector(".scene").offsetHeight*.62-stepPx)>2){wide=innerWidth;const i=at;track();if(i>0)goTo(i)}return}const o=open;if(o>=0){open=-1;pop(o)}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&open>=0)pop(open,true)});
+/* wet paint: a canvas over the flat drawing. If it can't run, the flat drawing simply stays */
+let P=null;
+const dry=()=>{if(P){window.gsap?.killTweensOf(P);const b=P;P=null;b.canvas.remove();b.free()}};
+async function wet(svg,me){
+  if(!window.painter)return;
+  svg.style.opacity=0;                             // still there for screen readers
+  const c=document.createElement("canvas");c.width=1000;c.height=1500;c.setAttribute("aria-hidden","true");let b=null;
+  try{b=await painter(c,await load(LOOKS[cur].id),cur%7+1)}catch(e){}
+  if(me!==turn){b?.free();return}
+  if(!b){svg.style.opacity="";return}
+  P=b;svg.after(c);
+  // phones may drop the picture while the app is in the background: show the flat one, repaint on return
+  c.addEventListener("webglcontextlost",()=>{if(P!==b)return;svg.style.opacity="";dry();ink=null;
+    const again=()=>{if(document.hidden||me!==turn)return;document.removeEventListener("visibilitychange",again);stage()};
+    document.hidden?document.addEventListener("visibilitychange",again):setTimeout(again,400)});
+}
+async function stage(){
+  const k=LOOKS[cur],me=++turn;dry();ink=null;$("swap").setAttribute("aria-pressed","false");$("swap").hidden=!k.c[1];
+  try{await load(k.id);if(me!==turn)return;const s=await place($("stage"),k.id,k.alt);if(me!==turn)return;pins();await wet(s,me);if(me===turn)paint(s)}
+  catch(e){if(me===turn)$("stage").innerHTML="<p>This drawing did not load. Choose the plate again to retry.</p>"}
+}
+function accent(hex){
+  const v=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)),lum=v.map(c=>(c/=255)<=.04045?c/12.92:((c+.055)/1.055)**2.4).reduce((t,c,i)=>t+c*[.2126,.7152,.0722][i],0);
+  const t=$("track").style;t.setProperty("--a",hex);t.setProperty("--on",lum>.18?"#12100f":"#fff");
+  t.setProperty("--tint",`rgb(${v.map(c=>Math.round(c*.3+253*.7))})`);
+}
+function text(){
+  const k=LOOKS[cur],open=seen.has(k.id);
+  accent(k.c[0]);$("track").classList.toggle("done",open);$("folio").textContent=`${setOf(k).n} · ${setOf(k).ids.indexOf(k.id)+1} of ${setOf(k).ids.length}`;
+  $("name").textContent=k.n;$("who").textContent=`Worn by: ${k.who}`;
+  $("ask").innerHTML=`<b>Where does this look come from?</b><div class="quiz">${k.q.map(o=>{const r=isRight(k,o);
+    return `<button data-o="${o}" class="${open?(r?"yes":picks[k.id]===o?"no":""):""}" ${open?"disabled":""}>${o}${open&&r?" ✓":""}</button>`}).join("")}${open?"":'<button data-o="">Just show me</button>'}</div>`;
+  $("sheet").classList.toggle("done",open);
+  const v=picks[k.id];
+  $("notes").innerHTML=open?real(k)+`${pinned.matches?`<p class="verdict">${!v?"Here it is":isRight(k,v)?"You got it!":`Not ${v}. It was`}</p>`:""}<p class="answer">${k.h}</p><span class="stamp ${k.t}">${STAMP[k.t]}</span><details><summary>All the notes</summary><ol>${pops(k).map(p=>`<li>${p.t}</li>`).join("")}</ol></details><details><summary>Sources</summary>`+
+    (k.id in ART?`<a class="art-link" href="${CBR[ART[k.id]]}" target="_blank" rel="noopener">Sailor Moon picture, CBR ↗</a>`:"")+
+    (k.url&&!(k.id in ART&&k.url.includes("cbr.com"))?`<a href="${k.url}" target="_blank" rel="noopener">${k.id==="skull-cane"?"Mapplethorpe Foundation":"The comparison"} ↗</a>`:k.id in ART?"":`<span style="color:var(--soft)">No published source yet.</span>`)+'</details>'+(pinned.matches&&k.c[1]?'<div class="row"><button data-swap aria-pressed="false">Runway colour</button></div>':""):"";
+  sets();$("count").textContent=`${seen.size} of ${LOOKS.length} looks revealed`;
+}
+function sets(){
+  $("sets").innerHTML=SETS.map(s=>{const done=s.ids.filter(id=>seen.has(id)),right=done.filter(id=>picks[id]&&isRight(LOOKS.find(k=>k.id===id),picks[id])).length;
+    return `<button class="set" data-set="${s.id}" style="--c:${LOOKS.find(k=>k.id===s.img).c[0]}"><img src="art/cut-${s.img}.webp" alt=""><span class="t"><b>${s.n}</b><span>${s.d}</span><small>${done.length===s.ids.length?`Complete · ${right} of ${s.ids.length} right`:done.length?`${done.length} of ${s.ids.length} · continue`:`${s.ids.length} looks`}</small></span></button>`}).join("");
+}
+$("sets").onclick=e=>{const b=e.target.closest(".set");if(!b)return;const s=SETS.find(x=>x.id===b.dataset.set),id=s.ids.find(i=>!seen.has(i))||s.ids[0];
+  show(LOOKS.findIndex(k=>k.id===id));if(pinned.matches)goTo(0);else $("track").scrollIntoView({behavior:"instant"});$("name").focus({preventScroll:true})};
+function wall(){
+  $("wall").innerHTML=LOOKS.map((k,i)=>`<button class="thumb ${seen.has(k.id)?"seen":""}" data-i="${i}"><img alt="" loading="lazy"><span></span><small></small></button>`).join("");mark();
+}
+function mark(){
+  document.querySelectorAll(".thumb").forEach((b,i)=>{const k=LOOKS[i],s=seen.has(k.id);b.hidden=filter!=="all"&&setOf(k).id!==filter;b.style.display=b.hidden?"none":"";
+    b.classList.toggle("seen",s);b.setAttribute("aria-current",i===cur);b.querySelector("small").textContent=s?"uncovered ✓":"still a mystery";
+    b.querySelector("span").textContent=s?k.n:`Look ${i+1}`;const im=b.querySelector("img"),f=`art/cut-${k.id}.webp`;b.style.setProperty("--a",k.c[0]);if(im.getAttribute("src")!==f)im.src=f});
+}
+function show(i,{focus,hash=true}={}){
+  cur=(i+LOOKS.length)%LOOKS.length;ink=null;$("stage").replaceChildren();text();track();stage();mark();
+  if(hash)history.replaceState(null,"","#"+LOOKS[cur].id);
+  if(focus&&pinned.matches){goTo(0);$("name").focus({preventScroll:true})}
+  else if(focus){document.querySelector(".spread").scrollIntoView({behavior:calm?"auto":"smooth"});$("name").focus({preventScroll:true})}
+}
+const swap=b=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);$("stage").querySelector(".spot").style.fill=LOOKS[cur].c[+on];P?.color(LOOKS[cur].c[+on]);accent(LOOKS[cur].c[+on])};
+$("swap").onclick=()=>swap($("swap"));$("notes").onclick=e=>{const b=e.target.closest("[data-swap]");if(b)swap(b)};
+$("again").onclick=()=>paint($("stage").querySelector("svg"));
+$("prev").onclick=()=>turnTo(-1);$("next").onclick=()=>turnTo(1);
+$("popnext").onclick=()=>{const n=(open+1)%pops(LOOKS[cur]).length;open=-1;pop(n,true)};
+$("ask").onclick=e=>{const b=e.target.closest("button");if(b)answer(b.dataset.o)};
+function answer(o){const k=LOOKS[cur];picks[k.id]=o;seen.add(k.id);save();text();track();pins();mark();
+  $("live").textContent=`${!o?"":isRight(k,o)?"Correct. ":"Not quite. "}${k.h}. ${STAMP[k.t]}.`;$("name").focus({preventScroll:true})}
+$("wall").onclick=e=>{const b=e.target.closest(".thumb");if(b)show(+b.dataset.i,{focus:true})};
+$("filters").innerHTML=[["all","All looks",LOOKS.length],...SETS.map(s=>[s.id,s.n,s.ids.length])].map(([k,t,n])=>`<button data-f="${k}" aria-pressed="${k==="all"}">${t} (${n})</button>`).join("");
+$("filters").onclick=e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;[...$("filters").children].forEach(x=>x.setAttribute("aria-pressed",x===b));mark()};
+const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+$("creditlist").innerHTML=LOOKS.map((k,i)=>{const p=SM[k.id],f=FROM[k.id];return p?`<li value="${i+1}">${p[0]} ${COPY[p[2]]}. ${f?`${link(CBR[f[0]],"CBR article")} · ${link(CB+f[1],"image")}`:"Fan comparison, poster unknown."}</li>`:""}).join("");
+/* ↑↑↓↓←→←→BA uncovers everything */
+const KONAMI="ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a";let keys=[];
+addEventListener("keydown",e=>{keys=[...keys,e.key.length===1?e.key.toLowerCase():e.key].slice(-10);
+  if(keys.join(" ")===KONAMI){LOOKS.forEach(k=>seen.add(k.id));save();text();track();pins();mark();$("live").textContent="Moon power: every reference is uncovered."}});
+$("openissue").onclick=()=>{$("how").scrollIntoView({behavior:calm?"auto":"smooth"});$("howh").focus({preventScroll:true})};
+$("start").onclick=toPick;
+/* type and cut-outs slide past each other on the cover */
+if(!calm&&window.gsap){
+  gsap.from(".cover h1 span",{xPercent:i=>i?18:-18,opacity:0,duration:1,ease:"power3.out",stagger:.1});
+  gsap.from(".cover img",{yPercent:8,opacity:0,duration:1.1,ease:"power2.out",stagger:.15});
+  addEventListener("scroll",()=>{if(scrollY>innerHeight)return;gsap.set(".c1",{y:-scrollY*.18});gsap.set(".c2",{y:scrollY*.12});gsap.set(".cover h1",{x:scrollY*.25})},{passive:true});
+}
+const fromHash=()=>{const i=LOOKS.findIndex(k=>"#"+k.id===location.hash);show(i<0?0:i,{hash:false})};
+wall();addEventListener("hashchange",fromHash);fromHash();
+if(LOOKS.some(k=>"#"+k.id===location.hash))$("track").scrollIntoView({behavior:"instant"});
+</script>
+</body>
+</html>
